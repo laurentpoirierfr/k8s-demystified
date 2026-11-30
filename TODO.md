@@ -42,6 +42,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## En cours
 
+
 ## À faire
 
 ### Socle
@@ -65,10 +66,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie I — Comprendre le pourquoi (`content/docs/pourquoi/`)
 
-- [ ] **I.1 Des serveurs aux conteneurs** (`pourquoi/serveurs-conteneurs/`) : le problème que Kubernetes résout : dépendances, environnements, densité.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **I.2 Docker en 20 minutes** (`pourquoi/docker/`) : images, conteneurs, registres : de quoi construire et lancer l'API de la boutique.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -171,4 +168,10 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **I.1 Des serveurs aux conteneurs** (`pourquoi/serveurs-conteneurs/`, v0.2.0)
+  - [x] I.1.1 Une application, un serveur : serveur partagé, « ça marche sur mon poste », flocon de neige
+  - [x] I.1.2 Machines virtuelles et conteneurs : namespaces, cgroups, image ; démonstration (`demo.sh`)
+  - [x] I.1.3 Ce que les conteneurs ne règlent pas : conteneur standard, besoins d'orchestration, l'image du port
+  - [x] Schémas : serveur partagé, empilements, port (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] Plan du livre (5 parties, 21 chapitres, 4 annexes), Helmfile ajouté en V.2

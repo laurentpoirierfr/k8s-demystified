@@ -1,0 +1,38 @@
+Moteur : podman version 5.7.0
+Hôte   : Linux 7.0.0-44-generic, 16 processeurs
+
+== 1. Deux versions de PostgreSQL sur la même machine
+demo-pg14  14.25
+demo-pg18  18.7
+hôte       aucun PostgreSQL installé
+
+== 2. Le noyau est partagé, le reste est isolé
+                             hôte                     conteneur
+noyau (uname -r)             7.0.0-44-generic         7.0.0-44-generic
+nom de machine               dagobah                  boutique
+processus visibles           484                      3
+PID de la commande           (plusieurs milliers)     1
+distribution (os-release)    ubuntu 26.04             alpine 3.22.8
+
+== 3. Un conteneur est un processus de l'hôte
+PID vu par l'hôte : 63017
+ps sur l'hôte     : pid 63017, utilisateur 165531, 12 Mio de mémoire, commande /boutique
+PID vu dans le conteneur : 1
+
+== 4. Les limites sont des cgroups
+memory.max = 67108864 octets (64 Mio)
+cpu.max    = 50000 100000 (quota et période en µs : un demi-processeur)
+
+== 5. Taille des images
+localhost/boutique:dev                   16 Mo
+docker.io/library/alpine:3.22             8 Mo
+docker.io/library/postgres:18-alpine    307 Mo
+docker.io/library/golang:1.27           913 Mo
+
+== 6. Démarrage de l'API boutique (de « run » à la première réponse HTTP)
+essai 1 : 170 ms
+essai 2 : 108 ms
+essai 3 : 153 ms
+essai 4 : 100 ms
+essai 5 : 125 ms
+médiane : 125 ms (image déjà présente sur la machine)

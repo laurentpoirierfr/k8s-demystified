@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Un serveur partagé par deux applications aux besoins contradictoires, et la réponse d'un serveur par application, chacun presque vide</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .vide{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 3}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .lko{fill:none;stroke:#c2410c;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ko{fill:#7c2d12;stroke:#fb923c}.lko{stroke:#fb923c}
+      .vide{stroke:#6b7280}.ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="fko" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="lko"/>
+    </marker>
+  </defs>
+
+  <!-- Panneau gauche : un serveur partagé -->
+  <text x="20" y="24" class="b">Un serveur, deux applications</text>
+  <rect x="20" y="38" width="380" height="226" rx="6" class="box"/>
+  <text x="34" y="58" class="s">serveur de l'entreprise</text>
+
+  <rect x="36" y="70" width="164" height="54" rx="4" class="acc"/>
+  <text x="118" y="92" text-anchor="middle" class="b">Back-office</text>
+  <text x="118" y="112" text-anchor="middle" class="m">veut PostgreSQL 14</text>
+  <rect x="220" y="70" width="164" height="54" rx="4" class="acc"/>
+  <text x="302" y="92" text-anchor="middle" class="b">Boutique</text>
+  <text x="302" y="112" text-anchor="middle" class="m">veut PostgreSQL 18</text>
+
+  <line x1="118" y1="124" x2="170" y2="154" class="lko" marker-end="url(#fko)"/>
+  <line x1="302" y1="124" x2="250" y2="154" class="lko" marker-end="url(#fko)"/>
+
+  <rect x="36" y="156" width="348" height="40" rx="4" class="ko"/>
+  <text x="210" y="173" text-anchor="middle" class="b">Paquets et bibliothèques partagés</text>
+  <text x="210" y="189" text-anchor="middle" class="m">postgresql : 14 ou 18 ?</text>
+  <rect x="36" y="202" width="348" height="24" rx="4" class="box"/>
+  <text x="210" y="219" text-anchor="middle">Système d'exploitation (un seul, commun)</text>
+  <rect x="36" y="232" width="348" height="24" rx="4" class="box"/>
+  <text x="210" y="249" text-anchor="middle">Matériel</text>
+
+  <text x="20" y="288" class="s">Les besoins se mélangent : au premier conflit de version,</text>
+  <text x="20" y="306" class="s">l'une des deux applications perd.</text>
+
+  <line x1="430" y1="12" x2="430" y2="312" class="sep"/>
+
+  <!-- Panneau droit : un serveur par application -->
+  <text x="456" y="24" class="b">Un serveur par application</text>
+
+  <rect x="456" y="38" width="118" height="226" rx="6" class="box"/>
+  <rect x="466" y="50" width="98" height="40" rx="4" class="acc"/>
+  <text x="515" y="75" text-anchor="middle" class="b">Back-office</text>
+  <rect x="466" y="96" width="98" height="100" rx="4" class="vide"/>
+  <text x="515" y="142" text-anchor="middle" class="s">inutilisé</text>
+  <rect x="466" y="202" width="98" height="24" rx="4" class="box"/>
+  <text x="515" y="219" text-anchor="middle" class="s">système</text>
+  <rect x="466" y="232" width="98" height="24" rx="4" class="box"/>
+  <text x="515" y="249" text-anchor="middle" class="s">matériel</text>
+
+  <rect x="588" y="38" width="118" height="226" rx="6" class="box"/>
+  <rect x="598" y="50" width="98" height="40" rx="4" class="acc"/>
+  <text x="647" y="75" text-anchor="middle" class="b">Boutique</text>
+  <rect x="598" y="96" width="98" height="100" rx="4" class="vide"/>
+  <text x="647" y="142" text-anchor="middle" class="s">inutilisé</text>
+  <rect x="598" y="202" width="98" height="24" rx="4" class="box"/>
+  <text x="647" y="219" text-anchor="middle" class="s">système</text>
+  <rect x="598" y="232" width="98" height="24" rx="4" class="box"/>
+  <text x="647" y="249" text-anchor="middle" class="s">matériel</text>
+
+  <rect x="720" y="38" width="118" height="226" rx="6" class="vide"/>
+  <text x="779" y="142" text-anchor="middle" class="s">la prochaine</text>
+  <text x="779" y="160" text-anchor="middle" class="s">application ?</text>
+
+  <text x="456" y="288" class="s">Plus aucun conflit, mais des machines presque vides,</text>
+  <text x="456" y="306" class="s">à acheter, installer et entretenir une par une.</text>
+</svg>
