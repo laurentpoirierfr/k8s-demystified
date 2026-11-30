@@ -6,7 +6,7 @@ bookFlatSection: true
 
 # Chapitres
 
-Bienvenue dans **k8s demystified**. Le livre est organisé en cinq parties,
+Bienvenue dans **K8s Demystified**. Le livre est organisé en cinq parties,
 du pourquoi au comment ; chaque partie s'appuie sur la précédente.
 Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 

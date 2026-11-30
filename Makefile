@@ -1,4 +1,4 @@
-# k8s demystified — raccourcis du livre.
+# K8s Demystified — raccourcis du livre.
 # `make` ou `make help` affiche la liste des cibles.
 
 # --- Le livre (commun à tous les livres du skill livre-technique) ------------

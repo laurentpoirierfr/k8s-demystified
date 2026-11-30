@@ -1,6 +1,6 @@
 # Licences
 
-© 2026 Laurent Poirier. *k8s demystified* est l'œuvre de Laurent Poirier, qui en
+© 2026 Laurent Poirier. *K8s Demystified* est l'œuvre de Laurent Poirier, qui en
 conserve tous les droits non accordés ci-dessous. Deux licences s'appliquent,
 selon la nature de chaque fichier.
 

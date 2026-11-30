@@ -1,4 +1,4 @@
-# k8s demystified
+# K8s Demystified
 
 Kubernetes expliqué aux collègues qui n'en ont jamais fait, du pourquoi au
 comment : un livre en ligne en cinq parties, avec un exercice pratique par
