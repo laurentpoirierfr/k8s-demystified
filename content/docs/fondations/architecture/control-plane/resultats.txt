@@ -1,0 +1,44 @@
+Cluster : v1.37.0
+
+== 1. Les composants du control plane
+COMPOSANT                 NŒUD              ÉTAT
+etcd                      k8s-demystified   Running
+kube-apiserver            k8s-demystified   Running
+kube-controller-manager   k8s-demystified   Running
+kube-scheduler            k8s-demystified   Running
+
+Ils sont lancés par le kubelet du nœud, depuis des fichiers (pods statiques) :
+  etcd.yaml
+  kube-controller-manager.yaml
+  kube-apiserver.yaml
+  kube-scheduler.yaml
+
+== 2. kubectl ne parle qu'au serveur d'API
+$ kubectl get nodes -v=6
+  GET /api/v1/nodes  →  200 OK
+serveur d'API : https://192.168.67.2:8443
+
+== 3. Tout l'état est dans etcd
+etcd 3.7.0, 368 clés sous /registry
+types les plus nombreux :
+    78  clusterroles
+    67  clusterrolebindings
+    49  serviceaccounts
+    34  events
+    23  apiregistration.k8s.io
+    13  rolebindings
+    13  pods
+    12  roles
+
+== 4. Une ressource créée arrive dans etcd
+clés de l'espace de noms demo-architecture :
+  /registry/configmaps/demo-architecture/kube-root-ca.crt
+  /registry/deployments/demo-architecture/boutique
+  /registry/events/demo-architecture/…   (11 clés)
+  /registry/pods/demo-architecture/boutique-57d76847f4-xxxxx   (2 clés)
+  /registry/replicasets/demo-architecture/boutique-57d76847f4
+  /registry/serviceaccounts/demo-architecture/default
+
+valeur du Deployment boutique dans etcd : 2018 octets, format :
+  k   8   s  \0
+  (« k8s » suivi d'un octet nul : le format binaire protobuf de Kubernetes)

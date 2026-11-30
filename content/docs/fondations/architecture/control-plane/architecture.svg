@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-labelledby="titre">
+  <title id="titre">Architecture d'un cluster : le control plane (serveur d'API, etcd, planificateur, gestionnaire de contrôleurs) et deux nœuds (kubelet, containerd, kube-proxy, pods) ; tout passe par le serveur d'API, seul à parler à etcd</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .cadre{fill:none;stroke:#6b7280;stroke-width:1.2;stroke-dasharray:5 3}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.att{fill:#78350f;stroke:#fbbf24}
+      .co{fill:#7c2d12;stroke:#fb923c}.cadre{stroke:#9ca3af}.ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- kubectl -->
+  <rect x="20" y="78" width="110" height="44" rx="6" class="box"/>
+  <text x="75" y="98" text-anchor="middle" class="m">kubectl</text>
+  <text x="75" y="114" text-anchor="middle" class="s">vous</text>
+  <line x1="130" y1="100" x2="318" y2="100" class="ln" marker-end="url(#f)"/>
+  <text x="224" y="92" text-anchor="middle" class="s">HTTPS</text>
+
+  <!-- Control plane -->
+  <rect x="160" y="20" width="700" height="176" rx="8" class="cadre"/>
+  <text x="176" y="40" class="b">Control plane : la capitainerie</text>
+  <text x="176" y="58" class="s">nœud k8s-demystified</text>
+
+  <rect x="320" y="74" width="170" height="52" rx="6" class="acc"/>
+  <text x="405" y="96" text-anchor="middle" class="b">kube-apiserver</text>
+  <text x="405" y="114" text-anchor="middle" class="s">le guichet unique</text>
+
+  <rect x="600" y="38" width="240" height="44" rx="6" class="att"/>
+  <text x="720" y="58" text-anchor="middle" class="b">etcd</text>
+  <text x="720" y="74" text-anchor="middle" class="s">le registre : tout l'état du cluster</text>
+  <line x1="490" y1="88" x2="598" y2="64" class="ln" marker-end="url(#f)"/>
+
+  <rect x="600" y="92" width="240" height="40" rx="6" class="box"/>
+  <text x="720" y="110" text-anchor="middle" class="b">kube-scheduler</text>
+  <text x="720" y="125" text-anchor="middle" class="s">le placier : choisit le nœud</text>
+  <rect x="600" y="142" width="240" height="40" rx="6" class="box"/>
+  <text x="720" y="160" text-anchor="middle" class="b">kube-controller-manager</text>
+  <text x="720" y="175" text-anchor="middle" class="s">les contrôleurs : les boucles</text>
+  <line x1="598" y1="112" x2="492" y2="108" class="ln" marker-end="url(#f)"/>
+  <line x1="598" y1="162" x2="492" y2="118" class="ln" marker-end="url(#f)"/>
+
+  <!-- Nœuds -->
+  <rect x="160" y="230" width="340" height="170" rx="8" class="box"/>
+  <text x="176" y="252" class="b">Nœud k8s-demystified-m02 : un navire</text>
+  <rect x="176" y="266" width="140" height="40" rx="6" class="ok"/>
+  <text x="246" y="284" text-anchor="middle" class="b">kubelet</text>
+  <text x="246" y="299" text-anchor="middle" class="s">le capitaine</text>
+  <rect x="330" y="266" width="154" height="40" rx="6" class="box"/>
+  <text x="407" y="284" text-anchor="middle" class="b">kube-proxy</text>
+  <text x="407" y="299" text-anchor="middle" class="s">règles réseau</text>
+  <rect x="176" y="314" width="140" height="34" rx="6" class="box"/>
+  <text x="246" y="336" text-anchor="middle" class="b">containerd</text>
+  <rect x="176" y="356" width="64" height="30" rx="4" class="co"/>
+  <text x="208" y="376" text-anchor="middle" class="m">pod</text>
+  <rect x="252" y="356" width="64" height="30" rx="4" class="co"/>
+  <text x="284" y="376" text-anchor="middle" class="m">pod</text>
+
+  <rect x="520" y="230" width="340" height="170" rx="8" class="box"/>
+  <text x="536" y="252" class="b">Nœud k8s-demystified-m03</text>
+  <rect x="536" y="266" width="140" height="40" rx="6" class="ok"/>
+  <text x="606" y="284" text-anchor="middle" class="b">kubelet</text>
+  <text x="606" y="299" text-anchor="middle" class="s">le capitaine</text>
+  <rect x="690" y="266" width="154" height="40" rx="6" class="box"/>
+  <text x="767" y="284" text-anchor="middle" class="b">kube-proxy</text>
+  <text x="767" y="299" text-anchor="middle" class="s">règles réseau</text>
+  <rect x="536" y="314" width="140" height="34" rx="6" class="box"/>
+  <text x="606" y="336" text-anchor="middle" class="b">containerd</text>
+  <rect x="536" y="356" width="64" height="30" rx="4" class="co"/>
+  <text x="568" y="376" text-anchor="middle" class="m">pod</text>
+
+  <line x1="246" y1="230" x2="380" y2="128" class="ln" marker-end="url(#f)"/>
+  <line x1="606" y1="230" x2="440" y2="128" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="180" class="s">Chaque composant</text>
+  <text x="20" y="196" class="s">s'adresse au</text>
+  <text x="20" y="212" class="s">serveur d'API ;</text>
+  <text x="20" y="228" class="s">lui seul lit et</text>
+  <text x="20" y="244" class="s">écrit dans etcd.</text>
+</svg>

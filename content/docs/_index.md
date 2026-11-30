@@ -18,7 +18,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 **[Partie II — Les fondations](fondations/)**
 
-- **II.1** L'architecture d'un cluster
+- **II.1** [L'architecture d'un cluster](fondations/architecture/)
 - **II.2** Le modèle déclaratif
 - **II.3** Le Pod, la brique de base
 - **II.4** Deployments et ReplicaSets
