@@ -1,9 +1,9 @@
 ---
-title: k8s demystified
+title: K8s Demystified
 bookToC: false
 ---
 
-# k8s demystified
+# K8s Demystified
 
 *Kubernetes expliqué aux collègues qui n'en ont jamais fait, du pourquoi au comment.*
 

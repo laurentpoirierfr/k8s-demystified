@@ -1,4 +1,4 @@
-# Suivi du livre k8s demystified
+# Suivi du livre K8s Demystified
 
 Kubernetes expliqué aux collègues qui n'en ont jamais fait, en cinq parties.
 Ce fichier n'est pas publié (il est hors de `content/`).

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-labelledby="titre">
-  <title id="titre">Couverture : k8s demystified, Kubernetes du pourquoi au comment. Un port où une grue dépose des conteneurs sur deux navires.</title>
+  <title id="titre">Couverture : K8s Demystified, Kubernetes du pourquoi au comment. Un port où une grue dépose des conteneurs sur deux navires.</title>
   <style>
     .serif{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
     .sans{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -22,8 +22,8 @@
 
   <!-- Titre -->
   <text x="300" y="118" text-anchor="middle" class="sans" font-size="15" letter-spacing="5" fill="#7dd3fc">CONTENEURS · ORCHESTRATION</text>
-  <text x="300" y="236" text-anchor="middle" class="serif" font-size="104" fill="#f8fafc">k8s</text>
-  <text x="300" y="318" text-anchor="middle" class="serif" font-size="64" font-style="italic" fill="#f8fafc">demystified</text>
+  <text x="300" y="236" text-anchor="middle" class="serif" font-size="104" fill="#f8fafc">K8s</text>
+  <text x="300" y="318" text-anchor="middle" class="serif" font-size="64" font-style="italic" fill="#f8fafc">Demystified</text>
   <line x1="240" y1="356" x2="360" y2="356" stroke="#7dd3fc" stroke-width="1.5"/>
   <text x="300" y="398" text-anchor="middle" class="serif" font-size="22" font-style="italic" fill="#cbd5e1">Kubernetes, du pourquoi au comment</text>
 

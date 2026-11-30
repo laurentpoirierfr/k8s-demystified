@@ -1,7 +1,7 @@
 baseURL: https://laurentpoirierfr.github.io/k8s-demystified/
 locale: fr-FR
 defaultContentLanguage: fr
-title: k8s demystified
+title: K8s Demystified
 copyright: "© 2026 Laurent Poirier · texte sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), code sous licence MIT"
 enableRobotsTXT: true
 enableGitInfo: true

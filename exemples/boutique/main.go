@@ -1,4 +1,4 @@
-// Boutique : l'API fil rouge du livre k8s demystified.
+// Boutique : l'API fil rouge du livre K8s Demystified.
 //
 // Une API HTTP (catalogue et commandes) adossée à PostgreSQL, écrite pour être
 // déployée sur Kubernetes : configuration par variables d'environnement,
