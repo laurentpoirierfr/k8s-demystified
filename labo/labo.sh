@@ -50,6 +50,9 @@ demarre() {
 			--nodes="$NOEUDS" --cpus="$CPUS" --memory="$MEMOIRE"
 	fi
 	mk addons enable metrics-server >/dev/null
+	# Comme dans un vrai cluster, le control plane ne reçoit pas les pods des
+	# applications : la capitainerie ne porte aucun conteneur.
+	k taint nodes "$PROFIL" node-role.kubernetes.io/control-plane:NoSchedule --overwrite >/dev/null
 	k wait --for=condition=Ready nodes --all --timeout=180s
 	etat
 }

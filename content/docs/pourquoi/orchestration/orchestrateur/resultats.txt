@@ -1,0 +1,54 @@
+Cluster : v1.37.0, 3 nœuds
+
+== 1. Placer trois copies
+3 copies prêtes en 651 ms
+POD                        NŒUD
+boutique-5547456945-vhvj8  k8s-demystified-m02
+boutique-5547456945-9trsf  k8s-demystified-m03
+boutique-5547456945-rqmw5  k8s-demystified-m03
+
+== 2. Une copie disparaît
+supprimée : boutique-5547456945-9trsf
+remplaçante créée en 90 ms : boutique-5547456945-htmcb
+remplaçante prête en 566 ms
+POD                        NŒUD
+boutique-5547456945-vhvj8  k8s-demystified-m02
+boutique-5547456945-htmcb  k8s-demystified-m03
+boutique-5547456945-rqmw5  k8s-demystified-m03
+
+Qui l'a recréée ? (événements du contrôleur)
+replicaset-controller   Created pod: boutique-5547456945-htmcb
+
+== 3. De trois à six copies
+6 copies prêtes en 663 ms
+k8s-demystified-m02 : 3 copie(s)   k8s-demystified-m03 : 3 copie(s)   
+
+== 4. Vider un nœud pour maintenance (k8s-demystified-m03)
+PostgreSQL tourne sur : k8s-demystified-m03
+$ kubectl drain k8s-demystified-m03 --ignore-daemonsets
+  refusé : cannot delete Pods that declare no controller
+  refusé : demo-orchestration/postgres
+copies de la boutique déplacées et prêtes ailleurs en 7242 ms
+k8s-demystified-m02 : 6 copie(s)   
+état du nœud : Ready,SchedulingDisabled
+nœud remis en service ; les copies ne reviennent pas d'elles-mêmes :
+k8s-demystified-m02 : 6 copie(s)   
+
+== 5. Une adresse pour toutes les copies (Service)
+essais refusés avant que le Service réponde : 3
+puis 60 requêtes vers http://boutique:8080/, réparties ainsi :
+  16  boutique-5547456945-k6qnt
+  13  boutique-5547456945-wqsrg
+  12  boutique-5547456945-vhvj8
+   9  boutique-5547456945-nzhr8
+   6  boutique-5547456945-rt9b2
+   4  boutique-5547456945-4r4wv
+  total : 60 réponses
+
+== 6. Nouvelle version, puis retour en arrière
+nouvelle version déployée en 1941 ms
+  révision 1
+  révision 2
+retour à la version précédente en 2305 ms
+LOG_LEVEL dans le modèle de pod : (absent)
+historique :  révision 2   révision 3

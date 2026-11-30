@@ -14,7 +14,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 - **I.1** [Des serveurs aux conteneurs](pourquoi/serveurs-conteneurs/)
 - **I.2** [Docker en 20 minutes](pourquoi/docker/)
-- **I.3** L'orchestration
+- **I.3** [L'orchestration](pourquoi/orchestration/)
 
 **[Partie II — Les fondations](fondations/)**
 

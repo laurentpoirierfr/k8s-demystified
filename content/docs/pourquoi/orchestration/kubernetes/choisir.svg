@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Trois façons de faire tourner des conteneurs, de la plus simple à la plus complète : une machine, un service managé, Kubernetes ; ce que l'on gère soi-même augmente avec les besoins</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.att{fill:#78350f;stroke:#fbbf24}
+      .ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Une machine -->
+  <rect x="20" y="30" width="260" height="220" rx="6" class="ok"/>
+  <text x="150" y="56" text-anchor="middle" class="b">Une machine</text>
+  <text x="36" y="84" class="s">Quand : une application, un serveur,</text>
+  <text x="36" y="102" class="s">une courte coupure acceptable</text>
+  <text x="36" y="132" class="m">--restart, systemd,</text>
+  <text x="36" y="150" class="m">Docker Compose</text>
+  <text x="36" y="182" class="s">On gère : le serveur, ses mises à jour,</text>
+  <text x="36" y="200" class="s">sa panne</text>
+  <text x="36" y="232" class="b">Simple, mais un seul serveur</text>
+
+  <!-- Service managé -->
+  <rect x="300" y="30" width="260" height="220" rx="6" class="acc"/>
+  <text x="430" y="56" text-anchor="middle" class="b">Un service managé de conteneurs</text>
+  <text x="316" y="84" class="s">Quand : quelques services HTTP,</text>
+  <text x="316" y="102" class="s">pas d'équipe pour une plateforme</text>
+  <text x="316" y="132" class="m">Cloud Run, ECS Fargate,</text>
+  <text x="316" y="150" class="m">Azure Container Apps</text>
+  <text x="316" y="182" class="s">On gère : l'image et quelques réglages ;</text>
+  <text x="316" y="200" class="s">le reste est chez le fournisseur</text>
+  <text x="316" y="232" class="b">Peu à gérer, peu à régler</text>
+
+  <!-- Kubernetes -->
+  <rect x="580" y="30" width="260" height="220" rx="6" class="att"/>
+  <text x="710" y="56" text-anchor="middle" class="b">Kubernetes</text>
+  <text x="596" y="84" class="s">Quand : beaucoup de services, plusieurs</text>
+  <text x="596" y="102" class="s">équipes, plusieurs environnements</text>
+  <text x="596" y="132" class="m">EKS, AKS, GKE,</text>
+  <text x="596" y="150" class="m">ou un cluster sur site</text>
+  <text x="596" y="182" class="s">On gère : des manifestes, la plateforme,</text>
+  <text x="596" y="200" class="s">et (sur site) le cluster lui-même</text>
+  <text x="596" y="232" class="b">Tout se règle, tout s'apprend</text>
+
+  <line x1="20" y1="282" x2="838" y2="282" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="304" class="s">plus de services, d'équipes et d'exigences</text>
+  <text x="838" y="304" text-anchor="end" class="s">plus de souplesse, et plus à apprendre</text>
+</svg>

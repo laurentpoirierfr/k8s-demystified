@@ -1,0 +1,18 @@
+Moteur : podman version 5.7.0
+
+== 1. Un conteneur tué est relancé (--restart=always)
+avant      : running, redémarrages : 0, pid 152287
+après kill : running, redémarrages : 1, pid 152402  (210 ms)
+
+== 2. Un arrêt demandé n'est pas relancé
+après stop : exited, redémarrages : 1, pid 0
+
+== 3. Trois copies de la boutique
+p-copie-1	0.0.0.0:18101->8080/tcp
+p-copie-2	0.0.0.0:18102->8080/tcp
+p-copie-3	0.0.0.0:18103->8080/tcp
+
+localhost:18101 → pod 3468c618c17b
+localhost:18102 → pod ad61c065b306
+localhost:18103 → pod e1ad057e651b
+une adresse commune aux trois copies : aucune
