@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Sans orchestrateur : trois serveurs, un en panne avec ses copies perdues, et les questions auxquelles un humain doit répondre</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .perdu{fill:none;stroke:#c2410c;stroke-width:1.2;stroke-dasharray:4 3}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.2;stroke-dasharray:5 4}
+    .lko{fill:none;stroke:#c2410c;stroke-width:2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ko{fill:#7c2d12;stroke:#fb923c}.perdu{stroke:#fb923c}
+      .att{fill:#78350f;stroke:#fbbf24}.ln{stroke:#9ca3af}.lko{stroke:#fb923c}
+    }
+  </style>
+
+  <!-- Serveurs -->
+  <rect x="20" y="30" width="160" height="150" rx="6" class="box"/>
+  <text x="100" y="52" text-anchor="middle" class="b">serveur 1</text>
+  <rect x="36" y="66" width="128" height="30" rx="4" class="acc"/>
+  <text x="100" y="86" text-anchor="middle" class="m">boutique :18101</text>
+  <rect x="36" y="102" width="128" height="30" rx="4" class="acc"/>
+  <text x="100" y="122" text-anchor="middle" class="m">boutique :18102</text>
+  <text x="100" y="164" text-anchor="middle" class="s">mémoire libre ?</text>
+
+  <rect x="200" y="30" width="160" height="150" rx="6" class="box"/>
+  <text x="280" y="52" text-anchor="middle" class="b">serveur 2</text>
+  <rect x="216" y="66" width="128" height="30" rx="4" class="acc"/>
+  <text x="280" y="86" text-anchor="middle" class="m">boutique :18101</text>
+  <text x="280" y="164" text-anchor="middle" class="s">mémoire libre ?</text>
+
+  <rect x="380" y="30" width="160" height="150" rx="6" class="ko"/>
+  <text x="460" y="52" text-anchor="middle" class="b">serveur 3 : en panne</text>
+  <rect x="396" y="66" width="128" height="30" rx="4" class="perdu"/>
+  <text x="460" y="86" text-anchor="middle" class="m">boutique :18101</text>
+  <rect x="396" y="102" width="128" height="30" rx="4" class="perdu"/>
+  <text x="460" y="122" text-anchor="middle" class="m">boutique :18102</text>
+  <line x1="390" y1="60" x2="530" y2="142" class="lko"/>
+  <line x1="530" y1="60" x2="390" y2="142" class="lko"/>
+  <text x="460" y="164" text-anchor="middle" class="s">--restart ne s'exécute plus</text>
+
+  <!-- L'humain -->
+  <rect x="160" y="236" width="220" height="56" rx="6" class="att"/>
+  <text x="270" y="259" text-anchor="middle" class="b">un humain, à 3 h du matin</text>
+  <text x="270" y="278" text-anchor="middle" class="s">ssh, scripts, tableur des ports</text>
+  <line x1="200" y1="236" x2="100" y2="182" class="ln"/>
+  <line x1="270" y1="236" x2="280" y2="182" class="ln"/>
+  <line x1="340" y1="236" x2="460" y2="182" class="ln"/>
+
+  <!-- Les questions -->
+  <rect x="570" y="30" width="270" height="262" rx="6" class="box"/>
+  <text x="590" y="56" class="b">Les questions sans réponse</text>
+  <text x="590" y="86">Placer : quel serveur a de la place ?</text>
+  <text x="590" y="116">Remplacer : qui relance les copies</text>
+  <text x="590" y="134">du serveur 3, et où ?</text>
+  <text x="590" y="164">Ajuster : qui ajoute des copies</text>
+  <text x="590" y="182">pour Noël, et les retire ensuite ?</text>
+  <text x="590" y="212">Mettre à jour : une copie après</text>
+  <text x="590" y="230">l'autre, avec retour possible ?</text>
+  <text x="590" y="260">Joindre : quelle adresse unique</text>
+  <text x="590" y="278">pour toutes les copies ?</text>
+
+  <text x="20" y="320" class="s">Chaque machine se relance elle-même, mais personne ne voit l'ensemble.</text>
+</svg>

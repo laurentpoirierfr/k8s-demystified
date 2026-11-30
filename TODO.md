@@ -66,10 +66,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie I — Comprendre le pourquoi (`content/docs/pourquoi/`)
 
-- [ ] **I.3 L'orchestration** (`pourquoi/orchestration/`) : pourquoi un seul conteneur ne suffit pas : pannes, montée en charge, mises à jour.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 
 ### Partie II — Les fondations (`content/docs/fondations/`)
 
@@ -164,6 +160,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **I.3 L'orchestration** (`pourquoi/orchestration/`, v0.4.0)
+  - [x] I.3.1 Ce qu'une machine ne sait pas faire : `--restart`, trois copies sans adresse (`demo.sh`)
+  - [x] I.3.2 Ce que fait un orchestrateur : boucle de réconciliation, six gestes dans le labo (`demo.sh`)
+  - [x] I.3.3 Kubernetes, et quand s'en passer : origine, apports, coût, alternatives
+  - [x] Schémas : sans orchestrateur, boucle de réconciliation, choisir (clair et sombre)
+  - [x] Labo : le control plane ne reçoit plus les pods des applications (taint)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **I.2 Docker en 20 minutes** (`pourquoi/docker/`, v0.3.0)
   - [x] I.2.1 L'image : Dockerfile, couches, cache, étapes multiples (`demo.sh`)
   - [x] I.2.2 Le conteneur : réseau, journaux, exec, états, stop ou kill (`demo.sh`)

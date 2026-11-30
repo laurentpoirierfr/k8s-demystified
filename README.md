@@ -33,6 +33,8 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | I.2.1 | [`content/docs/pourquoi/docker/image/demo.sh`](content/docs/pourquoi/docker/image/demo.sh) | couches de l'image, cache de construction, image à une ou deux étapes |
 | I.2.2 | [`content/docs/pourquoi/docker/conteneur/demo.sh`](content/docs/pourquoi/docker/conteneur/demo.sh) | réseau, journaux, `exec`, états d'un conteneur, `stop` ou `kill` |
 | I.2.3 | [`content/docs/pourquoi/docker/registre/demo.sh`](content/docs/pourquoi/docker/registre/demo.sh) | image publiée sur GHCR (index multi-architecture), registre local, tag mobile et empreinte |
+| I.3.1 | [`content/docs/pourquoi/orchestration/probleme/demo.sh`](content/docs/pourquoi/orchestration/probleme/demo.sh) | `--restart=always` sur une machine, trois copies sans adresse commune |
+| I.3.2 | [`content/docs/pourquoi/orchestration/orchestrateur/demo.sh`](content/docs/pourquoi/orchestration/orchestrateur/demo.sh) | dans le labo : placer, remplacer, passer à l'échelle, vider un nœud, Service, mise à jour et retour arrière |
 
 ## Construire
 

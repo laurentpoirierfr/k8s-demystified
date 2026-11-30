@@ -41,7 +41,7 @@ Chaque réponse « à la main » marche avec un serveur et une application. Avec
 dix serveurs, cinquante applications et des pannes la nuit, elle ne marche
 plus. Il faut un outil qui **surveille en permanence** l'ensemble et prenne
 ces décisions à notre place : un **orchestrateur**. Kubernetes est le plus
-répandu. Le chapitre I.3 détaillera ce qu'on attend de lui ; le
+répandu. Le [chapitre I.3](../../orchestration/) détaillera ce qu'on attend de lui ; le
 [chapitre I.2](../../docker/) aura d'abord montré comment on construit et on publie une image.
 
 ## L'image du port
