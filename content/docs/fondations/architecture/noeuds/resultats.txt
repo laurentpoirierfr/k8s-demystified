@@ -9,7 +9,7 @@
   noyau 7.0.0-44-generic, runtime containerd://2.3.4, kubelet v1.37.0
 
 == 2. Sur le nœud : les services et les conteneurs
-  kubelet : active, containerd : active
+  kubelet : active, containerd : active
   conteneurs (sudo crictl ps) :
     demo-noeud   boutique       running
     demo-noeud   boutique       running

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" width="860" height="430" role="img" aria-labelledby="titre">
+  <title id="titre">Anatomie du manifeste de la boutique : apiVersion et kind disent quoi, metadata dit qui, spec dit ce qu'on veut et vient du fichier, status dit ce qui est et vient de Kubernetes</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;white-space:pre}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .gr{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1.2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.att{fill:#78350f;stroke:#fbbf24}
+      .gr{fill:#374151;stroke:#6b7280}
+    }
+  </style>
+
+  <!-- Le manifeste -->
+  <rect x="20" y="20" width="420" height="44" rx="4" class="gr"/>
+  <text x="32" y="38" class="m">apiVersion: apps/v1</text>
+  <text x="32" y="56" class="m">kind: Deployment</text>
+
+  <rect x="20" y="70" width="420" height="80" rx="4" class="acc"/>
+  <text x="32" y="88" class="m">metadata:</text>
+  <text x="32" y="106" class="m">  name: boutique</text>
+  <text x="32" y="124" class="m">  namespace: boutique</text>
+  <text x="32" y="142" class="m">  labels: {app: boutique}</text>
+
+  <rect x="20" y="156" width="420" height="134" rx="4" class="ok"/>
+  <text x="32" y="174" class="m">spec:</text>
+  <text x="32" y="192" class="m">  replicas: 2</text>
+  <text x="32" y="210" class="m">  selector: {matchLabels: {app: boutique}}</text>
+  <text x="32" y="228" class="m">  template:            # le modèle de pod</text>
+  <text x="32" y="246" class="m">    metadata: {labels: {app: boutique}}</text>
+  <text x="32" y="264" class="m">    spec:</text>
+  <text x="32" y="282" class="m">      containers: [{name: boutique, image: …}]</text>
+
+  <rect x="20" y="296" width="420" height="98" rx="4" class="att"/>
+  <text x="32" y="314" class="m">status:              # absent du fichier</text>
+  <text x="32" y="332" class="m">  observedGeneration: 1</text>
+  <text x="32" y="350" class="m">  readyReplicas: 2</text>
+  <text x="32" y="368" class="m">  conditions: [Available=True, …]</text>
+  <text x="32" y="386" class="m">metadata.generation: 1   # ajouté aussi</text>
+
+  <!-- Les explications -->
+  <text x="470" y="38" class="b">Quoi</text>
+  <text x="470" y="56" class="s">le type de ressource et la version de son API</text>
+
+  <text x="470" y="92" class="b">Qui</text>
+  <text x="470" y="110" class="s">son nom, son espace de noms, ses étiquettes ;</text>
+  <text x="470" y="128" class="s">nom et espace de noms l'identifient de façon unique</text>
+
+  <text x="470" y="186" class="b">Ce qu'on veut</text>
+  <text x="470" y="204" class="s">l'état voulu, écrit par vous, dans le fichier.</text>
+  <text x="470" y="222" class="s">Ici : 2 copies de ce modèle de pod, et le sélecteur</text>
+  <text x="470" y="240" class="s">qui dit quels pods appartiennent à ce Deployment</text>
+
+  <text x="470" y="322" class="b">Ce qui est</text>
+  <text x="470" y="340" class="s">l'état observé, écrit par Kubernetes, jamais par vous.</text>
+  <text x="470" y="358" class="s">observedGeneration = generation : le contrôleur</text>
+  <text x="470" y="376" class="s">a pris en compte la dernière version de spec</text>
+
+  <text x="20" y="418" class="s">Le fichier ne contient que les trois premiers blocs ; Kubernetes ajoute le quatrième et le tient à jour.</text>
+</svg>

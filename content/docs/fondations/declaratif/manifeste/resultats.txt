@@ -1,0 +1,34 @@
+
+== 1. Ce que dit le serveur d'API d'un champ
+$ kubectl explain deployment.spec.replicas
+  GROUP:      apps
+  KIND:       Deployment
+  VERSION:    v1
+  FIELD: replicas <integer>
+  DESCRIPTION:
+      Number of desired pods. This is a pointer to distinguish between explicit
+
+== 2. spec et status
+juste après apply :
+  spec.replicas=2  generation=1  observedGeneration=1  readyReplicas=(absent)
+une fois les copies prêtes :
+  spec.replicas=2  generation=1  observedGeneration=1  readyReplicas=2
+après apply d'un fichier à 3 copies :
+  spec.replicas=3  generation=2  observedGeneration=2  readyReplicas=2
+une fois les 3 copies prêtes :
+  spec.replicas=3  generation=2  observedGeneration=2  readyReplicas=3
+
+les conditions écrites par le contrôleur :
+  Progressing=True  (NewReplicaSetAvailable)
+  Available=True  (MinimumReplicasAvailable)
+
+== 3. Les étiquettes relient le Deployment à ses pods
+sélecteur du Deployment : app=boutique
+POD                         ÉTIQUETTES
+boutique-68fd9f94dc-bds8p   app:boutique pod-template-hash:68fd9f94dc
+boutique-68fd9f94dc-h6qcl   app:boutique pod-template-hash:68fd9f94dc
+boutique-68fd9f94dc-wk8x9   app:boutique pod-template-hash:68fd9f94dc
+
+== 4. Un champ mal orthographié
+$ kubectl apply -f faute.yaml   (replica au lieu de replicas)
+  refusé : unknown field "spec.replica"

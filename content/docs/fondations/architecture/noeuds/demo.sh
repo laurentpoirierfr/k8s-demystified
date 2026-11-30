@@ -15,7 +15,7 @@ CTX=${CTX:-k8s-demystified}
 NOEUD=${NOEUD:-k8s-demystified-m02}
 NS=demo-noeud
 k() { kubectl --context "$CTX" "$@"; }
-sur() { minikube -p "$CTX" ssh -n "$NOEUD" -- "$@"; }
+sur() { minikube -p "$CTX" ssh -n "$NOEUD" -- "$@" | tr -d '\r'; } # minikube ssh renvoie des fins de ligne \r\n
 trap 'k delete namespace "$NS" --wait=false >/dev/null 2>&1 || true' EXIT
 titre() { printf '\n== %s\n' "$1"; }
 

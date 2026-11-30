@@ -1,0 +1,31 @@
+
+== 1. Impératif : la même commande, deux fois
+$ kubectl create deployment boutique --image=…/boutique:0.1.0   (essai 1)
+  deployment.apps/boutique created
+$ kubectl create deployment boutique --image=…/boutique:0.1.0   (essai 2)
+  refusé : deployments.apps "boutique" already exists
+
+== 2. Déclaratif : le même fichier, deux fois
+$ kubectl apply -f boutique.yaml   (essai 1)
+  namespace/boutique created
+  deployment.apps/postgres created
+  service/postgres created
+  deployment.apps/boutique created
+  service/boutique created
+$ kubectl apply -f boutique.yaml   (essai 2)
+  namespace/boutique unchanged
+  deployment.apps/postgres unchanged
+  service/postgres unchanged
+  deployment.apps/boutique unchanged
+  service/boutique unchanged
+
+== 3. Quel que soit l'état de départ
+à la main : Service postgres supprimé, boutique passée à 4 copies
+$ kubectl apply -f boutique.yaml
+  namespace/boutique unchanged
+  deployment.apps/postgres unchanged
+  service/postgres created
+  deployment.apps/boutique configured
+  service/boutique unchanged
+copies de la boutique demandées : 2
+Service postgres : service/postgres

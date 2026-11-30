@@ -38,6 +38,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | II.1.1 | [`content/docs/fondations/architecture/control-plane/demo.sh`](content/docs/fondations/architecture/control-plane/demo.sh) | composants du control plane, requête HTTP de kubectl, contenu d'etcd |
 | II.1.2 | [`content/docs/fondations/architecture/noeuds/demo.sh`](content/docs/fondations/architecture/noeuds/demo.sh) | capacité d'un nœud, conteneurs vus par crictl, bail du nœud, règles de kube-proxy |
 | II.1.3 | [`content/docs/fondations/architecture/parcours/demo.sh`](content/docs/fondations/architecture/parcours/demo.sh) | parcours d'un pod ; sans planificateur, sans kubelet, sans serveur d'API (arrête des composants du labo) |
+| II.2.1 | [`content/docs/fondations/declaratif/imperatif/demo.sh`](content/docs/fondations/declaratif/imperatif/demo.sh) | `create` deux fois, `apply` deux fois, `apply` sur un cluster modifié à la main |
+| II.2.2 | [`content/docs/fondations/declaratif/manifeste/demo.sh`](content/docs/fondations/declaratif/manifeste/demo.sh) | `kubectl explain`, `spec` et `status`, `generation`, étiquettes, champ refusé |
+| II.2.3 | [`content/docs/fondations/declaratif/ecart/demo.sh`](content/docs/fondations/declaratif/ecart/demo.sh) | `kubectl diff`, dérive corrigée par `apply`, les deux boucles |
 
 ## Construire
 
