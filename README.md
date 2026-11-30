@@ -26,11 +26,29 @@ dans [`TODO.md`](TODO.md).
 
 Prérequis : [Hugo](https://gohugo.io/) extended et Go (le thème
 [Hugo Book](https://github.com/alex-shpak/hugo-book) est un module Hugo).
+`make help` liste les raccourcis :
 
 ```bash
-hugo server                                  # http://localhost:1313/k8s-demystified/
-pdf/construit.sh public/k8s-demystified.pdf  # le livre en PDF (Docker ou Podman)
+make serve        # http://localhost:1313/k8s-demystified/
+make verifie      # construction, liens, numérotation, licence, exemples
+make pdf          # le livre en PDF (Docker ou Podman)
+make release V=0.2.0 T="Chapitre II.3 Le Pod"
 ```
+
+## Le labo et l'application fil rouge
+
+Les exercices tournent sur un cluster minikube de trois nœuds, aux versions de
+[`versions.env`](versions.env) :
+
+```bash
+make labo         # crée le cluster (podman ou docker)
+make labo-image   # construit l'image de la boutique et la charge dans le cluster
+make labo-essai   # vérifie que la boutique et sa base tournent
+make labo-arrete  # arrête le cluster sans le supprimer
+```
+
+L'application fil rouge, l'API de la boutique en Go et PostgreSQL, est décrite
+dans [`exemples/boutique/`](exemples/boutique/).
 
 Le site et le PDF sont publiés sur GitHub Pages à chaque fusion dans `main`
 (`.github/workflows/pages.yml`).
@@ -39,7 +57,8 @@ Le site et le PDF sont publiés sur GitHub Pages à chaque fusion dans `main`
 
 ```
 content/docs/<partie>/<chapitre>/   un chapitre : _index.md et trois pages
-exemples/                           application fil rouge et programmes des exercices
+exemples/boutique/                  l'API fil rouge (Go, PostgreSQL), sa CI GitHub Actions
+labo/                               le cluster des exercices (minikube)
 static/couverture.svg               couverture du site et du PDF
 archives/                           anciennes notes, à reprendre dans les chapitres
 TODO.md                             suivi de la rédaction (non publié)

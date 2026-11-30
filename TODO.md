@@ -28,6 +28,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - **déploiement** : Argo CD, en GitOps (chapitre V.3) ; Flux seulement cité
     comme alternative.
   - Cloud : à préciser pour le chapitre V.4 (EKS, AKS, GKE ou on-premise).
+- **Captures d'écran** : vues k9s pour rendre le cluster vivant (pods qui
+  redémarrent, répliques qui montent, journaux). k9s est installé ; reste à
+  choisir l'outil de capture (vhs ou freeze de Charm, pour un rendu SVG ou PNG
+  reproductible, en clair et en sombre) et à l'essayer sur le chapitre II.3.
+- **Labo** : `make labo` (minikube, profil `k8s-demystified`, 3 nœuds,
+  metrics-server), `make labo-image`, `make labo-essai` ; versions dans
+  `versions.env`.
 - **Matière première** : les anciennes notes du dépôt sont dans `archives/`
   (principes, Compose ou pod, volumes, ressources, travaux pratiques, Helm,
   chart `my-chart-demo`, `helmfile.yaml`, Nexus). À reprendre dans les
@@ -40,11 +47,20 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 ### Socle
 
 - [x] Squelette Hugo + Hugo Book, couverture, licence, PDF, workflow GitHub Pages
-- [ ] Application fil rouge : API de la boutique en Go + PostgreSQL, image construite
-      et publiée par GitHub Actions (`exemples/boutique/`, voir le skill go-api)
-- [ ] Labo de référence : script de création d'un cluster kind pour les exercices
-- [ ] Décider des versions figées : Kubernetes, kind, Helm, Helmfile, Kustomize
-- [ ] Activer GitHub Pages (source : GitHub Actions) et publier la v0.1.0
+- [x] Application fil rouge : API de la boutique en Go + PostgreSQL (`exemples/boutique/`),
+      sondes, métriques, arrêt propre ; testée sur PostgreSQL 18 et dans le labo
+- [x] CI GitHub Actions de la boutique : tests, image multi-architecture,
+      publication sur GHCR au tag `boutique-vX.Y.Z` (`.github/workflows/boutique.yml`)
+- [ ] Publier la première image : tag `boutique-v0.1.0` (après le push)
+- [x] Labo de référence : minikube 3 nœuds (`labo/labo.sh`, `make labo`), annexe C
+      présentera aussi kind et k3d
+- [x] Versions figées (`versions.env`) : Kubernetes v1.37.0, minikube v1.39.0,
+      Helm v4.3.1, Helmfile 1.8.3, Go 1.27.4, PostgreSQL 18 ; Kustomize = `kubectl kustomize`
+- [x] Makefile du livre (`make help`)
+- [ ] Captures k9s : choisir l'outil de capture, l'essayer
+- [ ] Ingress (III.3) : ingress-nginx est arrêté depuis mars 2026 ; choisir
+      entre un autre contrôleur Ingress (Traefik) et la Gateway API
+- [x] Activer GitHub Pages (source : GitHub Actions) et publier la v0.1.0
 
 
 ### Partie I — Comprendre le pourquoi (`content/docs/pourquoi/`)
