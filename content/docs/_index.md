@@ -1,0 +1,54 @@
+---
+title: Chapitres
+weight: 1
+bookFlatSection: true
+---
+
+# Chapitres
+
+Bienvenue dans **k8s demystified**. Le livre est organisé en cinq parties,
+du pourquoi au comment ; chaque partie s'appuie sur la précédente.
+Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
+
+**[Partie I — Comprendre le pourquoi](pourquoi/)**
+
+- **I.1** Des serveurs aux conteneurs
+- **I.2** Docker en 20 minutes
+- **I.3** L'orchestration
+
+**[Partie II — Les fondations](fondations/)**
+
+- **II.1** L'architecture d'un cluster
+- **II.2** Le modèle déclaratif
+- **II.3** Le Pod, la brique de base
+- **II.4** Deployments et ReplicaSets
+- **II.5** Services et réseau
+
+**[Partie III — Faire tourner une vraie application](application/)**
+
+- **III.1** ConfigMaps et Secrets
+- **III.2** Le stockage : volumes, PV et PVC
+- **III.3** Ingress et exposition vers l'extérieur
+- **III.4** Health checks
+- **III.5** Requests, limits et autoscaling
+
+**[Partie IV — Exploiter au quotidien](exploitation/)**
+
+- **IV.1** kubectl, les commandes indispensables
+- **IV.2** Débugger un pod qui ne démarre pas
+- **IV.3** Logs, métriques et observabilité
+- **IV.4** Namespaces, RBAC et sécurité
+
+**[Partie V — Industrialiser](industrialisation/)**
+
+- **V.1** Helm et Kustomize
+- **V.2** Helmfile
+- **V.3** CI/CD et GitOps
+- **V.4** Cloud managé ou on-premise ?
+
+**[Annexes](annexes/)**
+
+- **A** Glossaire
+- **B** Aide-mémoire kubectl
+- **C** Monter un labo local
+- **D** Les pièges classiques et les idées reçues

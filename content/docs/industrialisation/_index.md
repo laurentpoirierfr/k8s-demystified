@@ -1,0 +1,14 @@
+---
+title: "V. Industrialiser"
+bookCollapseSection: true
+weight: 5
+---
+
+# Partie V — Industrialiser
+
+Déployer de façon reproductible, en production.
+
+- **V.1** Helm et Kustomize : paqueter l'application et décliner ses manifestes par environnement.
+- **V.2** Helmfile : décrire dans un seul fichier tous les charts d'un environnement, leurs valeurs et leur ordre.
+- **V.3** CI/CD et GitOps : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
+- **V.4** Cloud managé ou on-premise ? : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.

@@ -1,0 +1,95 @@
+---
+title: k8s demystified
+bookToC: false
+---
+
+# k8s demystified
+
+*Kubernetes expliqué aux collègues qui n'en ont jamais fait, du pourquoi au comment.*
+
+## Préface
+
+Ce livre rend Kubernetes accessible à ceux qui n'en ont jamais fait :
+développeurs, ops et profils techniques à l'aise avec la ligne de commande.
+Il ne demande aucun prérequis sur Kubernetes.
+
+On part du *pourquoi* avant le *comment*. Le livre compte cinq parties, et
+chacune s'appuie sur la précédente : comprendre le problème, poser les
+fondations, faire tourner une vraie application, l'exploiter au quotidien,
+puis industrialiser son déploiement.
+
+**Le fil rouge.** La même petite application, l'API de la boutique en ligne
+et sa base PostgreSQL, est déployée tout au long du livre. Chaque chapitre
+l'enrichit d'un cran : un pod, puis un déploiement, un service, sa
+configuration, son stockage, son exposition, ses sondes, jusqu'à un
+déploiement GitOps.
+
+**Les images.** Le cluster est un port, les nodes sont les navires, les pods
+les conteneurs qu'on y charge, et le control plane la capitainerie qui décide
+où chaque conteneur embarque. Le modèle déclaratif fonctionne comme un
+thermostat : on règle la température voulue, et le système corrige l'écart.
+
+**Chaque chapitre suit le même format** : le concept, un schéma, un exercice
+pratique sur un cluster local, puis « ce qu'il faut retenir ». Les exercices
+se font sur un labo monté en quelques minutes (voir l'annexe C).
+
+## Table des matières
+
+Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
+
+### [Partie I — Comprendre le pourquoi](docs/pourquoi/)
+
+*Avant toute commande, comprendre quel problème Kubernetes résout.*
+
+- **I.1** Des serveurs aux conteneurs : le problème que Kubernetes résout : dépendances, environnements, densité.
+- **I.2** Docker en 20 minutes : images, conteneurs, registres : de quoi construire et lancer l'API de la boutique.
+- **I.3** L'orchestration : pourquoi un seul conteneur ne suffit pas : pannes, montée en charge, mises à jour.
+
+### [Partie II — Les fondations](docs/fondations/)
+
+*Les concepts de base, sans lesquels le reste n'a pas de sens.*
+
+- **II.1** L'architecture d'un cluster : control plane, nodes, etcd, kubelet : qui fait quoi dans le port.
+- **II.2** Le modèle déclaratif : on décrit l'état voulu, Kubernetes s'occupe d'y arriver, comme un thermostat.
+- **II.3** Le Pod, la brique de base : un ou plusieurs conteneurs qui partagent réseau et volumes, et pourquoi on n'en crée presque jamais à la main.
+- **II.4** Deployments et ReplicaSets : déployer, passer à l'échelle, mettre à jour sans coupure et revenir en arrière.
+- **II.5** Services et réseau : comment les pods se trouvent entre eux malgré des adresses qui changent.
+
+### [Partie III — Faire tourner une vraie application](docs/application/)
+
+*D'un pod isolé à une application complète, configurée et exposée.*
+
+- **III.1** ConfigMaps et Secrets : sortir la configuration et les mots de passe de l'image.
+- **III.2** Le stockage : volumes, PV et PVC : garder les données de PostgreSQL quand le pod redémarre.
+- **III.3** Ingress et exposition vers l'extérieur : un nom de domaine et HTTPS pour l'API de la boutique.
+- **III.4** Health checks : sondes liveness, readiness et startup : redémarrer ce qui est bloqué, n'envoyer du trafic qu'à ce qui est prêt.
+- **III.5** Requests, limits et autoscaling : réserver le processeur et la mémoire, et ajouter des pods quand la charge monte (HPA).
+
+### [Partie IV — Exploiter au quotidien](docs/exploitation/)
+
+*Les réflexes pour diagnostiquer, surveiller et sécuriser un cluster.*
+
+- **IV.1** kubectl, les commandes indispensables : lire, filtrer, modifier et suivre les ressources du cluster.
+- **IV.2** Débugger un pod qui ne démarre pas : CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled : lire les symptômes et trouver la cause.
+- **IV.3** Logs, métriques et observabilité : journaux, Prometheus et Grafana : voir ce qui se passe avant que l'utilisateur ne le signale.
+- **IV.4** Namespaces, RBAC et sécurité : isoler les équipes, donner le droit juste, et les bonnes pratiques de sécurité.
+
+### [Partie V — Industrialiser](docs/industrialisation/)
+
+*Déployer de façon reproductible, en production.*
+
+- **V.1** Helm et Kustomize : paqueter l'application et décliner ses manifestes par environnement.
+- **V.2** Helmfile : décrire dans un seul fichier tous les charts d'un environnement, leurs valeurs et leur ordre.
+- **V.3** CI/CD et GitOps : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
+- **V.4** Cloud managé ou on-premise ? : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
+
+### [Annexes](docs/annexes/)
+
+- **A** Glossaire : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
+- **B** Aide-mémoire kubectl : les commandes du quotidien sur une page.
+- **C** Monter un labo local : kind, minikube ou k3d : un cluster sur son poste pour les exercices.
+- **D** Les pièges classiques et les idées reçues : ce qui surprend tout le monde la première fois.
+
+Le sommaire est toujours visible dans la marge de gauche : un clic sur une
+partie l'ouvre, et les liens en bas de page mènent au chapitre précédent ou
+suivant.

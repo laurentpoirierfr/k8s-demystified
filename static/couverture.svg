@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-labelledby="titre">
+  <title id="titre">Couverture : k8s demystified, Kubernetes du pourquoi au comment. Un port où une grue dépose des conteneurs sur deux navires.</title>
+  <style>
+    .serif{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+    .sans{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    .tr{fill:none;stroke:#7dd3fc;stroke-width:2}
+    .bx{fill:#13314f;stroke:#7dd3fc;stroke-width:1.5}
+    .bx2{fill:#0c4a6e;stroke:#7dd3fc;stroke-width:1.5}
+    .co{fill:#f47230;stroke:#fdba74;stroke-width:1.5}
+    .eau{fill:none;stroke:#2b4a6f;stroke-width:1.5}
+  </style>
+  <defs>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#7dd3fc" opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- Fond et cadre -->
+  <rect width="600" height="900" fill="#0f1e33"/>
+  <rect x="28" y="28" width="544" height="844" fill="none" stroke="#2b4a6f" stroke-width="1.5"/>
+  <rect x="36" y="36" width="528" height="828" fill="none" stroke="#2b4a6f" stroke-width="0.75"/>
+
+  <!-- Titre -->
+  <text x="300" y="118" text-anchor="middle" class="sans" font-size="15" letter-spacing="5" fill="#7dd3fc">CONTENEURS · ORCHESTRATION</text>
+  <text x="300" y="236" text-anchor="middle" class="serif" font-size="104" fill="#f8fafc">k8s</text>
+  <text x="300" y="318" text-anchor="middle" class="serif" font-size="64" font-style="italic" fill="#f8fafc">demystified</text>
+  <line x1="240" y1="356" x2="360" y2="356" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="300" y="398" text-anchor="middle" class="serif" font-size="22" font-style="italic" fill="#cbd5e1">Kubernetes, du pourquoi au comment</text>
+
+  <!-- Illustration : le port (cluster), la grue (control plane),
+       les navires (nodes) et leurs conteneurs (pods) -->
+  <rect x="60" y="450" width="480" height="360" fill="url(#points)"/>
+
+  <!-- Quai et grue -->
+  <rect x="452" y="700" width="88" height="110" class="bx"/>
+  <line x1="496" y1="700" x2="496" y2="496" class="tr" stroke-width="3"/>
+  <line x1="478" y1="700" x2="496" y2="620" class="tr"/>
+  <line x1="514" y1="700" x2="496" y2="620" class="tr"/>
+  <line x1="110" y1="496" x2="530" y2="496" class="tr" stroke-width="3"/>
+  <line x1="496" y1="470" x2="140" y2="496" class="tr" stroke-width="1"/>
+  <line x1="496" y1="470" x2="530" y2="496" class="tr" stroke-width="1"/>
+  <line x1="496" y1="470" x2="496" y2="496" class="tr" stroke-width="1"/>
+  <rect x="482" y="508" width="28" height="22" rx="2" class="bx2"/>
+  <!-- Chariot, câble et conteneur en cours de dépose -->
+  <rect x="345" y="490" width="30" height="12" rx="2" class="bx2"/>
+  <line x1="360" y1="502" x2="360" y2="590" class="tr" stroke-width="1.2"/>
+  <rect x="340" y="590" width="40" height="24" rx="2" class="co"/>
+
+  <!-- Navire 1 -->
+  <polygon points="72,694 262,694 248,736 86,736" class="bx"/>
+  <rect x="96" y="670" width="40" height="24" rx="2" class="bx2"/>
+  <rect x="140" y="670" width="40" height="24" rx="2" class="co"/>
+  <rect x="184" y="670" width="40" height="24" rx="2" class="bx2"/>
+  <rect x="118" y="646" width="40" height="24" rx="2" class="bx2"/>
+  <rect x="162" y="646" width="40" height="24" rx="2" class="bx2"/>
+
+  <!-- Navire 2 -->
+  <polygon points="282,694 442,694 428,736 296,736" class="bx"/>
+  <rect x="300" y="670" width="40" height="24" rx="2" class="bx2"/>
+  <rect x="344" y="670" width="40" height="24" rx="2" class="bx2"/>
+  <rect x="388" y="670" width="40" height="24" rx="2" class="co"/>
+  <rect x="322" y="646" width="40" height="24" rx="2" class="bx2"/>
+  <rect x="340" y="622" width="40" height="24" rx="2" fill="none" stroke="#fdba74" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- Eau -->
+  <path d="M64,752 q16,-8 32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0" class="eau"/>
+  <path d="M80,774 q16,-8 32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0 t32,0" class="eau"/>
+
+  <!-- Pied -->
+  <text x="300" y="846" text-anchor="middle" class="sans" font-size="13" letter-spacing="4" fill="#64748b">CLUSTER · PODS · DÉPLOIEMENT · GITOPS</text>
+</svg>
