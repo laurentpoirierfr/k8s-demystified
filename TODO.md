@@ -69,10 +69,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie II — Les fondations (`content/docs/fondations/`)
 
-- [ ] **II.2 Le modèle déclaratif** (`fondations/declaratif/`) : on décrit l'état voulu, Kubernetes s'occupe d'y arriver, comme un thermostat.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **II.3 Le Pod, la brique de base** (`fondations/pod/`) : un ou plusieurs conteneurs qui partagent réseau et volumes, et pourquoi on n'en crée presque jamais à la main.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -156,6 +152,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **II.2 Le modèle déclaratif** (`fondations/declaratif/`, v0.6.0)
+  - [x] Manifeste de la boutique : `manifeste/boutique.yaml` (espace de noms, 2 Deployments, 2 Services)
+  - [x] II.2.1 Impératif ou déclaratif : le thermostat, `create` ou `apply` (`demo.sh`)
+  - [x] II.2.2 Anatomie d'un manifeste : spec, status, generation, étiquettes (`demo.sh`)
+  - [x] II.2.3 Kubernetes corrige l'écart : `diff`, dérive, deux boucles (`demo.sh`)
+  - [x] Schémas : thermostat, anatomie, deux boucles (clair et sombre)
+  - [x] Correctif II.1 : `minikube ssh` renvoyait des `\r` dans les résultats
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **II.1 L'architecture d'un cluster** (`fondations/architecture/`, v0.5.0)
   - [x] II.1.1 Le control plane : composants, pods statiques, API REST, etcd (`demo.sh`)
   - [x] II.1.2 Les nœuds : kubelet, containerd, kube-proxy, CNI, bail (`demo.sh`)

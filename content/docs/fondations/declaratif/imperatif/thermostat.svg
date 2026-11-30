@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Le thermostat et Kubernetes : une consigne, une mesure, un écart, et une action qui le corrige, recommencée sans fin</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.att{fill:#78350f;stroke:#fbbf24}
+      .ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Thermostat -->
+  <text x="20" y="24" class="b">Le thermostat</text>
+  <rect x="20" y="40" width="120" height="50" rx="6" class="acc"/>
+  <text x="80" y="61" text-anchor="middle" class="b">consigne</text>
+  <text x="80" y="79" text-anchor="middle" class="m">21 °C</text>
+  <line x1="140" y1="65" x2="188" y2="65" class="ln" marker-end="url(#f)"/>
+  <rect x="190" y="40" width="130" height="50" rx="6" class="ok"/>
+  <text x="255" y="61" text-anchor="middle" class="b">thermostat</text>
+  <text x="255" y="79" text-anchor="middle" class="s">compare</text>
+  <line x1="255" y1="90" x2="255" y2="128" class="ln" marker-end="url(#f)"/>
+  <text x="264" y="114" class="s">écart : 2 °C</text>
+  <rect x="190" y="130" width="130" height="44" rx="6" class="att"/>
+  <text x="255" y="157" text-anchor="middle" class="b">chaudière</text>
+  <line x1="190" y1="152" x2="142" y2="152" class="ln" marker-end="url(#f)"/>
+  <rect x="20" y="130" width="120" height="44" rx="6" class="box"/>
+  <text x="80" y="150" text-anchor="middle" class="b">la pièce</text>
+  <text x="80" y="166" text-anchor="middle" class="m">19 °C</text>
+  <path d="M80,174 L80,206 L340,206 L340,65 L322,65" class="ln" marker-end="url(#f)"/>
+  <text x="210" y="224" text-anchor="middle" class="s">mesure, toutes les minutes</text>
+
+  <line x1="410" y1="12" x2="410" y2="252" class="sep"/>
+
+  <!-- Kubernetes -->
+  <text x="440" y="24" class="b">Kubernetes</text>
+  <rect x="440" y="40" width="140" height="50" rx="6" class="acc"/>
+  <text x="510" y="61" text-anchor="middle" class="b">spec</text>
+  <text x="510" y="79" text-anchor="middle" class="m">replicas: 2</text>
+  <line x1="580" y1="65" x2="628" y2="65" class="ln" marker-end="url(#f)"/>
+  <rect x="630" y="40" width="140" height="50" rx="6" class="ok"/>
+  <text x="700" y="61" text-anchor="middle" class="b">contrôleur</text>
+  <text x="700" y="79" text-anchor="middle" class="s">compare</text>
+  <line x1="700" y1="90" x2="700" y2="128" class="ln" marker-end="url(#f)"/>
+  <text x="709" y="114" class="s">écart : 1 pod</text>
+  <rect x="630" y="130" width="140" height="44" rx="6" class="att"/>
+  <text x="700" y="157" text-anchor="middle" class="b">crée un pod</text>
+  <line x1="630" y1="152" x2="582" y2="152" class="ln" marker-end="url(#f)"/>
+  <rect x="440" y="130" width="140" height="44" rx="6" class="box"/>
+  <text x="510" y="150" text-anchor="middle" class="b">le cluster</text>
+  <text x="510" y="166" text-anchor="middle" class="m">1 pod</text>
+  <path d="M510,174 L510,206 L790,206 L790,65 L772,65" class="ln" marker-end="url(#f)"/>
+  <text x="650" y="224" text-anchor="middle" class="s">status, observé en continu</text>
+
+  <text x="20" y="276" class="s">On ne dit jamais « chauffe 10 minutes » ni « lance un pod » : on fixe la consigne, et la boucle corrige l'écart,</text>
+  <text x="20" y="294" class="s">quelle qu'en soit la cause (fenêtre ouverte, pod qui plante).</text>
+</svg>

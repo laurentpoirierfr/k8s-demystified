@@ -1,0 +1,21 @@
+
+== 1. kubectl diff avant apply
+fichier identique au cluster :
+  aucun écart (code de sortie 0)
+fichier modifié (LOG_LEVEL ajouté) :
+  +        - name: LOG_LEVEL
+  +          value: DEBUG
+
+== 2. La dérive
+à la main : kubectl scale --replicas=5 → 5 demandées, 5 prêtes
+kubectl diff -f boutique.yaml :
+  -  replicas: 5
+  +  replicas: 2
+  apply : deployment.apps/boutique configured
+après apply : 2 demandées, 2 prêtes
+
+== 3. Deux boucles
+pod supprimé : 2 demandées, 2 prêtes 5 s plus tard
+Deployment supprimé : 20 s plus tard, il est absent, avec 0 pod(s)
+  apply : deployment.apps/boutique created
+après apply : 2 demandées, 2 prêtes

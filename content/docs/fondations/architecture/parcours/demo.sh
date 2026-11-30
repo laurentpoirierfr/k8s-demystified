@@ -19,7 +19,7 @@ NOEUD=${NOEUD:-k8s-demystified-m02}
 NS=demo-parcours
 IMAGE=ghcr.io/laurentpoirierfr/boutique:0.1.0
 k() { kubectl --context "$CTX" "$@"; }
-sur() { local n=$1; shift; minikube -p "$CTX" ssh -n "$n" -- "$@"; }
+sur() { local n=$1; shift; minikube -p "$CTX" ssh -n "$n" -- "$@" | tr -d '\r'; }
 ms() { echo $((($(date +%s%N) - $1) / 1000000)); }
 titre() { printf '\n== %s\n' "$1"; }
 

@@ -32,7 +32,7 @@ k -n kube-system get pods -l tier=control-plane \
 	-o custom-columns='COMPOSANT:.metadata.labels.component,NŒUD:.spec.nodeName,ÉTAT:.status.phase'
 echo
 echo "Ils sont lancés par le kubelet du nœud, depuis des fichiers (pods statiques) :"
-minikube -p "$CTX" ssh -n "$CP" -- ls /etc/kubernetes/manifests | tr -s ' \t' '\n' | grep . | sed 's/^/  /'
+minikube -p "$CTX" ssh -n "$CP" -- ls /etc/kubernetes/manifests | tr -d '\r' | tr -s ' \t' '\n' | grep . | sed 's/^/  /'
 
 titre "2. kubectl ne parle qu'au serveur d'API"
 echo "\$ kubectl get nodes -v=6"
