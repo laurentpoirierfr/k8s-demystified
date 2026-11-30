@@ -1,0 +1,70 @@
+name: Boutique (API fil rouge)
+
+# Tests à chaque modification de l'application ; image publiée sur GHCR
+# pour chaque tag boutique-vX.Y.Z (ghcr.io/<propriétaire>/boutique:X.Y.Z).
+on:
+  push:
+    branches: [main, develop]
+    paths: ["exemples/boutique/**", ".github/workflows/boutique.yml"]
+    tags: ["boutique-v*"]
+  pull_request:
+    paths: ["exemples/boutique/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+defaults:
+  run:
+    working-directory: exemples/boutique
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: exemples/boutique/go.mod
+          cache-dependency-path: exemples/boutique/go.sum
+      - name: Format
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version et nom de l'image
+        id: meta
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/boutique"
+          if [[ "$GITHUB_REF" == refs/tags/boutique-v* ]]; then
+            version="${GITHUB_REF_NAME#boutique-v}"
+            publier=true
+          else
+            version="0.0.0-${GITHUB_SHA::7}"
+            publier=false
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "publier=$publier" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - if: steps.meta.outputs.publier == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: exemples/boutique
+          platforms: linux/amd64,linux/arm64
+          build-args: VERSION=${{ steps.meta.outputs.version }}
+          push: ${{ steps.meta.outputs.publier == 'true' }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+            ${{ steps.meta.outputs.image }}:latest

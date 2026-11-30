@@ -1,0 +1,50 @@
+baseURL: https://laurentpoirierfr.github.io/k8s-demystified/
+locale: fr-FR
+defaultContentLanguage: fr
+title: k8s demystified
+copyright: "© 2026 Laurent Poirier · texte sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), code sous licence MIT"
+enableRobotsTXT: true
+enableGitInfo: true
+
+module:
+  imports:
+    - path: github.com/alex-shpak/hugo-book
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+        title: true
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+  highlight:
+    noClasses: false   # couleurs par classes CSS, voir assets/styles/custom.css
+
+menu:
+  after:
+    - name: Livre en PDF
+      url: https://laurentpoirierfr.github.io/k8s-demystified/k8s-demystified.pdf
+      weight: 10
+    - name: Dépôt GitHub
+      url: https://github.com/laurentpoirierfr/k8s-demystified
+      weight: 20
+
+params:
+  description: Kubernetes expliqué aux collègues qui n'en ont jamais fait, du pourquoi au comment.
+  BookTheme: auto
+  BookSection: docs
+  BookToC: true
+  BookBreadcrumbs: true
+  BookSearch: true
+  BookComments: false
+  BookRepo: https://github.com/laurentpoirierfr/k8s-demystified
+  # Les deux liens suivants sont calculés par layouts/_partials/docs/links/ :
+  # le partial docs/text/template de hugo-book met le lien en cache sous une
+  # clé indépendante de la page, et toutes les pages recevraient le même.
+  BookLastChangeLink: true
+  BookEditLink: true
+  BookDateFormat: "2 January 2006"

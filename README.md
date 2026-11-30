@@ -1,129 +1,75 @@
 # k8s demystified
 
-![k8s](./k8s/assets/robots.svg)
+Kubernetes expliqué aux collègues qui n'en ont jamais fait, du pourquoi au
+comment : un livre en ligne en cinq parties, avec un exercice pratique par
+chapitre.
 
-## Pré-requis
+- Livre en ligne : <https://laurentpoirierfr.github.io/k8s-demystified/>
+- Livre en PDF : <https://laurentpoirierfr.github.io/k8s-demystified/k8s-demystified.pdf>
 
-* https://kubernetes.io/docs/tasks/tools/
-* https://helm.sh/docs/helm/helm_install/
-* https://github.com/helmfile/helmfile
-* https://k9scli.io/topics/install/
-* https://github.com/mkimuram/k8sviz
-* https://kompose.io/
+## Plan
 
+| Partie | Contenu |
+|---|---|
+| I. Comprendre le pourquoi | des serveurs aux conteneurs, Docker, l'orchestration |
+| II. Les fondations | architecture d'un cluster, modèle déclaratif, Pod, Deployments, Services |
+| III. Faire tourner une vraie application | ConfigMaps et Secrets, stockage, Ingress, sondes, ressources et HPA |
+| IV. Exploiter au quotidien | kubectl, débogage, observabilité, namespaces et RBAC |
+| V. Industrialiser | Helm et Kustomize, Helmfile, CI/CD et GitOps, cloud managé ou on-premise |
+| Annexes | glossaire, aide-mémoire kubectl, labo local, pièges classiques |
 
-## Minikube addons
+Le fil rouge est l'API de la boutique en ligne et sa base PostgreSQL,
+déployées et enrichies de chapitre en chapitre. Le suivi de la rédaction est
+dans [`TODO.md`](TODO.md).
 
-```bash
-minikube addons list
+## Construire
 
-|-----------------------------|----------|--------------|--------------------------------|
-|         ADDON NAME          | PROFILE  |    STATUS    |           MAINTAINER           |
-|-----------------------------|----------|--------------|--------------------------------|
-| ambassador                  | minikube | disabled     | 3rd party (Ambassador)         |
-| auto-pause                  | minikube | disabled     | minikube                       |
-| cloud-spanner               | minikube | disabled     | Google                         |
-| csi-hostpath-driver         | minikube | disabled     | Kubernetes                     |
-| dashboard                   | minikube | disabled     | Kubernetes                     |
-| default-storageclass        | minikube | enabled ✅   | Kubernetes                     |
-| efk                         | minikube | disabled     | 3rd party (Elastic)            |
-| freshpod                    | minikube | disabled     | Google                         |
-| gcp-auth                    | minikube | disabled     | Google                         |
-| gvisor                      | minikube | disabled     | minikube                       |
-| headlamp                    | minikube | disabled     | 3rd party (kinvolk.io)         |
-| helm-tiller                 | minikube | disabled     | 3rd party (Helm)               |
-| inaccel                     | minikube | disabled     | 3rd party (InAccel             |
-|                             |          |              | [info@inaccel.com])            |
-| ingress                     | minikube | disabled     | Kubernetes                     |
-| ingress-dns                 | minikube | disabled     | minikube                       |
-| inspektor-gadget            | minikube | disabled     | 3rd party                      |
-|                             |          |              | (inspektor-gadget.io)          |
-| istio                       | minikube | disabled     | 3rd party (Istio)              |
-| istio-provisioner           | minikube | disabled     | 3rd party (Istio)              |
-| kong                        | minikube | disabled     | 3rd party (Kong HQ)            |
-| kubeflow                    | minikube | disabled     | 3rd party                      |
-| kubevirt                    | minikube | disabled     | 3rd party (KubeVirt)           |
-| logviewer                   | minikube | disabled     | 3rd party (unknown)            |
-| metallb                     | minikube | disabled     | 3rd party (MetalLB)            |
-| metrics-server              | minikube | disabled     | Kubernetes                     |
-| nvidia-device-plugin        | minikube | disabled     | 3rd party (NVIDIA)             |
-| nvidia-driver-installer     | minikube | disabled     | 3rd party (NVIDIA)             |
-| nvidia-gpu-device-plugin    | minikube | disabled     | 3rd party (NVIDIA)             |
-| olm                         | minikube | disabled     | 3rd party (Operator Framework) |
-| pod-security-policy         | minikube | disabled     | 3rd party (unknown)            |
-| portainer                   | minikube | disabled     | 3rd party (Portainer.io)       |
-| registry                    | minikube | disabled     | minikube                       |
-| registry-aliases            | minikube | disabled     | 3rd party (unknown)            |
-| registry-creds              | minikube | disabled     | 3rd party (UPMC Enterprises)   |
-| storage-provisioner         | minikube | enabled ✅   | minikube                       |
-| storage-provisioner-gluster | minikube | disabled     | 3rd party (Gluster)            |
-| storage-provisioner-rancher | minikube | disabled     | 3rd party (Rancher)            |
-| volcano                     | minikube | disabled     | third-party (volcano)          |
-| volumesnapshots             | minikube | disabled     | Kubernetes                     |
-| yakd                        | minikube | disabled     | 3rd party (marcnuri.com)       |
-|-----------------------------|----------|--------------|--------------------------------|
-```
-
-## Routage static
+Prérequis : [Hugo](https://gohugo.io/) extended et Go (le thème
+[Hugo Book](https://github.com/alex-shpak/hugo-book) est un module Hugo).
+`make help` liste les raccourcis :
 
 ```bash
-minikube addons enable ingress
-
-minikube ip
-
-192.168.49.2
-
-sudo vi /etc/hosts
-
-127.0.0.1       localhost
-192.168.49.2    docs.k8s.local
+make serve        # http://localhost:1313/k8s-demystified/
+make verifie      # construction, liens, numérotation, licence, exemples
+make pdf          # le livre en PDF (Docker ou Podman)
+make release V=0.2.0 T="Chapitre II.3 Le Pod"
 ```
 
-## Routage dynamique
+## Le labo et l'application fil rouge
+
+Les exercices tournent sur un cluster minikube de trois nœuds, aux versions de
+[`versions.env`](versions.env) :
 
 ```bash
-minikube addons enable ingress
-minikube addons enable ingress-dns
-
-sudo vi /etc/resolv.conf 
-
-nameserver 127.0.0.53
-options edns0 trust-ad
-search .
-
-nameserver 192.168.49.2
-search k8s.local
+make labo         # crée le cluster (podman ou docker)
+make labo-image   # construit l'image de la boutique et la charge dans le cluster
+make labo-essai   # vérifie que la boutique et sa base tournent
+make labo-arrete  # arrête le cluster sans le supprimer
 ```
 
-## Minikube versionning k8s
+L'application fil rouge, l'API de la boutique en Go et PostgreSQL, est décrite
+dans [`exemples/boutique/`](exemples/boutique/).
 
-```bash
-minikube start --kubernetes-version=v1.15.0
+Le site et le PDF sont publiés sur GitHub Pages à chaque fusion dans `main`
+(`.github/workflows/pages.yml`).
+
+## Organisation
+
+```
+content/docs/<partie>/<chapitre>/   un chapitre : _index.md et trois pages
+exemples/boutique/                  l'API fil rouge (Go, PostgreSQL), sa CI GitHub Actions
+labo/                               le cluster des exercices (minikube)
+static/couverture.svg               couverture du site et du PDF
+archives/                           anciennes notes, à reprendre dans les chapitres
+TODO.md                             suivi de la rédaction (non publié)
 ```
 
+Développement en git flow : une branche `feature/<chapitre>` par chapitre,
+`main` ne reçoit que des versions.
 
-## Minikube multi-nodes avec profil
+## Licence
 
-```bash
-export K8S_PROFILE=multinode-demo
-
-minikube start --nodes 3 -p $K8S_PROFILE --cpus 3 --memory 3072
-
-minikube ip -p $K8S_PROFILE
-
-minikube stop -p $K8S_PROFILE
-
-minikube delete -p $K8S_PROFILE
-```
-
-## Présentation
-
-* [Principes de base](./k8s/principes.md)
-* [Compose vs Pod](./k8s/compose-vs-pod.md)
-* [Les gestion des volumes](./k8s/volumes.md)
-* [Liste des ressources K8s](./k8s/ressources.md)
-
-## Pratique
-
-* [Travaux pratique](./k8s/pratique.md)
-* [Helm](/k8s/helm.md)
+Le texte, les schémas, le site et le PDF sont sous licence
+[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr) ;
+le code (exemples, scripts, manifestes, chaîne de construction) sous licence
+MIT. Détails dans [`LICENSE.md`](LICENSE.md).
