@@ -69,10 +69,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie II — Les fondations (`content/docs/fondations/`)
 
-- [ ] **II.1 L'architecture d'un cluster** (`fondations/architecture/`) : control plane, nodes, etcd, kubelet : qui fait quoi dans le port.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **II.2 Le modèle déclaratif** (`fondations/declaratif/`) : on décrit l'état voulu, Kubernetes s'occupe d'y arriver, comme un thermostat.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -160,6 +156,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **II.1 L'architecture d'un cluster** (`fondations/architecture/`, v0.5.0)
+  - [x] II.1.1 Le control plane : composants, pods statiques, API REST, etcd (`demo.sh`)
+  - [x] II.1.2 Les nœuds : kubelet, containerd, kube-proxy, CNI, bail (`demo.sh`)
+  - [x] II.1.3 Le parcours d'un pod ; sans planificateur, kubelet ou serveur d'API (`demo.sh`)
+  - [x] Schémas : architecture, anatomie d'un nœud, séquence (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **I.3 L'orchestration** (`pourquoi/orchestration/`, v0.4.0)
   - [x] I.3.1 Ce qu'une machine ne sait pas faire : `--restart`, trois copies sans adresse (`demo.sh`)
   - [x] I.3.2 Ce que fait un orchestrateur : boucle de réconciliation, six gestes dans le labo (`demo.sh`)

@@ -1,0 +1,27 @@
+
+== 1. La création d'un pod, horodatée
+     95 ms  nœud=k8s-demystified-m02  phase=Pending  conteneur=waiting
+    605 ms  nœud=k8s-demystified-m02  phase=Running  conteneur=running
+événements du pod :
+  planificateur      Scheduled
+  kubelet            Pulled
+  kubelet            Created
+  kubelet            Started
+
+== 2. Sans planificateur
+planificateur arrêté
+20 s plus tard : p2 est Pending, nœud : (aucun)
+planificateur remis : p2 placé sur k8s-demystified-m03 1906 ms plus tard
+
+== 3. Sans kubelet sur k8s-demystified-m02
+kubelet arrêté sur k8s-demystified-m02
+nœud déclaré NotReady au bout de 53 s
+le conteneur de p3 tourne-t-il encore ? oui
+répond-il ? oui
+kubelet relancé : nœud de nouveau Ready
+
+== 4. Sans serveur d'API
+$ kubectl get pods
+The connection to the server <ip>:8443 was refused
+la boutique p3 répond-elle ? oui
+serveur d'API remis : de nouveau joignable 35 s plus tard

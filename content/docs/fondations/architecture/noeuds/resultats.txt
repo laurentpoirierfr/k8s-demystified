@@ -1,0 +1,29 @@
+
+== 1. Ce qu'annonce le nœud k8s-demystified-m02
+  capacité   cpu      16
+  capacité   memory   63356972Ki
+  capacité   pods     110
+  allouable  cpu      16
+  allouable  memory   63356972Ki
+  allouable  pods     110
+  noyau 7.0.0-44-generic, runtime containerd://2.3.4, kubelet v1.37.0
+
+== 2. Sur le nœud : les services et les conteneurs
+  kubelet : active, containerd : active
+  conteneurs (sudo crictl ps) :
+    demo-noeud   boutique       running
+    demo-noeud   boutique       running
+    kube-system  kindnet-cni    running
+    kube-system  kube-proxy     running
+
+== 3. Le battement de cœur du nœud
+  bail renouvelé à  2026-11-30T20:06:39.936988Z
+  puis à            2026-11-30T20:06:50.086692Z
+  intervalle : 10.1 s
+
+== 4. kube-proxy : le Service boutique, en règles réseau
+  adresse du Service : 10.109.53.237:8080
+  copies derrière lui : 10.244.1.40 10.244.1.39 
+  règles iptables qui le mentionnent sur k8s-demystified-m02 : 8
+  et sur k8s-demystified, qui ne porte aucune copie : 8
+  et sur k8s-demystified-m03, qui ne porte aucune copie : 8
