@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">L'image du port : le port est le cluster, les navires les nodes, les conteneurs les applications, la capitainerie le control plane, le plan de chargement l'état voulu</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .n{font-size:12px;font-weight:700;fill:#fff}
+    .pastille{fill:#0369a1}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .eau{fill:none;stroke:#7dd3fc;stroke-width:1.4}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}.n{fill:#0c4a6e}.pastille{fill:#7dd3fc}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .co{fill:#7c2d12;stroke:#fb923c}.ok{fill:#14532d;stroke:#4ade80}
+      .eau{stroke:#0369a1}.ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Le port -->
+  <rect x="20" y="40" width="390" height="250" rx="8" class="box" style="fill:none"/>
+  <circle cx="40" cy="58" r="10" class="pastille"/><text x="40" y="62" text-anchor="middle" class="n">1</text>
+  <text x="58" y="63" class="b">Le port</text>
+
+  <!-- Capitainerie et plan de chargement -->
+  <rect x="36" y="110" width="110" height="96" rx="4" class="ok"/>
+  <rect x="71" y="84" width="40" height="26" rx="3" class="ok"/>
+  <text x="91" y="140" text-anchor="middle" class="s">capitainerie</text>
+  <circle cx="132" cy="92" r="10" class="pastille"/><text x="132" y="96" text-anchor="middle" class="n">4</text>
+  <rect x="62" y="162" width="72" height="32" rx="3" class="box"/>
+  <text x="98" y="182" text-anchor="middle" class="s">plan</text>
+  <circle cx="48" cy="178" r="10" class="pastille"/><text x="48" y="182" text-anchor="middle" class="n">5</text>
+
+  <!-- Navire 1 -->
+  <polygon points="160,214 274,214 264,244 170,244" class="acc"/>
+  <rect x="170" y="190" width="30" height="22" rx="2" class="co"/>
+  <rect x="204" y="190" width="30" height="22" rx="2" class="co"/>
+  <rect x="238" y="190" width="30" height="22" rx="2" class="co"/>
+  <rect x="187" y="166" width="30" height="22" rx="2" class="co"/>
+  <!-- Navire 2 -->
+  <polygon points="284,214 398,214 388,244 294,244" class="acc"/>
+  <rect x="296" y="190" width="30" height="22" rx="2" class="co"/>
+  <rect x="330" y="190" width="30" height="22" rx="2" class="co"/>
+  <circle cx="218" cy="262" r="10" class="pastille"/><text x="218" y="266" text-anchor="middle" class="n">2</text>
+  <circle cx="284" cy="158" r="10" class="pastille"/><text x="284" y="162" text-anchor="middle" class="n">3</text>
+  <line x1="276" y1="165" x2="258" y2="184" class="ln"/>
+  <path d="M30,276 q12,-6 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0" class="eau"/>
+
+  <line x1="430" y1="12" x2="430" y2="312" class="sep"/>
+
+  <!-- Correspondances -->
+  <text x="452" y="30" class="b">Dans le livre</text>
+  <circle cx="462" cy="66" r="10" class="pastille"/><text x="462" y="70" text-anchor="middle" class="n">1</text>
+  <text x="482" y="71">le port</text>
+  <line x1="624" y1="66" x2="662" y2="66" class="ln" marker-end="url(#fleche)"/>
+  <text x="672" y="71" class="b">le cluster</text>
+
+  <circle cx="462" cy="114" r="10" class="pastille"/><text x="462" y="118" text-anchor="middle" class="n">2</text>
+  <text x="482" y="119">les navires</text>
+  <line x1="624" y1="114" x2="662" y2="114" class="ln" marker-end="url(#fleche)"/>
+  <text x="672" y="119" class="b">les nodes (serveurs)</text>
+
+  <circle cx="462" cy="162" r="10" class="pastille"/><text x="462" y="166" text-anchor="middle" class="n">3</text>
+  <text x="482" y="167">les conteneurs</text>
+  <line x1="624" y1="162" x2="662" y2="162" class="ln" marker-end="url(#fleche)"/>
+  <text x="672" y="167" class="b">les pods (applications)</text>
+
+  <circle cx="462" cy="210" r="10" class="pastille"/><text x="462" y="214" text-anchor="middle" class="n">4</text>
+  <text x="482" y="215">la capitainerie</text>
+  <line x1="624" y1="210" x2="662" y2="210" class="ln" marker-end="url(#fleche)"/>
+  <text x="672" y="215" class="b">le control plane</text>
+
+  <circle cx="462" cy="258" r="10" class="pastille"/><text x="462" y="262" text-anchor="middle" class="n">5</text>
+  <text x="482" y="263">le plan de chargement</text>
+  <line x1="624" y1="258" x2="662" y2="258" class="ln" marker-end="url(#fleche)"/>
+  <text x="672" y="263" class="b">l'état voulu (manifestes)</text>
+
+  <text x="20" y="318" class="s">La capitainerie ne porte aucun conteneur : elle décide où chacun embarque, et le replace si un navire disparaît.</text>
+</svg>

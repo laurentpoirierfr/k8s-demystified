@@ -22,6 +22,15 @@ Le fil rouge est l'API de la boutique en ligne et sa base PostgreSQL,
 déployées et enrichies de chapitre en chapitre. Le suivi de la rédaction est
 dans [`TODO.md`](TODO.md).
 
+## Démonstrations
+
+Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
+à côté du script (`resultats.txt`).
+
+| Chapitre | Script | Ce qu'elle montre |
+|---|---|---|
+| I.1 | [`content/docs/pourquoi/serveurs-conteneurs/conteneurs/demo.sh`](content/docs/pourquoi/serveurs-conteneurs/conteneurs/demo.sh) | deux PostgreSQL côte à côte, noyau partagé, conteneur vu comme un processus de l'hôte, cgroups, taille des images, démarrage de la boutique |
+
 ## Construire
 
 Prérequis : [Hugo](https://gohugo.io/) extended et Go (le thème
