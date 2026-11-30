@@ -52,7 +52,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
       sondes, métriques, arrêt propre ; testée sur PostgreSQL 18 et dans le labo
 - [x] CI GitHub Actions de la boutique : tests, image multi-architecture,
       publication sur GHCR au tag `boutique-vX.Y.Z` (`.github/workflows/boutique.yml`)
-- [ ] Publier la première image : tag `boutique-v0.1.0` (après le push)
+- [x] Publier la première image : `ghcr.io/laurentpoirierfr/boutique:0.1.0` (amd64, arm64, publique)
 - [x] Labo de référence : minikube 3 nœuds (`labo/labo.sh`, `make labo`), annexe C
       présentera aussi kind et k3d
 - [x] Versions figées (`versions.env`) : Kubernetes v1.37.0, minikube v1.39.0,
@@ -66,10 +66,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie I — Comprendre le pourquoi (`content/docs/pourquoi/`)
 
-- [ ] **I.2 Docker en 20 minutes** (`pourquoi/docker/`) : images, conteneurs, registres : de quoi construire et lancer l'API de la boutique.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **I.3 L'orchestration** (`pourquoi/orchestration/`) : pourquoi un seul conteneur ne suffit pas : pannes, montée en charge, mises à jour.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -168,6 +164,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **I.2 Docker en 20 minutes** (`pourquoi/docker/`, v0.3.0)
+  - [x] I.2.1 L'image : Dockerfile, couches, cache, étapes multiples (`demo.sh`)
+  - [x] I.2.2 Le conteneur : réseau, journaux, exec, états, stop ou kill (`demo.sh`)
+  - [x] I.2.3 Le registre : nom d'image, tag ou empreinte, index multi-architecture, GHCR (`demo.sh`)
+  - [x] Schémas : couches, cycle de vie, nom d'image (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **I.1 Des serveurs aux conteneurs** (`pourquoi/serveurs-conteneurs/`, v0.2.0)
   - [x] I.1.1 Une application, un serveur : serveur partagé, « ça marche sur mon poste », flocon de neige
   - [x] I.1.2 Machines virtuelles et conteneurs : namespaces, cgroups, image ; démonstration (`demo.sh`)

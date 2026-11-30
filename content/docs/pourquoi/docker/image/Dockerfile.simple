@@ -1,0 +1,10 @@
+# Variante à une seule étape, pour comparaison (chapitre I.2.1) : l'image
+# livrée contient toute la chaîne Go, le code source et un shell.
+FROM docker.io/library/golang:1.27
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY *.go schema.sql ./
+RUN CGO_ENABLED=0 go build -o /boutique .
+EXPOSE 8080
+ENTRYPOINT ["/boutique"]

@@ -38,7 +38,7 @@ démarre aussi vite que le programme qu'il contient. Ce qu'il apporte avec lui,
 c'est son **image** : le système de fichiers de l'application, avec ses
 bibliothèques et ses outils, mais sans noyau. L'image se construit à partir
 d'un fichier texte, versionné avec le code : l'environnement de l'application
-est enfin **décrit quelque part**. Le chapitre I.2 montre comment
+est enfin **décrit quelque part**. Le [chapitre I.2](../../docker/) montre comment
 on la construit.
 
 ## La démonstration

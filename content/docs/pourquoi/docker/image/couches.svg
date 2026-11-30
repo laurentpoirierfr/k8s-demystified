@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 380" width="860" height="380" role="img" aria-labelledby="titre">
+  <title id="titre">Les deux étapes du Dockerfile de la boutique, et les étapes reprises du cache ou refaites après une ligne de Go modifiée</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .cadre{fill:none;stroke:#6b7280;stroke-width:1.2;stroke-dasharray:5 3}
+    .meta{fill:none;stroke:#6b7280;stroke-width:1;stroke-dasharray:3 3}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ko{fill:#7c2d12;stroke:#fb923c}.ok{fill:#14532d;stroke:#4ade80}
+      .cadre{stroke:#9ca3af}.meta{stroke:#9ca3af}.ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Étape de construction -->
+  <text x="20" y="24" class="b">1re étape : build</text>
+  <text x="150" y="24" class="s">golang:1.27, 913 Mo, jetée après usage</text>
+  <rect x="20" y="36" width="400" height="290" rx="6" class="cadre"/>
+  <rect x="36" y="52" width="368" height="30" rx="4" class="ok"/>
+  <text x="48" y="72" class="m">FROM golang:1.27 AS build</text>
+  <rect x="36" y="88" width="368" height="30" rx="4" class="ok"/>
+  <text x="48" y="108" class="m">WORKDIR /src</text>
+  <rect x="36" y="124" width="368" height="30" rx="4" class="ok"/>
+  <text x="48" y="144" class="m">COPY go.mod go.sum ./</text>
+  <rect x="36" y="160" width="368" height="30" rx="4" class="ok"/>
+  <text x="48" y="180" class="m">RUN go mod download</text>
+  <rect x="36" y="196" width="368" height="30" rx="4" class="ko"/>
+  <text x="48" y="216" class="m">COPY *.go schema.sql ./</text>
+  <text x="392" y="216" text-anchor="end" class="s">← main.go a changé</text>
+  <rect x="36" y="232" width="368" height="30" rx="4" class="ko"/>
+  <text x="48" y="252" class="m">ARG VERSION</text>
+  <rect x="36" y="268" width="368" height="44" rx="4" class="ko"/>
+  <text x="48" y="288" class="m">RUN go build … -o /boutique</text>
+  <text x="48" y="304" class="s">la compilation, l'étape la plus longue</text>
+
+  <!-- Image livrée -->
+  <text x="470" y="24" class="b">2e étape : l'image livrée</text>
+  <text x="660" y="24" class="s">16 Mo</text>
+  <rect x="470" y="36" width="370" height="290" rx="6" class="cadre"/>
+  <rect x="486" y="52" width="338" height="94" rx="4" class="meta"/>
+  <text x="498" y="72" class="m">ENTRYPOINT ["/boutique"]</text>
+  <text x="498" y="90" class="m">USER nonroot</text>
+  <text x="498" y="108" class="m">EXPOSE 8080</text>
+  <text x="498" y="126" class="m">LABEL …</text>
+  <text x="812" y="72" text-anchor="end" class="s">métadonnées,</text>
+  <text x="812" y="90" text-anchor="end" class="s">0 octet</text>
+  <rect x="486" y="156" width="338" height="54" rx="4" class="ko"/>
+  <text x="498" y="178" class="m">COPY --from=build /boutique</text>
+  <text x="498" y="198" class="s">le binaire : 13,6 Mo</text>
+  <rect x="486" y="220" width="338" height="92" rx="4" class="acc"/>
+  <text x="498" y="242" class="m">FROM distroless/static:nonroot</text>
+  <text x="498" y="262" class="s">certificats, fuseaux horaires, utilisateurs :</text>
+  <text x="498" y="280" class="s">environ 3 Mo ; ni shell, ni gestionnaire</text>
+  <text x="498" y="298" class="s">de paquets</text>
+
+  <line x1="404" y1="290" x2="484" y2="184" class="ln" marker-end="url(#fleche)"/>
+
+  <!-- Légende -->
+  <rect x="20" y="342" width="16" height="16" rx="3" class="ok"/>
+  <text x="44" y="355" class="s">reprise du cache après une ligne de Go modifiée</text>
+  <rect x="360" y="342" width="16" height="16" rx="3" class="ko"/>
+  <text x="384" y="355" class="s">refaite</text>
+  <text x="470" y="355" class="s">Les couches s'empilent de bas en haut.</text>
+</svg>

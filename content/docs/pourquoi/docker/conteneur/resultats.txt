@@ -1,0 +1,34 @@
+Moteur : podman version 5.7.0
+
+== 1. Un réseau, la base et l'API
+GET  /          {"pod":"4e5b45bc3ff6","service":"boutique","version":"dev"}
+POST /commandes {"id":1,"produit_id":2,"quantite":1,"total_centimes":3500}
+
+== 2. Ce que le moteur sait des conteneurs
+d-boutique	en marche	0.0.0.0:18091->8080/tcp
+d-db	en marche	5432/tcp
+
+Journal de la boutique (une ligne JSON par événement, sans time ni level) :
+{"msg":"démarrage","version":"dev","pod":"4e5b45bc3ff6","adresse":":8080"}
+{"msg":"prêt"}
+{"msg":"requête","methode":"POST","chemin":"/commandes","code":201,"duree_ms":6}
+
+== 3. Entrer dans un conteneur
+$ podman exec d-boutique sh
+crun: executable file `sh` not found in $PATH
+$ podman exec d-db psql -U postgres -tAc 'SELECT count(*) FROM commande'
+1
+
+== 4. Les états d'un conteneur
+create  → created
+start   → running
+stop    → exited   (code de sortie 137)
+start   → running   (le même conteneur repart)
+rm      → (n'existe plus)
+
+== 5. Arrêter proprement ou tuer
+stop : 5144 ms, code de sortie 0
+  journal : "msg":"arrêt demandé","delai_arret":"5s"
+  journal : "msg":"arrêt terminé"
+kill : 122 ms, code de sortie 137
+  journal : rien, le processus n'a pas eu le temps de s'arrêter

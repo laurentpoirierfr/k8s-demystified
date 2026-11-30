@@ -9,6 +9,10 @@ ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /boutique .
 
 FROM gcr.io/distroless/static-debian12:nonroot
+# Relie l'image publiée sur GHCR au dépôt (page du paquet, visibilité).
+LABEL org.opencontainers.image.source="https://github.com/laurentpoirierfr/k8s-demystified" \
+      org.opencontainers.image.description="API boutique, fil rouge du livre K8s Demystified" \
+      org.opencontainers.image.licenses="MIT"
 COPY --from=build /boutique /boutique
 EXPOSE 8080
 USER nonroot:nonroot
