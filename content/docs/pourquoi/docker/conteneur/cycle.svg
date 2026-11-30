@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-labelledby="titre">
+  <title id="titre">Cycle de vie d'un conteneur, et la séquence d'arrêt de stop : SIGTERM, délai de grâce, puis SIGKILL</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .vide{fill:none;stroke:#6b7280;stroke-width:1.2;stroke-dasharray:5 3}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .lko{fill:none;stroke:#c2410c;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ko{fill:#7c2d12;stroke:#fb923c}.ok{fill:#14532d;stroke:#4ade80}
+      .att{fill:#78350f;stroke:#fbbf24}.vide{stroke:#9ca3af}
+      .ln{stroke:#9ca3af}.lko{stroke:#fb923c}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+    <marker id="fko" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="lko"/>
+    </marker>
+  </defs>
+
+  <!-- États -->
+  <rect x="20" y="70" width="110" height="44" rx="6" class="acc"/>
+  <text x="75" y="97" text-anchor="middle" class="b">image</text>
+  <rect x="210" y="70" width="120" height="44" rx="22" class="box"/>
+  <text x="270" y="97" text-anchor="middle" class="m">created</text>
+  <rect x="420" y="70" width="120" height="44" rx="22" class="ok"/>
+  <text x="480" y="97" text-anchor="middle" class="m">running</text>
+  <rect x="680" y="70" width="120" height="44" rx="22" class="box"/>
+  <text x="740" y="97" text-anchor="middle" class="m">exited</text>
+  <rect x="410" y="184" width="260" height="40" rx="20" class="vide"/>
+  <text x="540" y="209" text-anchor="middle" class="s">supprimé : couche d'écriture perdue</text>
+
+  <!-- Transitions -->
+  <line x1="130" y1="92" x2="208" y2="92" class="ln" marker-end="url(#f)"/>
+  <text x="169" y="82" text-anchor="middle" class="m">create</text>
+  <line x1="330" y1="92" x2="418" y2="92" class="ln" marker-end="url(#f)"/>
+  <text x="374" y="82" text-anchor="middle" class="m">start</text>
+  <text x="300" y="58" text-anchor="middle" class="s">run = create + start</text>
+  <path d="M75,70 C75,30 470,20 478,66" class="ln" style="stroke-dasharray:4 3" marker-end="url(#f)"/>
+
+  <line x1="540" y1="84" x2="678" y2="84" class="ln" marker-end="url(#f)"/>
+  <text x="609" y="76" text-anchor="middle" class="m">stop</text>
+  <line x1="540" y1="104" x2="678" y2="104" class="lko" marker-end="url(#fko)"/>
+  <text x="609" y="124" text-anchor="middle" class="m">kill</text>
+  <path d="M740,114 C740,160 520,160 488,118" class="ln" marker-end="url(#f)"/>
+  <text x="600" y="172" class="m">start</text>
+
+  <line x1="752" y1="114" x2="672" y2="200" class="ln" marker-end="url(#f)"/>
+  <text x="724" y="176" class="m">rm</text>
+  <line x1="270" y1="114" x2="410" y2="200" class="ln" marker-end="url(#f)"/>
+  <text x="330" y="168" class="m">rm</text>
+
+  <line x1="20" y1="248" x2="840" y2="248" class="sep"/>
+
+  <!-- Séquence d'arrêt -->
+  <text x="20" y="276" class="b">stop</text>
+  <rect x="80" y="262" width="110" height="24" rx="4" class="acc"/>
+  <text x="135" y="279" text-anchor="middle" class="m">SIGTERM</text>
+  <rect x="196" y="262" width="400" height="24" rx="4" class="att"/>
+  <text x="396" y="279" text-anchor="middle" class="s">délai de grâce : le programme s'arrête lui-même (10 s par défaut)</text>
+  <rect x="602" y="262" width="100" height="24" rx="4" class="ko"/>
+  <text x="652" y="279" text-anchor="middle" class="m">SIGKILL</text>
+  <text x="710" y="279" class="s">s'il tourne encore</text>
+
+  <text x="20" y="316" class="b">kill</text>
+  <rect x="80" y="302" width="110" height="24" rx="4" class="ko"/>
+  <text x="135" y="319" text-anchor="middle" class="m">SIGKILL</text>
+  <text x="200" y="319" class="s">tout de suite : le noyau tue le processus, code 137 (128 + 9)</text>
+
+  <text x="20" y="350" class="s">La boutique s'arrête d'elle-même 5 s après SIGTERM (DELAI_ARRET), avant la fin du délai de grâce : code 0.</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 350" width="860" height="350" role="img" aria-labelledby="titre">
+  <title id="titre">Anatomie d'un nom d'image : registre, compte, dépôt, tag et empreinte ; la CI pousse l'image vers le registre, les nœuds la tirent</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:13px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .att{fill:#78350f;stroke:#fbbf24}.ok{fill:#14532d;stroke:#4ade80}
+      .ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Anatomie du nom -->
+  <text x="20" y="24" class="b">Un nom d'image complet</text>
+  <rect x="20" y="40" width="84" height="34" rx="4" class="acc"/>
+  <text x="62" y="62" text-anchor="middle" class="m">ghcr.io</text>
+  <text x="112" y="62" text-anchor="middle" class="m">/</text>
+  <rect x="120" y="40" width="150" height="34" rx="4" class="box"/>
+  <text x="195" y="62" text-anchor="middle" class="m">laurentpoirierfr</text>
+  <text x="278" y="62" text-anchor="middle" class="m">/</text>
+  <rect x="286" y="40" width="88" height="34" rx="4" class="box"/>
+  <text x="330" y="62" text-anchor="middle" class="m">boutique</text>
+  <text x="382" y="62" text-anchor="middle" class="m">:</text>
+  <rect x="390" y="40" width="64" height="34" rx="4" class="att"/>
+  <text x="422" y="62" text-anchor="middle" class="m">0.1.0</text>
+  <text x="462" y="62" text-anchor="middle" class="m">@</text>
+  <rect x="470" y="40" width="200" height="34" rx="4" class="ok"/>
+  <text x="570" y="62" text-anchor="middle" class="m">sha256:b06f7e72…</text>
+
+  <text x="62" y="96" text-anchor="middle" class="b">registre</text>
+  <text x="62" y="113" text-anchor="middle" class="s">où elle est rangée</text>
+  <text x="195" y="96" text-anchor="middle" class="b">compte</text>
+  <text x="195" y="113" text-anchor="middle" class="s">ou organisation</text>
+  <text x="330" y="96" text-anchor="middle" class="b">dépôt</text>
+  <text x="330" y="113" text-anchor="middle" class="s">l'application</text>
+  <text x="422" y="96" text-anchor="middle" class="b">tag</text>
+  <text x="422" y="113" text-anchor="middle" class="s">étiquette,</text>
+  <text x="422" y="129" text-anchor="middle" class="s">peut bouger</text>
+  <text x="570" y="96" text-anchor="middle" class="b">empreinte (digest)</text>
+  <text x="570" y="113" text-anchor="middle" class="s">calculée sur le contenu :</text>
+  <text x="570" y="129" text-anchor="middle" class="s">ne change jamais</text>
+
+  <text x="700" y="52" class="s">Nom court :</text>
+  <text x="700" y="70" class="m">postgres:18</text>
+  <text x="700" y="88" class="s">= docker.io/</text>
+  <text x="700" y="106" class="s">  library/postgres:18</text>
+  <text x="700" y="124" class="s">pour Docker ; Podman</text>
+  <text x="700" y="142" class="s">demande le nom complet</text>
+
+  <line x1="20" y1="166" x2="840" y2="166" class="sep"/>
+
+  <!-- Le trajet d'une image -->
+  <text x="20" y="194" class="b">Le trajet d'une image</text>
+  <rect x="20" y="214" width="190" height="60" rx="6" class="box"/>
+  <text x="115" y="238" text-anchor="middle" class="b">GitHub Actions</text>
+  <text x="115" y="258" text-anchor="middle" class="s">au tag boutique-v0.1.0</text>
+  <line x1="210" y1="244" x2="328" y2="244" class="ln" marker-end="url(#f)"/>
+  <text x="269" y="234" text-anchor="middle" class="m">push</text>
+
+  <rect x="330" y="206" width="210" height="76" rx="6" class="acc"/>
+  <text x="435" y="232" text-anchor="middle" class="b">Registre ghcr.io</text>
+  <text x="435" y="252" text-anchor="middle" class="s">index : linux/amd64,</text>
+  <text x="435" y="270" text-anchor="middle" class="s">linux/arm64</text>
+
+  <line x1="540" y1="230" x2="658" y2="208" class="ln" marker-end="url(#f)"/>
+  <line x1="540" y1="258" x2="658" y2="280" class="ln" marker-end="url(#f)"/>
+  <text x="600" y="210" text-anchor="middle" class="m">pull</text>
+  <rect x="660" y="186" width="180" height="44" rx="6" class="box"/>
+  <text x="750" y="205" text-anchor="middle" class="b">nœud amd64</text>
+  <text x="750" y="222" text-anchor="middle" class="s">reçoit l'image amd64</text>
+  <rect x="660" y="258" width="180" height="44" rx="6" class="box"/>
+  <text x="750" y="277" text-anchor="middle" class="b">nœud arm64</text>
+  <text x="750" y="294" text-anchor="middle" class="s">reçoit l'image arm64</text>
+
+  <text x="20" y="334" class="s">Un même nom, une image par architecture : chaque machine tire celle qui lui correspond dans l'index.</text>
+</svg>

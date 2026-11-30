@@ -1,0 +1,19 @@
+Moteur : podman version 5.7.0
+
+== 1. L'image publiée par la CI
+image       : ghcr.io/laurentpoirierfr/boutique:0.1.0
+plateformes : linux/amd64, linux/arm64
+empreinte de l'index (toutes plateformes) : sha256:b06f7e72b183…
+empreinte de l'image amd64 téléchargée    : sha256:d62d65e7945f…
+version     : 0.1.0
+
+== 2. Un registre local
+catalogue   : {"repositories":["boutique"]}
+tags        : {"name":"boutique","tags":["0.1.0"]}
+empreinte   : sha256:755ca37880b7…
+
+== 3. On repousse une autre image sous le même tag
+empreinte du tag 0.1.0, avant : sha256:755ca37880b7…
+empreinte du tag 0.1.0, après : sha256:195a8b1a3094…
+pull par tag      localhost:5005/boutique:0.1.0 → version 2.0.0
+pull par empreinte localhost:5005/boutique@sha256:755ca37880b7… → version 1.0.0

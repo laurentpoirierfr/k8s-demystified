@@ -30,6 +30,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | Chapitre | Script | Ce qu'elle montre |
 |---|---|---|
 | I.1 | [`content/docs/pourquoi/serveurs-conteneurs/conteneurs/demo.sh`](content/docs/pourquoi/serveurs-conteneurs/conteneurs/demo.sh) | deux PostgreSQL côte à côte, noyau partagé, conteneur vu comme un processus de l'hôte, cgroups, taille des images, démarrage de la boutique |
+| I.2.1 | [`content/docs/pourquoi/docker/image/demo.sh`](content/docs/pourquoi/docker/image/demo.sh) | couches de l'image, cache de construction, image à une ou deux étapes |
+| I.2.2 | [`content/docs/pourquoi/docker/conteneur/demo.sh`](content/docs/pourquoi/docker/conteneur/demo.sh) | réseau, journaux, `exec`, états d'un conteneur, `stop` ou `kill` |
+| I.2.3 | [`content/docs/pourquoi/docker/registre/demo.sh`](content/docs/pourquoi/docker/registre/demo.sh) | image publiée sur GHCR (index multi-architecture), registre local, tag mobile et empreinte |
 
 ## Construire
 
