@@ -1,0 +1,28 @@
+# La boutique, précédée d'un conteneur d'initialisation qui attend que la
+# base réponde (chapitre II.3.2).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boutique-init
+  namespace: demo-vie
+spec:
+  initContainers:
+    - name: attend-postgres
+      image: docker.io/library/postgres:18-alpine   # pour pg_isready
+      command: ["sh", "-c"]
+      args:
+        - |
+          until pg_isready -h postgres -q; do
+            echo "base pas encore prête"; sleep 2
+          done
+          echo "base prête"
+  containers:
+    - name: boutique
+      image: ghcr.io/laurentpoirierfr/boutique:0.1.0
+      env:
+        - name: PGHOST
+          value: postgres
+        - name: PGUSER
+          value: postgres
+        - name: PGPASSWORD
+          value: demo

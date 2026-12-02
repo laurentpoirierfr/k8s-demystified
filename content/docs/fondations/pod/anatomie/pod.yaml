@@ -1,0 +1,38 @@
+# Un pod, trois conteneurs (chapitre II.3.1) : la boutique, un client qui
+# l'appelle par localhost, et un outil qui lit ce que le client écrit dans un
+# volume partagé.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: trois-conteneurs
+  namespace: demo-pod
+  labels:
+    app: demo
+spec:
+  volumes:
+    - name: partage
+      emptyDir: {}          # un dossier qui vit et meurt avec le pod
+  containers:
+    - name: boutique
+      image: ghcr.io/laurentpoirierfr/boutique:0.1.0
+      env:
+        - name: PGHOST
+          value: 127.0.0.1  # pas de base ici : l'API démarre sans elle
+    - name: client
+      image: docker.io/curlimages/curl:8.17.0
+      command: ["sh", "-c"]
+      args:
+        - |
+          while true; do
+            curl -s http://localhost:8080/ >> /partage/reponses.log
+            sleep 2
+          done
+      volumeMounts:
+        - name: partage
+          mountPath: /partage
+    - name: outil
+      image: docker.io/library/alpine:3.22
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: partage
+          mountPath: /partage
