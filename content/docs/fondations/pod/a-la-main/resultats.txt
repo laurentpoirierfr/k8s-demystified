@@ -1,0 +1,15 @@
+
+== 1. Modifier un pod
+$ kubectl set env pod/nu LOG_LEVEL=DEBUG
+  refusé : spec: Forbidden: pod updates may not change fields other than
+$ kubectl label pod/nu equipe=boutique
+  pod/nu labeled
+$ kubectl set image pod/nu nu=…/boutique:0.1.0   (même image : accepté)
+  (aucune sortie : aucun changement)
+
+== 2. Supprimer un pod
+pod nu supprimé ; 10 s plus tard :
+  pods "nu" not found
+pod du Deployment geree supprimé :
+  avant : geree-7c7ff9bb48-5f2dk   10.244.1.4
+  après : geree-7c7ff9bb48-jjp9b   10.244.1.5

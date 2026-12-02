@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" role="img" aria-labelledby="titre">
+  <title id="titre">La vie d'un pod : en attente, conteneurs d'initialisation un par un, puis conteneurs en marche ; et un conteneur qui échoue sans cesse, relancé après des délais qui doublent</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .axe{fill:none;stroke:#9ca3af;stroke-width:1}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.att{fill:#78350f;stroke:#fbbf24}
+      .ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.axe{stroke:#6b7280}.sep{stroke:#4b5563}
+    }
+  </style>
+
+  <!-- Démarrage avec conteneur d'initialisation -->
+  <text x="20" y="24" class="b">boutique-init : démarrage</text>
+  <rect x="20" y="38" width="90" height="40" rx="4" class="box"/>
+  <text x="65" y="56" text-anchor="middle" class="m">Pending</text>
+  <text x="65" y="71" text-anchor="middle" class="s">placé, images</text>
+  <rect x="110" y="38" width="450" height="40" rx="4" class="att"/>
+  <text x="335" y="56" text-anchor="middle" class="m">Init:0/1</text>
+  <text x="335" y="71" text-anchor="middle" class="s">attend-postgres : « base pas encore prête »… base lancée à 16 s : « prête »</text>
+  <rect x="560" y="38" width="280" height="40" rx="4" class="ok"/>
+  <text x="700" y="56" text-anchor="middle" class="m">Running</text>
+  <text x="700" y="71" text-anchor="middle" class="s">la boutique démarre enfin</text>
+  <line x1="20" y1="92" x2="840" y2="92" class="axe"/>
+  <text x="20" y="108" class="s">0 s</text>
+  <text x="560" y="108" text-anchor="middle" class="s">23 s</text>
+  <line x1="560" y1="88" x2="560" y2="96" class="ln"/>
+
+  <line x1="20" y1="132" x2="840" y2="132" class="sep"/>
+
+  <!-- Redémarrages -->
+  <text x="20" y="158" class="b">echoue : un conteneur qui sort en erreur, restartPolicy: Always</text>
+  <line x1="20" y1="232" x2="840" y2="232" class="axe"/>
+  <!-- échelle : 5 px par seconde, origine x=40 -->
+  <text x="40" y="250" text-anchor="middle" class="s">0</text>
+  <text x="290" y="250" text-anchor="middle" class="s">50 s</text>
+  <text x="540" y="250" text-anchor="middle" class="s">100 s</text>
+  <text x="790" y="250" text-anchor="middle" class="s">150 s</text>
+
+  <rect x="40" y="200" width="10" height="24" class="ko"/>
+  <rect x="60" y="200" width="10" height="24" class="ko"/>
+  <rect x="115" y="200" width="10" height="24" class="ko"/>
+  <rect x="270" y="200" width="10" height="24" class="ko"/>
+  <rect x="555" y="200" width="10" height="24" class="ko"/>
+  <text x="65" y="192" text-anchor="middle" class="m">4 s</text>
+  <text x="120" y="192" text-anchor="middle" class="m">15 s</text>
+  <text x="275" y="192" text-anchor="middle" class="m">46 s</text>
+  <text x="560" y="192" text-anchor="middle" class="m">103 s</text>
+  <rect x="71" y="206" width="43" height="12" rx="2" class="att"/>
+  <rect x="126" y="206" width="143" height="12" rx="2" class="att"/>
+  <rect x="281" y="206" width="273" height="12" rx="2" class="att"/>
+  <rect x="566" y="206" width="224" height="12" rx="2" class="att"/>
+  <text x="690" y="192" text-anchor="middle" class="s">attente suivante, plus longue</text>
+
+  <rect x="20" y="268" width="14" height="14" class="ko"/>
+  <text x="42" y="280" class="s">le conteneur tourne, puis sort en erreur</text>
+  <rect x="320" y="270" width="30" height="10" rx="2" class="att"/>
+  <text x="358" y="280" class="s">attente avant le redémarrage suivant (événement BackOff)</text>
+  <text x="20" y="314" class="s">Intervalles mesurés : 11, 31 et 57 s (12, 28 et 45 s à un autre passage) : l'attente double (10, 20, 40 s…),</text>
+  <text x="20" y="332" class="s">jusqu'à un plafond de 5 minutes ; il repart à zéro après 10 minutes sans plantage.</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" aria-labelledby="titre">
+  <title id="titre">Qui crée les pods : Deployment pour l'API, StatefulSet pour la base, DaemonSet pour un agent par nœud, Job et CronJob pour les tâches ; un pod nu n'est recréé par personne</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .nu{fill:none;stroke:#c2410c;stroke-width:1.2;stroke-dasharray:4 3}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.ok{fill:#14532d;stroke:#4ade80}
+      .co{fill:#7c2d12;stroke:#fb923c}.nu{stroke:#fb923c}.ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Contrôleurs -->
+  <rect x="20" y="20" width="190" height="64" rx="6" class="ok"/>
+  <text x="115" y="42" text-anchor="middle" class="b">Deployment</text>
+  <text x="115" y="60" text-anchor="middle" class="s">copies interchangeables</text>
+  <text x="115" y="76" text-anchor="middle" class="m">l'API boutique (II.4)</text>
+
+  <rect x="230" y="20" width="190" height="64" rx="6" class="ok"/>
+  <text x="325" y="42" text-anchor="middle" class="b">StatefulSet</text>
+  <text x="325" y="60" text-anchor="middle" class="s">nom et disque stables</text>
+  <text x="325" y="76" text-anchor="middle" class="m">PostgreSQL (III.2)</text>
+
+  <rect x="440" y="20" width="190" height="64" rx="6" class="ok"/>
+  <text x="535" y="42" text-anchor="middle" class="b">DaemonSet</text>
+  <text x="535" y="60" text-anchor="middle" class="s">un pod par nœud</text>
+  <text x="535" y="76" text-anchor="middle" class="m">kube-proxy (II.1)</text>
+
+  <rect x="650" y="20" width="190" height="64" rx="6" class="ok"/>
+  <text x="745" y="42" text-anchor="middle" class="b">Job, CronJob</text>
+  <text x="745" y="60" text-anchor="middle" class="s">une tâche qui se termine</text>
+  <text x="745" y="76" text-anchor="middle" class="m">sauvegarde nocturne</text>
+
+  <line x1="115" y1="84" x2="115" y2="138" class="ln" marker-end="url(#f)"/>
+  <line x1="325" y1="84" x2="325" y2="138" class="ln" marker-end="url(#f)"/>
+  <line x1="535" y1="84" x2="535" y2="138" class="ln" marker-end="url(#f)"/>
+  <line x1="745" y1="84" x2="745" y2="138" class="ln" marker-end="url(#f)"/>
+  <text x="124" y="116" class="s">via un ReplicaSet</text>
+
+  <!-- Pods -->
+  <rect x="45" y="140" width="64" height="32" rx="4" class="co"/><text x="77" y="161" text-anchor="middle" class="m">pod</text>
+  <rect x="121" y="140" width="64" height="32" rx="4" class="co"/><text x="153" y="161" text-anchor="middle" class="m">pod</text>
+  <rect x="270" y="140" width="110" height="32" rx="4" class="co"/><text x="325" y="161" text-anchor="middle" class="m">postgres-0</text>
+  <rect x="465" y="140" width="64" height="32" rx="4" class="co"/><text x="497" y="161" text-anchor="middle" class="m">pod</text>
+  <rect x="541" y="140" width="64" height="32" rx="4" class="co"/><text x="573" y="161" text-anchor="middle" class="m">pod</text>
+  <rect x="713" y="140" width="64" height="32" rx="4" class="co"/><text x="745" y="161" text-anchor="middle" class="m">pod</text>
+  <text x="115" y="194" text-anchor="middle" class="s">recréés s'ils disparaissent</text>
+  <text x="325" y="194" text-anchor="middle" class="s">recréé avec le même nom</text>
+  <text x="535" y="194" text-anchor="middle" class="s">un par nœud, toujours</text>
+  <text x="745" y="194" text-anchor="middle" class="s">relancé jusqu'au succès</text>
+
+  <!-- Pod nu -->
+  <rect x="20" y="228" width="820" height="56" rx="6" class="box"/>
+  <rect x="40" y="240" width="64" height="32" rx="4" class="nu"/><text x="72" y="261" text-anchor="middle" class="m">pod</text>
+  <text x="124" y="252" class="b">Un pod nu, créé à la main</text>
+  <text x="124" y="270" class="s">personne ne le surveille : supprimé, tombé avec son nœud ou expulsé, il ne revient pas ; drain refuse de le déplacer.</text>
+
+  <text x="20" y="310" class="s">On décrit un contrôleur, qui décrit ses pods dans son modèle (template) ; le contrôleur crée et remplace les pods.</text>
+</svg>

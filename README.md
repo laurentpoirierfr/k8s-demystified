@@ -41,6 +41,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | II.2.1 | [`content/docs/fondations/declaratif/imperatif/demo.sh`](content/docs/fondations/declaratif/imperatif/demo.sh) | `create` deux fois, `apply` deux fois, `apply` sur un cluster modifié à la main |
 | II.2.2 | [`content/docs/fondations/declaratif/manifeste/demo.sh`](content/docs/fondations/declaratif/manifeste/demo.sh) | `kubectl explain`, `spec` et `status`, `generation`, étiquettes, champ refusé |
 | II.2.3 | [`content/docs/fondations/declaratif/ecart/demo.sh`](content/docs/fondations/declaratif/ecart/demo.sh) | `kubectl diff`, dérive corrigée par `apply`, les deux boucles |
+| II.3.1 | [`content/docs/fondations/pod/anatomie/demo.sh`](content/docs/fondations/pod/anatomie/demo.sh) | trois conteneurs dans un pod : réseau et volume partagés, conteneur `pause` |
+| II.3.2 | [`content/docs/fondations/pod/vie/demo.sh`](content/docs/fondations/pod/vie/demo.sh) | conteneur d'initialisation, délai de redémarrage croissant, politiques de redémarrage |
+| II.3.3 | [`content/docs/fondations/pod/a-la-main/demo.sh`](content/docs/fondations/pod/a-la-main/demo.sh) | un pod se modifie à peine ; pod nu perdu, pod de Deployment remplacé |
 
 ## Construire
 
@@ -79,6 +82,7 @@ Le site et le PDF sont publiés sur GitHub Pages à chaque fusion dans `main`
 content/docs/<partie>/<chapitre>/   un chapitre : _index.md et trois pages
 exemples/boutique/                  l'API fil rouge (Go, PostgreSQL), sa CI GitHub Actions
 labo/                               le cluster des exercices (minikube)
+tools/                              captures d'écran de k9s en SVG (k9s-capture.sh)
 static/couverture.svg               couverture du site et du PDF
 archives/                           anciennes notes, à reprendre dans les chapitres
 TODO.md                             suivi de la rédaction (non publié)

@@ -1,0 +1,25 @@
+
+== 1. Une adresse, un nom
+IP du pod (kubectl)     : 10.244.1.72
+IP vue par « outil »    : 10.244.1.72
+nom vu par « outil »    : trois-conteneurs
+nom vu par « boutique » : trois-conteneurs
+
+== 2. Le client joint la boutique par localhost
+$ curl http://localhost:8080/   (depuis le conteneur client)
+  {"pod":"trois-conteneurs","service":"boutique","version":"0.1.0"}
+
+== 3. Un volume partagé
+écrit par « client », lu par « outil » dans /partage/reponses.log :
+  lignes : 3
+  dernière : {"pod":"trois-conteneurs","service":"boutique","version":"0.1.0"}
+
+== 4. Sur le nœud
+nœud : k8s-demystified-m02
+bac à sable du pod (crictl pods) : 41647a668e94…
+conteneurs de ce bac à sable (crictl ps) :
+  boutique   running
+  client     running
+  outil      running
+le bac à sable est lui-même un conteneur, invisible dans crictl ps :
+  image du bac à sable : registry.k8s.io/pause:3.10.2

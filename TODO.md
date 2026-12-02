@@ -58,9 +58,9 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 - [x] Versions figées (`versions.env`) : Kubernetes v1.37.0, minikube v1.39.0,
       Helm v4.3.1, Helmfile 1.8.3, Go 1.27.4, PostgreSQL 18 ; Kustomize = `kubectl kustomize`
 - [x] Makefile du livre (`make help`)
-- [ ] Captures k9s : choisir l'outil de capture, l'essayer
-- [ ] Ingress (III.3) : ingress-nginx est arrêté depuis mars 2026 ; choisir
-      entre un autre contrôleur Ingress (Traefik) et la Gateway API
+- [x] Captures k9s : `tools/k9s-capture.sh` (k9s dans `script`, rendu SVG par `tools/capture-terminal.py`, sans dépendance)
+- [x] Ingress (III.3) : contrôleur Traefik retenu (ingress-nginx retiré en mars 2026, à confirmer
+      avant d'écrire le chapitre) ; puis la Gateway API
 - [x] Activer GitHub Pages (source : GitHub Actions) et publier la v0.1.0
 
 
@@ -69,10 +69,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie II — Les fondations (`content/docs/fondations/`)
 
-- [ ] **II.3 Le Pod, la brique de base** (`fondations/pod/`) : un ou plusieurs conteneurs qui partagent réseau et volumes, et pourquoi on n'en crée presque jamais à la main.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **II.4 Deployments et ReplicaSets** (`fondations/deployments/`) : déployer, passer à l'échelle, mettre à jour sans coupure et revenir en arrière.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -93,6 +89,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.3 Ingress et exposition vers l'extérieur** (`application/ingress/`) : un nom de domaine et HTTPS pour l'API de la boutique.
+  - [ ] Contrôleur : **Traefik** (ingress-nginx retiré) ; Ingress puis Gateway API
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -101,6 +98,21 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.5 Requests, limits et autoscaling** (`application/ressources/`) : réserver le processeur et la mémoire, et ajouter des pods quand la charge monte (HPA).
+  - [ ] Plan des trois pages et de l'exercice
+  - [ ] Rédaction, schémas, exercice reproductible
+  - [ ] Relecture, puis fusion dans `develop`
+
+- [ ] **III.6 Volumes et systèmes de fichiers en détail** (`application/volumes/`) : ce que voit un conteneur de ses fichiers, et d'où ils viennent.
+  - [ ] Couches de l'image et couche d'écriture ; `readOnlyRootFilesystem`
+  - [ ] Types de volumes : `emptyDir` (disque ou `medium: Memory`), `hostPath`, `configMap`, `secret`, `projected`, `downwardAPI`, PVC, éphémères génériques
+  - [ ] Montage : `mountPath`, `subPath` (et ses pièges : pas de mise à jour), `readOnly`, propagation
+  - [ ] Droits : `runAsUser`, `fsGroup`, `fsGroupChangePolicy`, propriétaire des fichiers d'un volume
+  - [ ] Modes d'accès (`ReadWriteOnce`, `ReadOnlyMany`, `ReadWriteMany`, `ReadWriteOncePod`), `volumeMode` Filesystem ou Block
+  - [ ] Pilotes CSI, StorageClass, provisionnement dynamique, extension de volume, instantanés
+  - [ ] Plan des trois pages et de l'exercice
+  - [ ] Rédaction, schémas, exercice reproductible
+  - [ ] Relecture, puis fusion dans `develop`
+- [ ] **III.7 Traefik en détail** (`application/traefik/`) : routes (`IngressRoute`), middlewares (redirection, en-têtes, limitation de débit, authentification), TLS et certificats (Let's Encrypt, cert-manager), tableau de bord, et Gateway API.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -124,6 +136,11 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 
+- [ ] **IV.5 Service mesh avec Istio** (`exploitation/istio/`) : ce qu'apporte un maillage de services : chiffrement mTLS entre pods, routage fin (canari, miroir, nouvelles tentatives, délais), observabilité du trafic ; mode sidecar ou ambiant ; ce qu'il coûte.
+  - [ ] Plan des trois pages et de l'exercice
+  - [ ] Rédaction, schémas, exercice reproductible
+  - [ ] Relecture, puis fusion dans `develop`
+
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
 - [ ] **V.1 Helm et Kustomize** (`industrialisation/helm-kustomize/`) : paqueter l'application et décliner ses manifestes par environnement.
@@ -143,6 +160,11 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 
+- [ ] **V.5 Secrets externes avec External Secrets Operator** (`industrialisation/external-secrets/`) : les secrets restent dans un coffre (Vault, gestionnaire de secrets du cloud) ; l'opérateur les recopie en Secrets Kubernetes ; rotation ; ce qui reste à versionner dans git (V.3).
+  - [ ] Plan des trois pages et de l'exercice
+  - [ ] Rédaction, schémas, exercice reproductible
+  - [ ] Relecture, puis fusion dans `develop`
+
 ### Annexes (`content/docs/annexes/`)
 
 - [ ] **A Glossaire** (`annexes/glossaire/`) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
@@ -152,6 +174,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **II.3 Le Pod, la brique de base** (`fondations/pod/`, v0.7.0)
+  - [x] II.3.1 Anatomie : trois conteneurs, réseau et volume partagés, `pause` (`demo.sh`, capture k9s)
+  - [x] II.3.2 La vie d'un pod : init, phases, délai de redémarrage, politiques (`demo.sh`)
+  - [x] II.3.3 Pourquoi pas à la main : pod figé, pod nu perdu, contrôleurs (`demo.sh`)
+  - [x] Schémas : pod, cycle de vie, contrôleurs (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **II.2 Le modèle déclaratif** (`fondations/declaratif/`, v0.6.0)
   - [x] Manifeste de la boutique : `manifeste/boutique.yaml` (espace de noms, 2 Deployments, 2 Services)
   - [x] II.2.1 Impératif ou déclaratif : le thermostat, `create` ou `apply` (`demo.sh`)

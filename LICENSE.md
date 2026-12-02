@@ -53,7 +53,8 @@ Le code, c'est :
 - les scripts, manifestes Kubernetes, charts Helm et fichiers Helmfile ou
   Kustomize des exercices (`*.sh`, `*.yaml`, `*.sql` dans `content/` et `exemples/`) ;
 - la chaîne de construction du site et du PDF (`layouts/`, `assets/`, `config/`,
-  `pdf/`, `hugo.yaml`, `.github/`).
+  `pdf/`, `hugo.yaml`, `.github/`) ;
+- le labo et les outils du livre (`labo/`, `tools/`, `Makefile`).
 
 Les **extraits de code cités dans le texte du livre** peuvent eux aussi être
 réutilisés selon la licence MIT. Cette permission porte sur le code seul : elle

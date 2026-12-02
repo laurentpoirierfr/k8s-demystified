@@ -1,0 +1,26 @@
+
+== 1. Un conteneur d'initialisation
+    0 s  Init:0/1
+   16 s  (on lance enfin la base)
+   23 s  Running
+journal du conteneur d'initialisation :
+  base pas encore prête (x3)
+  base prête (x1)
+
+== 2. Un conteneur qui échoue sans cesse (restartPolicy: Always)
+    4 s  redémarrage n° 1  (4 s après le précédent)
+   15 s  redémarrage n° 2  (11 s après le précédent)
+   46 s  redémarrage n° 3  (31 s après le précédent)
+  103 s  redémarrage n° 4  (57 s après le précédent)
+  après 150 s : statut Error, 4 redémarrages
+  état du conteneur pendant l attente : terminated
+  événement BackOff (x4) : Back-off restarting failed container echoue in pod 
+
+== 3. Les politiques de redémarrage
+  politique   sortie statut             redémarrages
+  Always      0      Completed          2
+  Always      1      Error              2
+  OnFailure   0      Completed          0
+  OnFailure   1      Error              2
+  Never       0      Completed          0
+  Never       1      Error              0
