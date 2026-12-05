@@ -1,0 +1,16 @@
+# Un Service « sans tête » (headless) : pas d'adresse virtuelle, le DNS
+# répond directement avec les adresses des pods.
+# kubectl apply -f sans-tete.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-pods
+  namespace: boutique
+spec:
+  clusterIP: None                 # c'est tout ce qui change
+  selector:
+    app: boutique
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

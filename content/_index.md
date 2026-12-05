@@ -55,7 +55,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **II.2** [Le modèle déclaratif](docs/fondations/declaratif/) : on décrit l'état voulu, Kubernetes s'occupe d'y arriver, comme un thermostat.
 - **II.3** [Le Pod, la brique de base](docs/fondations/pod/) : un ou plusieurs conteneurs qui partagent réseau et volumes, et pourquoi on n'en crée presque jamais à la main.
 - **II.4** [Deployments et ReplicaSets](docs/fondations/deployments/) : déployer, passer à l'échelle, mettre à jour sans coupure et revenir en arrière.
-- **II.5** Services et réseau : comment les pods se trouvent entre eux malgré des adresses qui changent.
+- **II.5** [Services et réseau](docs/fondations/services/) : comment les pods se trouvent entre eux malgré des adresses qui changent.
 
 ### [Partie III — Faire tourner une vraie application](docs/application/)
 

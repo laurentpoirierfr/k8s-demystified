@@ -77,9 +77,17 @@ Depuis la racine du dépôt du livre :
 
 ```bash
 make labo-complet       # k8s-provisioner, vagrant up, MetalLB, kubeconfig
-export KUBECONFIG=~/.kube/config-k8s-lab
+export KUBECONFIG=$HOME/.kube/config-k8s-lab  # $HOME, pas ~ : voir plus bas
 kubectl get nodes
 ```
+
+> [!TIP]
+> `kubectl` répond « The connection to the server localhost:8080 was refused » ?
+> Il n'a trouvé **aucun** kubeconfig et se rabat sur une adresse par défaut.
+> Le cas classique : `KUBECONFIG` désigne un fichier qui n'existe pas. Sous
+> **fish**, `export KUBECONFIG=~/.kube/…` garde le `~` tel quel, car fish ne le
+> développe qu'en début de mot ; `$HOME` marche dans tous les shells.
+> `echo $KUBECONFIG` le montre aussitôt.
 
 Le script [`labo/labo-complet.sh`](https://github.com/laurentpoirierfr/k8s-demystified/blob/main/labo/labo-complet.sh)
 enchaîne les étapes de la documentation du projet :

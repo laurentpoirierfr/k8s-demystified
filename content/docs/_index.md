@@ -22,7 +22,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **II.2** [Le modèle déclaratif](fondations/declaratif/)
 - **II.3** [Le Pod, la brique de base](fondations/pod/)
 - **II.4** [Deployments et ReplicaSets](fondations/deployments/)
-- **II.5** Services et réseau
+- **II.5** [Services et réseau](fondations/services/)
 
 **[Partie III — Faire tourner une vraie application](application/)**
 

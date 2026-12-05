@@ -1,0 +1,51 @@
+
+== 1. Une adresse stable
+  boutique   ClusterIP   10.105.103.215   8080
+les pods :
+  boutique-5b98fd9cf7-cwdmc   10.244.2.89
+  boutique-5b98fd9cf7-ndx5l   10.244.1.42
+  boutique-5b98fd9cf7-pcfqb   10.244.2.88
+20 appels à http://boutique:8080/ ; réponses par pod :
+  9 boutique-5b98fd9cf7-cwdmc
+  6 boutique-5b98fd9cf7-ndx5l
+  5 boutique-5b98fd9cf7-pcfqb
+après suppression des trois pods, leurs remplaçants :
+  boutique-5b98fd9cf7-5kmkn   10.244.1.44
+  boutique-5b98fd9cf7-dbczn   10.244.2.90
+  boutique-5b98fd9cf7-xvcs2   10.244.1.45
+adresse du Service : 10.105.103.215
+
+== 2. La liste du Service suit les copies
+  boutique-5b98fd9cf7-5kmkn    10.244.1.44   prêt=true
+  boutique-5b98fd9cf7-dbczn    10.244.2.90   prêt=true
+  boutique-5b98fd9cf7-xvcs2    10.244.1.45   prêt=true
+5 adresse(s) prête(s) dans la liste, en 561 ms
+  boutique-5b98fd9cf7-2mqzt    10.244.1.46   prêt=true
+  boutique-5b98fd9cf7-5kmkn    10.244.1.44   prêt=true
+  boutique-5b98fd9cf7-dbczn    10.244.2.90   prêt=true
+  boutique-5b98fd9cf7-qc8q2    10.244.2.91   prêt=true
+  boutique-5b98fd9cf7-xvcs2    10.244.1.45   prêt=true
+
+== 3. Une étiquette retirée
+étiquette de boutique-5b98fd9cf7-2mqzt : app=en-quarantaine
+pods de l'espace de noms : 6
+adresses dans la liste : 5
+  boutique-5b98fd9cf7-2mqzt : sorti de la liste, mais toujours en marche
+
+== 4. Des pods non prêts
+0 adresse(s) prête(s) dans la liste, en 1854 ms
+  boutique-5b98fd9cf7-5kmkn    10.244.1.44   prêt=false
+  boutique-5b98fd9cf7-dbczn    10.244.2.90   prêt=false
+  boutique-5b98fd9cf7-f5ksz    10.244.2.92   prêt=false
+  boutique-5b98fd9cf7-qc8q2    10.244.2.91   prêt=false
+  boutique-5b98fd9cf7-xvcs2    10.244.1.45   prêt=false
+20 appels pendant la panne de la base :
+  1 Connection timed out after 1001 milliseconds
+  6 Connection timed out after 1002 milliseconds
+  13 Failed to connect to boutique port <p>
+5 adresse(s) prête(s) dans la liste, en 3370 ms
+20 appels une fois la base revenue :
+  4 boutique-5b98fd9cf7-5kmkn
+  5 boutique-5b98fd9cf7-f5ksz
+  4 boutique-5b98fd9cf7-qc8q2
+  7 boutique-5b98fd9cf7-xvcs2
