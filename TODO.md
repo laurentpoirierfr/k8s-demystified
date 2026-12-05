@@ -75,10 +75,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie II — Les fondations (`content/docs/fondations/`)
 
-- [ ] **II.4 Deployments et ReplicaSets** (`fondations/deployments/`) : déployer, passer à l'échelle, mettre à jour sans coupure et revenir en arrière.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **II.5 Services et réseau** (`fondations/services/`) : comment les pods se trouvent entre eux malgré des adresses qui changent.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -87,6 +83,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
 - [ ] **III.1 ConfigMaps et Secrets** (`application/configuration/`) : sortir la configuration et les mots de passe de l'image.
+  - [ ] Manifestes de la boutique avec `DELAI_ARRET=15s` (leçon du chapitre II.4)
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -184,6 +181,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **II.4 Deployments et ReplicaSets** (`fondations/deployments/`, v0.9.0)
+  - [x] Image `boutique:0.2.0` publiée (tag `boutique-v0.2.0`)
+  - [x] II.4.1 Deployment, ReplicaSet, pods (`demo.sh`)
+  - [x] II.4.2 Mise à jour progressive sous trafic : A 2-4 erreurs, B (5 s) 4-5, C (15 s) 0 sur 4 passages (`demo.sh`)
+  - [x] II.4.3 Retour arrière : historique, image inexistante, `rollout undo` (`demo.sh`)
+  - [x] Schémas : chaîne, mise à jour et course à l'arrêt, blocage (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **II.3 Le Pod, la brique de base** (`fondations/pod/`, v0.7.0)
   - [x] II.3.1 Anatomie : trois conteneurs, réseau et volume partagés, `pause` (`demo.sh`, capture k9s)
   - [x] II.3.2 La vie d'un pod : init, phases, délai de redémarrage, politiques (`demo.sh`)

@@ -1,0 +1,16 @@
+
+== 1. Qui possède qui
+pod boutique-69d65bdf67-58cdp
+  appartient à ReplicaSet boutique-69d65bdf67
+  qui appartient à Deployment/boutique
+étiquette ajoutée aux pods : pod-template-hash=69d65bdf67
+
+== 2. Passer à l'échelle
+8 copies en 1562 ms ; ReplicaSets :
+  boutique-69d65bdf67   8     8
+2 copies en 137 ms ; ReplicaSets :
+  boutique-69d65bdf67   2     2
+
+== 3. Supprimer le ReplicaSet
+recréé, même nom, nouvel uid ; 2 copies prêtes en 1857 ms
+  boutique-69d65bdf67   2     2

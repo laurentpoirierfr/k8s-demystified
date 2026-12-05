@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310" role="img" aria-labelledby="titre">
+  <title id="titre">Une mise à jour vers une image inexistante reste bloquée : la nouvelle copie ne démarre jamais, les quatre anciennes continuent de servir ; au bout de 60 s le Deployment se déclare bloqué ; rollout undo revient à la version précédente, qui devient une nouvelle révision</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .v2{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.v2{fill:#14532d;stroke:#4ade80}
+      .ko{fill:#7c2d12;stroke:#fb923c}.att{fill:#78350f;stroke:#fbbf24}
+      .ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Blocage -->
+  <text x="20" y="24" class="b">set image …:9.9.9 (une image qui n'existe pas)</text>
+  <rect x="20" y="40" width="70" height="30" rx="3" class="v2"/><text x="55" y="60" text-anchor="middle" class="m">0.2.0</text>
+  <rect x="98" y="40" width="70" height="30" rx="3" class="v2"/><text x="133" y="60" text-anchor="middle" class="m">0.2.0</text>
+  <rect x="176" y="40" width="70" height="30" rx="3" class="v2"/><text x="211" y="60" text-anchor="middle" class="m">0.2.0</text>
+  <rect x="254" y="40" width="70" height="30" rx="3" class="v2"/><text x="289" y="60" text-anchor="middle" class="m">0.2.0</text>
+  <rect x="340" y="40" width="70" height="30" rx="3" class="ko"/><text x="375" y="60" text-anchor="middle" class="m">9.9.9</text>
+  <text x="20" y="92" class="s">les quatre copies restent, et servent :</text>
+  <text x="20" y="110" class="s">maxUnavailable: 0 interdit d'en retirer une</text>
+  <text x="340" y="92" class="s">ImagePullBackOff :</text>
+  <text x="340" y="110" class="s">ne sera jamais prête</text>
+
+  <rect x="20" y="128" width="430" height="44" rx="6" class="att"/>
+  <text x="235" y="147" text-anchor="middle" class="b">au bout de 60 s (progressDeadlineSeconds)</text>
+  <text x="235" y="164" text-anchor="middle" class="m">Progressing=False (ProgressDeadlineExceeded)</text>
+
+  <line x1="476" y1="16" x2="476" y2="290" class="sep"/>
+
+  <!-- Historique -->
+  <text x="500" y="24" class="b">L'historique (rollout history)</text>
+  <rect x="500" y="40" width="340" height="28" rx="3" class="box"/>
+  <text x="512" y="59" class="m">1  installation 0.1.0</text>
+  <rect x="500" y="74" width="340" height="28" rx="3" class="box"/>
+  <text x="512" y="93" class="m">2  passage en 0.2.0</text>
+  <rect x="500" y="108" width="340" height="28" rx="3" class="ko"/>
+  <text x="512" y="127" class="m">3  passage en 9.9.9 (erreur de frappe)</text>
+
+  <line x1="670" y1="136" x2="670" y2="186" class="ln" marker-end="url(#f)"/>
+  <text x="682" y="166" class="m">rollout undo</text>
+
+  <rect x="500" y="188" width="340" height="28" rx="3" class="v2"/>
+  <text x="512" y="207" class="m">4  passage en 0.2.0</text>
+  <text x="500" y="236" class="s">La révision 2 est rejouée sous le numéro 4 : le retour</text>
+  <text x="500" y="254" class="s">arrière est une nouvelle mise à jour, vers l'ancien modèle.</text>
+
+  <text x="20" y="296" class="s">Le service n'a jamais cessé de répondre : 20 appels sur 20 pendant le blocage, et après le retour.</text>
+</svg>
