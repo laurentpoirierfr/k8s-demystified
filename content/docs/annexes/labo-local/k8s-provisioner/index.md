@@ -27,6 +27,9 @@ C'est le labo des parties III à V : chaque outil qu'il installe a son chapitre.
 | cert-manager | certificats TLS | III.7 |
 | Gitea, Argo CD | CI/CD et déploiement GitOps | V.3 |
 | Vault et son opérateur | les secrets hors du cluster | V.5 |
+| ExternalDNS | des noms DNS pour les Services exposés | III.3 |
+| Trivy Operator, Tetragon | vulnérabilités des images, surveillance à l'exécution | IV.4 |
+| Velero | sauvegarde et restauration du cluster | (pas de chapitre) |
 
 Le nœud `storage` est volontairement **hors du cluster** : Vault, le DNS du labo
 et le serveur NFS y tournent comme des services du système, et survivent donc à
@@ -36,8 +39,8 @@ la reconstruction du cluster.
 > Le livre utilise k8s-provisioner à la version fixée dans
 > [`versions.env`](https://github.com/laurentpoirierfr/k8s-demystified/blob/main/versions.env)
 > (v2.6.0), et ne recopie pas son code : le script du livre le récupère depuis
-> son dépôt. La description ci-dessous suit la documentation de cette version ;
-> les chapitres qui s'en servent donneront leurs résultats mesurés.
+> son dépôt. Les chiffres de cette page ont été relevés en créant le labo avec
+> cette version, le 5 décembre 2026, avec VirtualBox 7.2 et Vagrant 2.4.
 
 ## Les prérequis
 
@@ -48,14 +51,25 @@ la reconstruction du cluster.
 | Go | 1.27 ou plus | `vagrant up` compile l'outil k8s-provisioner |
 | kubectl | 1.37 ou plus | piloter le cluster |
 
-Il faut aussi de la place : les quatre VM réclament ensemble **9 processeurs et
-20 Go de mémoire** (`vagrant/settings.yaml`), dont 8 Go pour `node01`. La
-taille de chaque VM s'ajuste dans ce fichier.
+Il faut aussi de la place : les quatre VM réclament ensemble **10 processeurs
+et 19 Go de mémoire** (`vagrant/settings.yaml`) :
+
+| VM | Processeurs | Mémoire | Rôle |
+|---|---|---|---|
+| `storage` | 2 | 3 Go | NFS, Vault, DNS du labo, Gitea, hors du cluster |
+| `controlplane` | 4 | 6 Go | le control plane |
+| `node01` | 2 | 6 Go | nœud de travail |
+| `node02` | 2 | 4 Go | nœud de travail |
+
+La taille de chaque VM s'ajuste dans ce fichier. Sur le poste de l'auteur
+(64 Go), il restait 34 Go de libres une fois le labo démarré.
 
 > [!WARNING]
-> Sous Linux, VirtualBox installe un module du noyau, et ses machines
-> virtuelles cohabitent mal avec d'autres hyperviseurs actifs (KVM). Vérifier,
-> avant d'installer, qu'aucune autre virtualisation ne tourne.
+> Sous Linux, VirtualBox installe un module du noyau (`vboxdrv`), et ses
+> machines virtuelles cohabitent mal avec un autre hyperviseur **en marche**.
+> Le module KVM simplement chargé n'a pas gêné VirtualBox 7.2 ; une machine
+> virtuelle KVM démarrée, si. Arrêter les autres machines virtuelles avant de
+> créer le labo.
 
 ## Le créer
 
@@ -73,11 +87,28 @@ enchaîne les étapes de la documentation du projet :
 1. il clone k8s-provisioner à la version du livre, dans `labo/k8s-provisioner/`
    (ignoré par git) ;
 2. il lance `vagrant up` dans `vagrant/` : création des quatre VM, puis
-   installation de Kubernetes et de toute la plateforme ;
+   installation de Kubernetes et de toute la plateforme. `vagrant up` compile
+   d'abord l'outil en Go ; le script le fait avec `GOWORK=off`, car le
+   `go.work` du livre engloberait le clone et ferait échouer la compilation
+   (« current directory is contained in a module that is not one of the
+   workspace modules ») ;
 3. il active le mode promiscuité des cartes réseau des VM, dont MetalLB a
    besoin (`k8s-provisioner vbox promisc`) ;
 4. il copie le kubeconfig d'administration du control plane dans
    `~/.kube/config-k8s-lab`, sans toucher à `~/.kube/config`.
+
+Compter **une demi-heure environ** : 34 minutes pour la première création sur
+le poste de l'auteur, téléchargement de l'image Debian compris. Le résultat
+(relevé complet : [`resultats.txt`](resultats.txt)) :
+
+```text
+NAME           STATUS   VERSION   INTERNAL-IP     CONTAINER-RUNTIME
+controlplane   Ready    v1.37.3   192.168.56.10   cri-o://1.37.5
+node01         Ready    v1.37.3   192.168.56.11   cri-o://1.37.5
+node02         Ready    v1.37.3   192.168.56.12   cri-o://1.37.5
+```
+
+et 77 pods répartis dans 20 espaces de noms, avant la moindre application.
 
 Il reste une étape **à faire soi-même, avec `sudo`**, une fois : faire résoudre
 le domaine du labo (`lab.internal`) par le DNS du nœud `storage`, et faire

@@ -43,9 +43,11 @@ recupere() {
 demarre() {
 	prerequis
 	[ -d "$depot/.git" ] || recupere
-	(cd "$depot/vagrant" && vagrant up)
+	# GOWORK=off : le go.work du livre engloberait le clone et bloquerait sa
+	# compilation (déclenchée par vagrant up).
+	(cd "$depot/vagrant" && GOWORK=off vagrant up)
 	# MetalLB a besoin du mode promiscuité sur les cartes réseau des VM
-	(cd "$depot" && go build -o build/k8s-provisioner . && ./build/k8s-provisioner vbox promisc)
+	(cd "$depot" && GOWORK=off go build -o build/k8s-provisioner . && ./build/k8s-provisioner vbox promisc)
 	kubeconfig
 	cat <<EOF
 
