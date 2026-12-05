@@ -1,35 +1,35 @@
 
 == A. Sans précaution : pas de sonde, arrêt immédiat
 mise à jour terminée en 2 s
-requêtes : 574, erreurs : 2, servies en 0.1.0 : 84, en 0.2.0 : 488
-erreurs, en secondes depuis le début de la mise à jour (fin à 3 s) :
+requêtes : 716, erreurs : 2, servies en 0.1.0 : 99, en 0.2.0 : 615
+erreurs, en secondes depuis le début de la mise à jour (fin à 2 s) :
+  +2 s : 1 erreur(s)
+  +3 s : 1 erreur(s)
+types d'erreur :
+  2 Connection timed out after 1002 milliseconds
+
+== B. La sonde seule : sonde /readyz, arrêt immédiat
+mise à jour terminée en 4 s
+requêtes : 704, erreurs : 5, servies en 0.1.0 : 126, en 0.2.0 : 573
+erreurs, en secondes depuis le début de la mise à jour (fin à 5 s) :
+  +1 s : 1 erreur(s)
   +3 s : 1 erreur(s)
   +4 s : 1 erreur(s)
+  +6 s : 1 erreur(s)
+  +12 s : 1 erreur(s)
 types d'erreur :
-  2 Connection timed out after 1001 milliseconds
+  3 Connection timed out after 1002 milliseconds
+  2 Failed to connect to boutique port <p>
 
-== B. Avec précaution : sonde /readyz, arrêt propre de 5 s
-mise à jour terminée en 4 s
-requêtes : 569, erreurs : 4, servies en 0.1.0 : 95, en 0.2.0 : 470
-erreurs, en secondes depuis le début de la mise à jour (fin à 4 s) :
-  +1 s : 1 erreur(s)
-  +2 s : 1 erreur(s)
-  +4 s : 1 erreur(s)
-  +5 s : 1 erreur(s)
-types d'erreur :
-  1 Connection timed out after 1001 milliseconds
-  2 Connection timed out after 1002 milliseconds
-  1 Failed to connect to boutique port <p>
-
-== C. Avec précaution : sonde /readyz, arrêt propre de 15 s
-mise à jour terminée en 4 s
-requêtes : 604, erreurs : 0, servies en 0.1.0 : 116, en 0.2.0 : 488
+== C. La sonde et l'arrêt propre : sonde /readyz, 5 s d'arrêt propre
+mise à jour terminée en 2 s
+requêtes : 750, erreurs : 0, servies en 0.1.0 : 129, en 0.2.0 : 621
 
 == Les ReplicaSets après les mises à jour
 REPLICASET           IMAGE           VOULUES  PRÊTES
+boutique-5b98fd9cf7  boutique:0.2.0  4        4
 boutique-645cb6b646  boutique:0.1.0  0        <none>
-boutique-6cc8db4c5c  boutique:0.1.0  0        <none>
 boutique-757b64cdff  boutique:0.2.0  0        <none>
 boutique-7bd8b698f   boutique:0.2.0  0        <none>
+boutique-867b595666  boutique:0.1.0  0        <none>
 boutique-8bbf66b7b   boutique:0.1.0  0        <none>
-boutique-cd595c49b   boutique:0.2.0  4        4

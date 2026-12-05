@@ -83,7 +83,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
 - [ ] **III.1 ConfigMaps et Secrets** (`application/configuration/`) : sortir la configuration et les mots de passe de l'image.
-  - [ ] Manifestes de la boutique avec `DELAI_ARRET=15s` (leçon du chapitre II.4)
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -147,6 +146,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
 - [ ] **V.1 Helm et Kustomize** (`industrialisation/helm-kustomize/`) : paqueter l'application et décliner ses manifestes par environnement.
+  - [ ] Sujet à traiter : `version` et `appVersion` du `Chart.yaml`. `version`
+    (SemVer, obligatoire) versionne le paquet ; `appVersion` (texte libre,
+    facultatif) ne commande rien en soi, mais sert de tag d'image par défaut
+    (`.Chart.AppVersion` dans le gabarit de `helm create`), d'étiquette
+    `app.kubernetes.io/version` et de colonne dans `helm list` et Argo CD.
+    Démontrer quand elle ment (tag forcé dans les valeurs), et trancher :
+    une version unique, `helm package --version --app-version` en CI.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -184,7 +190,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 - [x] **II.4 Deployments et ReplicaSets** (`fondations/deployments/`, v0.9.0)
   - [x] Image `boutique:0.2.0` publiée (tag `boutique-v0.2.0`)
   - [x] II.4.1 Deployment, ReplicaSet, pods (`demo.sh`)
-  - [x] II.4.2 Mise à jour progressive sous trafic : A 2-4 erreurs, B (5 s) 4-5, C (15 s) 0 sur 4 passages (`demo.sh`)
+  - [x] II.4.2 Mise à jour progressive sous trafic : A 2-3 erreurs, B (sonde seule) 2-5, C (sonde et 5 s) 0 sur 4 passages (`demo.sh`) ; corrigé en v0.9.1 (l'ancien essai B gardait `DELAI_ARRET=0`)
   - [x] II.4.3 Retour arrière : historique, image inexistante, `rollout undo` (`demo.sh`)
   - [x] Schémas : chaîne, mise à jour et course à l'arrêt, blocage (clair et sombre)
   - [x] Relecture, puis fusion dans `develop`

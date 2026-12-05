@@ -81,8 +81,10 @@ fichier devient alors vraiment la seule source de vérité.
 > [!WARNING]
 > Une correction faite à la main sur un cluster (`kubectl edit`, `scale`,
 > `set image`) sera effacée au prochain `apply` du fichier, souvent par
-> quelqu'un qui ne savait pas. Toute modification durable passe par le
-> fichier, puis par `apply`.
+> quelqu'un qui ne savait pas, si le fichier décrit ce champ. Et s'il ne le
+> décrit pas, c'est pire : l'ajout reste, invisible dans le fichier (le
+> [chapitre II.4](../../deployments/mise-a-jour/) en a fait les frais). Toute
+> modification durable passe par le fichier, puis par `apply`.
 
 > [!NOTE]
 > Pour savoir quels champs viennent du fichier, `apply` garde une trace de ce
