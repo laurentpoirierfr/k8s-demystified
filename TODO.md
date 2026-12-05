@@ -78,10 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.1 ConfigMaps et Secrets** (`application/configuration/`) : sortir la configuration et les mots de passe de l'image.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.2 Le stockage : volumes, PV et PVC** (`application/stockage/`) : garder les données de PostgreSQL quand le pod redémarre.
   - [ ] Promis en II.5.2 : le StatefulSet et son Service sans tête (un nom DNS stable par pod)
   - [ ] Plan des trois pages et de l'exercice
@@ -188,6 +184,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.1 ConfigMaps et Secrets** (`application/configuration/`, v0.11.0, labo complet)
+  - [x] III.1.1 La configuration hors de l'image : fichier monté à jour en 76-84 s, variable et subPath jamais (`demo.sh`)
+  - [x] III.1.2 Ce que protège un Secret : base64, create pods suffit pour le lire, etcd en clair (léger) ou chiffré KMS Vault (complet) (`demo.sh`)
+  - [x] III.1.3 Changer la configuration sans surprise : ConfigMap immuable, nom à empreinte Kustomize, mise à jour en 6 s (`demo.sh`)
+  - [x] Schémas `configmap.svg`, `secret.svg`, `changement.svg` (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **II.5 Services et réseau** (`fondations/services/`, v0.10.0)
   - [x] II.5.1 Le Service, une adresse stable : liste (EndpointSlice) en 0,6 s, quarantaine, pods non prêts, limite ICMP (`demo.sh`)
   - [x] II.5.2 Le DNS du cluster : noms d'un espace de noms à l'autre, Service sans tête, 12 requêtes pour un nom externe (`demo.sh`)

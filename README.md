@@ -50,6 +50,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | II.5.1 | [`content/docs/fondations/services/adresse/demo.sh`](content/docs/fondations/services/adresse/demo.sh) | Service : adresse stable, liste des pods (EndpointSlice), quarantaine, pods non prêts |
 | II.5.2 | [`content/docs/fondations/services/dns/demo.sh`](content/docs/fondations/services/dns/demo.sh) | DNS du cluster : resolv.conf, noms d'un espace de noms à l'autre, Service sans tête, coût de `ndots:5` |
 | II.5.3 | [`content/docs/fondations/services/kube-proxy/demo.sh`](content/docs/fondations/services/kube-proxy/demo.sh) | règles iptables d'un nœud, répartition, délai des règles quand un pod s'arrête, NodePort et LoadBalancer |
+| III.1.1 | [`content/docs/application/configuration/configmap/demo.sh`](content/docs/application/configuration/configmap/demo.sh) | labo complet : ConfigMap en variables, en volume, par subPath ; délai de mise à jour d'un fichier monté |
+| III.1.2 | [`content/docs/application/configuration/secret/demo.sh`](content/docs/application/configuration/secret/demo.sh) | labo complet et léger : base64, droits (get secrets, create pods), Secret en clair ou chiffré (KMS Vault) dans etcd |
+| III.1.3 | [`content/docs/application/configuration/changement/demo.sh`](content/docs/application/configuration/changement/demo.sh) | labo complet : ConfigMap ordinaire, ConfigMap généré par Kustomize (empreinte, immuable), mise à jour progressive |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

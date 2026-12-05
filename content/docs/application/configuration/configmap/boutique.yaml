@@ -1,0 +1,145 @@
+# La boutique du chapitre III.1 : la configuration dans un ConfigMap
+# (config.yaml), le mot de passe de la base dans un Secret, plus rien en clair
+# dans les pods.
+# kubectl apply -f boutique.yaml -f config.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boutique
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres
+  namespace: boutique
+type: Opaque
+stringData:                       # en clair ici ; l'API le rend en base64
+  password: moulin-a-cafe-1923    # à sortir de git : chapitre V.5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:     # le mot de passe vient du Secret
+                  name: postgres
+                  key: password
+          ports:
+            - name: postgres
+              containerPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: postgres
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: boutique
+  template:
+    metadata:
+      labels:
+        app: boutique
+    spec:
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.2.0
+          envFrom:
+            - configMapRef:       # toutes les clés du ConfigMap, en variables
+                name: boutique-config
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  selector:
+    app: boutique
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+# La vitrine lit la même configuration que la boutique, mais elle a un shell :
+# on peut y regarder ce que voit un conteneur.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vitrine
+  namespace: boutique
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vitrine
+  template:
+    metadata:
+      labels:
+        app: vitrine
+    spec:
+      terminationGracePeriodSeconds: 0
+      containers:
+        - name: vitrine
+          image: docker.io/library/busybox:1.37
+          command: ["sleep", "infinity"]
+          envFrom:
+            - configMapRef:
+                name: boutique-config
+          volumeMounts:
+            - name: config        # tout le ConfigMap, un fichier par clé
+              mountPath: /config
+            - name: config        # une seule clé, par subPath
+              mountPath: /sous-chemin/bandeau.txt
+              subPath: bandeau.txt
+      volumes:
+        - name: config
+          configMap:
+            name: boutique-config

@@ -61,7 +61,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 *D'un pod isolé à une application complète, configurée et exposée.*
 
-- **III.1** ConfigMaps et Secrets : sortir la configuration et les mots de passe de l'image.
+- **III.1** [ConfigMaps et Secrets](docs/application/configuration/) : sortir la configuration et les mots de passe de l'image.
 - **III.2** Le stockage : volumes, PV et PVC : garder les données de PostgreSQL quand le pod redémarre.
 - **III.3** Ingress et exposition vers l'extérieur : un nom de domaine et HTTPS pour l'API de la boutique.
 - **III.4** Health checks : sondes liveness, readiness et startup : redémarrer ce qui est bloqué, n'envoyer du trafic qu'à ce qui est prêt.

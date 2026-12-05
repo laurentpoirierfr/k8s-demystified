@@ -1,0 +1,3 @@
+# Base Kustomize pour la page III.1.3 : la boutique, sans son ConfigMap.
+resources:
+  - boutique.yaml
