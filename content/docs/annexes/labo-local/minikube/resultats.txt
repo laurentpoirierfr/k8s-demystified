@@ -1,0 +1,20 @@
+
+== 1. Versions
+Kubernetes v1.37.0, minikube v1.39.0, pilote podman
+
+== 2. Les nœuds
+NŒUD                  IP             VERSION   RUNTIME
+k8s-demystified       192.168.67.2   v1.37.0   containerd://2.3.4
+k8s-demystified-m02   192.168.67.3   v1.37.0   containerd://2.3.4
+k8s-demystified-m03   192.168.67.4   v1.37.0   containerd://2.3.4
+réservé au control plane : node-role.kubernetes.io/control-plane:NoSchedule
+ajoutés par minikube : metrics-server storage-provisioner
+
+== 3. Sur la machine : un conteneur par nœud
+  k8s-demystified	gcr.io/k8s-minikube/kicbase:v0.0.51
+  k8s-demystified-m02	gcr.io/k8s-minikube/kicbase:v0.0.51
+  k8s-demystified-m03	gcr.io/k8s-minikube/kicbase:v0.0.51
+
+== 4. Ce que le labo léger n'a pas
+Service LoadBalancer, 10 s après : EXTERNAL-IP = (aucune, en attente)
+StorageClass par défaut : standard (k8s.io/minikube-hostpath)

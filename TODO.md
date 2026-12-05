@@ -32,9 +32,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   redémarrent, répliques qui montent, journaux). k9s est installé ; reste à
   choisir l'outil de capture (vhs ou freeze de Charm, pour un rendu SVG ou PNG
   reproductible, en clair et en sombre) et à l'essayer sur le chapitre II.3.
-- **Labo** : `make labo` (minikube, profil `k8s-demystified`, 3 nœuds,
-  metrics-server), `make labo-image`, `make labo-essai` ; versions dans
-  `versions.env`.
+- **Labos** (annexe C) : le **labo léger** `make labo` (minikube, profil
+  `k8s-demystified`, 3 nœuds) pour les parties I et II ; le **labo complet**
+  `make labo-complet` (k8s-provisioner v2.6.0 : 4 VM Vagrant/VirtualBox,
+  kubeadm, Calico, MetalLB, NFS, Istio, Vault, cert-manager, Prometheus,
+  Grafana, Loki, Tempo, Keycloak, Gitea, Argo CD) pour les parties III à V.
+  Versions dans `versions.env`.
 - **Matière première** : les anciennes notes du dépôt sont dans `archives/`
   (principes, Compose ou pod, volumes, ressources, travaux pratiques, Helm,
   chart `my-chart-demo`, `helmfile.yaml`, Nexus). À reprendre dans les
@@ -58,6 +61,9 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 - [x] Versions figées (`versions.env`) : Kubernetes v1.37.0, minikube v1.39.0,
       Helm v4.3.1, Helmfile 1.8.3, Go 1.27.4, PostgreSQL 18 ; Kustomize = `kubectl kustomize`
 - [x] Makefile du livre (`make help`)
+- [x] Labo complet : `labo/labo-complet.sh`, `make labo-complet` (k8s-provisioner v2.6.0, cloné, jamais recopié)
+- [ ] Installer VirtualBox 7+ et Vagrant 2.4+ sur le poste, monter le labo complet et
+      vérifier l'annexe C.2 (commandes, durée, mémoire) avant le chapitre III.1
 - [x] Captures k9s : `tools/k9s-capture.sh` (k9s dans `script`, rendu SVG par `tools/capture-terminal.py`, sans dépendance)
 - [x] Ingress (III.3) : contrôleur Traefik retenu (ingress-nginx retiré en mars 2026, à confirmer
       avant d'écrire le chapitre) ; puis la Gateway API
@@ -169,7 +175,11 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 - [ ] **A Glossaire** (`annexes/glossaire/`) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
 - [ ] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`) : les commandes du quotidien sur une page.
-- [ ] **C Monter un labo local** (`annexes/labo-local/`) : kind, minikube ou k3d : un cluster sur son poste pour les exercices.
+- [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
+  - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)
+  - [x] C.2 Le labo complet : k8s-provisioner (d'après sa documentation v2.6.0, pas encore monté)
+  - [x] C.3 Choisir son labo : minikube, kind, k3d, k8s-provisioner, cloud ; quel labo pour quelle partie
+  - [x] Relecture, puis fusion dans `develop`
 - [ ] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`) : ce qui surprend tout le monde la première fois.
 
 ## Fait

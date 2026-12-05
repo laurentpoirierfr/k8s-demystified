@@ -4,3 +4,6 @@
 .hugo_build.lock
 hugo_stats.json
 .DS_Store
+
+# Labo complet : dépôt k8s-provisioner récupéré par labo/labo-complet.sh
+/labo/k8s-provisioner/

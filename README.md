@@ -44,6 +44,7 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | II.3.1 | [`content/docs/fondations/pod/anatomie/demo.sh`](content/docs/fondations/pod/anatomie/demo.sh) | trois conteneurs dans un pod : réseau et volume partagés, conteneur `pause` |
 | II.3.2 | [`content/docs/fondations/pod/vie/demo.sh`](content/docs/fondations/pod/vie/demo.sh) | conteneur d'initialisation, délai de redémarrage croissant, politiques de redémarrage |
 | II.3.3 | [`content/docs/fondations/pod/a-la-main/demo.sh`](content/docs/fondations/pod/a-la-main/demo.sh) | un pod se modifie à peine ; pod nu perdu, pod de Deployment remplacé |
+| C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
 
@@ -70,6 +71,15 @@ make labo-essai   # vérifie que la boutique et sa base tournent
 make labo-arrete  # arrête le cluster sans le supprimer
 ```
 
+Les parties III à V utilisent un labo complet : quatre VM (Vagrant et
+VirtualBox) montées par [k8s-provisioner](https://github.com/gilmararaujo/k8s-provisioner),
+avec MetalLB, NFS, Istio, Vault, Prometheus, Grafana et Argo CD (annexe C) :
+
+```bash
+make labo-complet        # VirtualBox, Vagrant et Go requis ; 20 Go de mémoire
+export KUBECONFIG=~/.kube/config-k8s-lab
+```
+
 L'application fil rouge, l'API de la boutique en Go et PostgreSQL, est décrite
 dans [`exemples/boutique/`](exemples/boutique/).
 
@@ -81,7 +91,7 @@ Le site et le PDF sont publiés sur GitHub Pages à chaque fusion dans `main`
 ```
 content/docs/<partie>/<chapitre>/   un chapitre : _index.md et trois pages
 exemples/boutique/                  l'API fil rouge (Go, PostgreSQL), sa CI GitHub Actions
-labo/                               le cluster des exercices (minikube)
+labo/                               les labos : léger (minikube), complet (k8s-provisioner)
 tools/                              captures d'écran de k9s en SVG (k9s-capture.sh)
 static/couverture.svg               couverture du site et du PDF
 archives/                           anciennes notes, à reprendre dans les chapitres

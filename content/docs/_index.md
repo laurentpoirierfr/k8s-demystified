@@ -50,5 +50,5 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 - **A** Glossaire
 - **B** Aide-mémoire kubectl
-- **C** Monter un labo local
+- **C** [Monter un labo local](annexes/labo-local/)
 - **D** Les pièges classiques et les idées reçues
