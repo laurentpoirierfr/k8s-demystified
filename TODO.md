@@ -178,10 +178,10 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
   - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)
   - [x] C.2 Le labo complet : k8s-provisioner (monté et vérifié, v0.9.1 : 34 min, 19 Go, 77 pods)
-  - [ ] C.2 : un tableau des interfaces web du labo complet (Grafana, Argo CD, Keycloak, Gitea,
+  - [x] C.2 : un tableau des interfaces web du labo complet (Grafana, Argo CD, Keycloak, Gitea,
         Kiali, Vault…) avec leur URL, leur identifiant et où trouver le mot de passe ; vérifier
         chaque URL dans le navigateur une fois l'étape `sudo` faite (DNS `lab.internal`, autorités
-        de certification) ; ajouter aussi le tableau au README et une cible `make labo-complet-urls`
+        de certification) ; ajouter aussi le tableau au README et une cible `make labo-complet-urls` ; fait en v0.10.1 (`make labo-complet-urls`, `make labo-complet-mdp N=…`)
   - [x] C.3 Choisir son labo : minikube, kind, k3d, k8s-provisioner, cloud ; quel labo pour quelle partie
   - [x] Relecture, puis fusion dans `develop`
 - [ ] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`) : ce qui surprend tout le monde la première fois.
