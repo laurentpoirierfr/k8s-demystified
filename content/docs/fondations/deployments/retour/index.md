@@ -103,8 +103,8 @@ tourner, puisque c'est lui qui fait foi.
   `maxUnavailable` en fixent le rythme ; la sonde de disponibilité dit quand
   une nouvelle copie peut recevoir du trafic.
 - **Une copie qui s'arrête doit servir encore un moment.** Le temps que tous
-  les nœuds cessent de lui envoyer des requêtes : 5 s ne suffisaient pas dans
-  le labo, 15 s ont donné zéro erreur sur quatre passages.
+  les nœuds cessent de lui envoyer des requêtes : la sonde seule laisse passer
+  des erreurs, 5 s d'arrêt propre n'en ont laissé aucune sur quatre passages.
 - **Une mauvaise version reste bloquée sans casser le service.** Avec
   `maxUnavailable: 0` et une sonde, la copie fautive ne remplace rien ;
   `progressDeadlineSeconds` déclare l'échec.

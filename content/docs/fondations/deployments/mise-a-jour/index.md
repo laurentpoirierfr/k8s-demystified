@@ -47,48 +47,48 @@ pod client qui l'appelle en continu (une quinzaine de requêtes par seconde
 pendant 45 s), et la fait passer de 0.1.0 à 0.2.0. Trois essais :
 
 - **A, sans précaution** : pas de sonde, arrêt immédiat (`DELAI_ARRET=0`) ;
-- **B** : la sonde `/readyz`, et 5 s d'arrêt propre (la valeur par défaut de la
-  boutique) ;
-- **C** : la sonde, et 15 s d'arrêt propre.
+- **B, la sonde seule** : la sonde `/readyz`, mais un arrêt immédiat ;
+- **C, la sonde et l'arrêt propre** : la sonde, et 5 s d'arrêt propre (la
+  valeur par défaut de la boutique).
 
-Sortie complète : [`resultats.txt`](resultats.txt). Le script dure 5 à
-6 minutes.
+Sortie complète : [`resultats.txt`](resultats.txt). Le script dure environ
+4 minutes.
 
 ```text
 == A. Sans précaution : pas de sonde, arrêt immédiat
 mise à jour terminée en 2 s
-requêtes : 574, erreurs : 2, servies en 0.1.0 : 84, en 0.2.0 : 488
-erreurs, en secondes depuis le début de la mise à jour (fin à 3 s) :
+requêtes : 716, erreurs : 2, servies en 0.1.0 : 99, en 0.2.0 : 615
+erreurs, en secondes depuis le début de la mise à jour (fin à 2 s) :
+  +2 s : 1 erreur(s)
+  +3 s : 1 erreur(s)
+types d'erreur :
+  2 Connection timed out after 1002 milliseconds
+
+== B. La sonde seule : sonde /readyz, arrêt immédiat
+mise à jour terminée en 4 s
+requêtes : 704, erreurs : 5, servies en 0.1.0 : 126, en 0.2.0 : 573
+erreurs, en secondes depuis le début de la mise à jour (fin à 5 s) :
+  +1 s : 1 erreur(s)
   +3 s : 1 erreur(s)
   +4 s : 1 erreur(s)
+  +6 s : 1 erreur(s)
+  +12 s : 1 erreur(s)
 types d'erreur :
-  2 Connection timed out after 1001 milliseconds
+  3 Connection timed out after 1002 milliseconds
+  2 Failed to connect to boutique port <p>
 
-== B. Avec précaution : sonde /readyz, arrêt propre de 5 s
-mise à jour terminée en 4 s
-requêtes : 569, erreurs : 4, servies en 0.1.0 : 95, en 0.2.0 : 470
-erreurs, en secondes depuis le début de la mise à jour (fin à 4 s) :
-  +1 s : 1 erreur(s)
-  +2 s : 1 erreur(s)
-  +4 s : 1 erreur(s)
-  +5 s : 1 erreur(s)
-types d'erreur :
-  1 Connection timed out after 1001 milliseconds
-  2 Connection timed out after 1002 milliseconds
-  1 Failed to connect to boutique port <p>
-
-== C. Avec précaution : sonde /readyz, arrêt propre de 15 s
-mise à jour terminée en 4 s
-requêtes : 604, erreurs : 0, servies en 0.1.0 : 116, en 0.2.0 : 488
+== C. La sonde et l'arrêt propre : sonde /readyz, 5 s d'arrêt propre
+mise à jour terminée en 2 s
+requêtes : 750, erreurs : 0, servies en 0.1.0 : 129, en 0.2.0 : 621
 ```
 
 Sur quatre passages du script, les résultats ont été constants :
 
 | Essai | Erreurs, passage 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| A, sans précaution | 3 | 4 | 2 | 2 |
-| B, sonde et 5 s d'arrêt | 5 | 4 | 4 | 4 |
-| C, sonde et 15 s d'arrêt | **0** | **0** | **0** | **0** |
+| A, sans précaution | 2 | 3 | 3 | 3 |
+| B, la sonde seule | 5 | 2 | 4 | 5 |
+| C, la sonde et 5 s d'arrêt propre | **0** | **0** | **0** | **0** |
 
 Et sans aucune mise à jour, le même client a passé 799 requêtes sans une
 erreur : les échecs viennent bien du remplacement des copies.
@@ -98,16 +98,28 @@ Trois leçons :
 - **Les erreurs sont rares, mais réelles.** Moins de 1 % des requêtes, et
   seulement pendant quelques secondes. Sur un site très fréquenté, c'est une
   poignée de clients mécontents à chaque déploiement.
-- **5 s d'arrêt propre ne suffisent pas dans ce labo.** L'essai B n'est pas
-  meilleur que l'essai A. Les erreurs sont des connexions qui n'aboutissent
-  pas (`timed out`, `Failed to connect`) : des requêtes envoyées à une copie
-  qui ne répond plus, parce que les règles réseau d'un nœud la désignent
-  encore. Certaines erreurs tombent après la fin de la mise à jour (`+5 s`,
-  fin à 4 s) : les règles ont du retard sur les copies. Le relevé ne dit pas
-  quelle copie ne répondait pas à chaque erreur.
-- **Avec 15 s, plus aucune erreur.** La copie qui s'arrête répond assez
-  longtemps pour que plus aucun nœud ne lui envoie de requête. Le bon délai
-  dépend du cluster ; il se mesure, comme ici, plutôt qu'il ne se devine.
+- **La sonde seule ne suffit pas.** L'essai B n'est pas meilleur que l'essai
+  A. La sonde protège les copies **qui démarrent** : aucune ne reçoit de trafic
+  avant d'être prête. Elle ne fait rien pour celles **qui s'arrêtent** : les
+  erreurs sont des connexions qui n'aboutissent pas (`timed out`, `Failed to
+  connect`), envoyées à une copie déjà partie. Quelques-unes tombent même
+  plusieurs secondes après la fin de la mise à jour (+12 s ici, jusqu'à +33 s
+  au quatrième passage) ; le relevé ne dit pas d'où elles viennent, mais elles
+  n'apparaissent qu'avec l'arrêt immédiat.
+- **Avec 5 s d'arrêt propre, plus aucune erreur.** La copie qui s'arrête
+  répond encore le temps que tous les nœuds cessent de lui envoyer des
+  requêtes : moins d'une seconde dans ce labo (le chapitre II.5 le mesurera).
+  5 s laissent donc une bonne marge ; un cluster chargé peut demander plus, et
+  le bon délai se mesure, comme ici, plutôt qu'il ne se devine.
+
+> [!NOTE]
+> Une première version de ce chapitre concluait que 5 s ne suffisaient pas.
+> C'était faux : le script de l'époque ajoutait `DELAI_ARRET=0` à la main
+> pour l'essai A (`kubectl patch`), puis revenait au manifeste par `kubectl
+> apply` pour l'essai B. Or `apply` ne retire que ce qu'il a lui-même posé
+> ([chapitre II.2](../../declaratif/ecart/)) : la variable est restée, et
+> l'essai B tournait sans arrêt propre. Le script fixe maintenant
+> `DELAI_ARRET` explicitement à chaque essai.
 
 > [!WARNING]
 > Le délai d'arrêt propre doit rester inférieur au délai de grâce du pod
@@ -115,10 +127,6 @@ Trois leçons :
 > `SIGKILL`. Une application qui ne sait pas retarder son arrêt peut recevoir
 > ce délai d'une **commande `preStop`** déclarée dans le pod, exécutée avant
 > `SIGTERM` : par exemple une pause de quelques secondes.
-
-Les manifestes de la boutique des chapitres suivants fixeront donc
-`DELAI_ARRET` à 15 s. Celui de ce chapitre garde la valeur par défaut, 5 s,
-pour l'essai B.
 
 ## Exercice
 

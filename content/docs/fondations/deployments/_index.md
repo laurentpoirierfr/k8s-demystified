@@ -32,9 +32,9 @@ Résultats clés des démonstrations, dans le labo léger :
 |---|---|
 | De 4 à 8 copies, puis à 2 | 1,6 s, puis 0,14 s ; toujours un seul ReplicaSet |
 | ReplicaSet supprimé | recréé par le Deployment, 2 copies prêtes en 1,9 s |
-| Mise à jour sous trafic, sans précaution | 2 à 4 erreurs pour environ 600 requêtes (4 passages) |
-| Avec sonde et 5 s d'arrêt propre | 4 à 5 erreurs : pas mieux |
-| Avec sonde et 15 s d'arrêt propre | **0 erreur, sur les 4 passages** |
+| Mise à jour sous trafic, sans précaution | 2 à 3 erreurs pour environ 700 requêtes (4 passages) |
+| Avec la sonde seule | 2 à 5 erreurs : pas mieux |
+| Avec la sonde et 5 s d'arrêt propre | **0 erreur, sur les 4 passages** |
 | Image inexistante | mise à jour bloquée au bout de 60 s ; 20 appels sur 20 servis ; `rollout undo` |
 
 ## Plan du chapitre

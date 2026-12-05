@@ -1,0 +1,10 @@
+$ kubectl get nodes -o custom-columns=NAME:.metadata.name,STATUS:.status.conditions[-1].type,VERSION:.status.nodeInfo.kubeletVersion,INTERNAL-IP:.status.addresses[0].address,CONTAINER-RUNTIME:.status.nodeInfo.containerRuntimeVersion
+NAME           STATUS   VERSION   INTERNAL-IP     CONTAINER-RUNTIME
+controlplane   Ready    v1.37.3   192.168.56.10   cri-o://1.37.5
+node01         Ready    v1.37.3   192.168.56.11   cri-o://1.37.5
+node02         Ready    v1.37.3   192.168.56.12   cri-o://1.37.5
+
+$ kubectl get pods -A --no-headers | wc -l
+77
+$ kubectl get namespaces --no-headers | wc -l
+20

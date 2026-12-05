@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-labelledby="titre">
-  <title id="titre">La mise à jour progressive, une copie à la fois, et la course entre l'arrêt d'un pod et la mise à jour des règles réseau : un arrêt propre trop court laisse passer des erreurs</title>
+  <title id="titre">La mise à jour progressive, une copie à la fois, et la course entre l'arrêt d'un pod et la mise à jour des règles réseau : sans arrêt propre, des requêtes arrivent à une copie déjà partie</title>
   <style>
     text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
     .b{font-weight:600}
@@ -59,20 +59,17 @@
   <line x1="200" y1="400" x2="860" y2="400" class="axe"/>
   <text x="200" y="418" text-anchor="middle" class="s">0 s : SIGTERM</text>
   <text x="280" y="418" text-anchor="middle" class="s">5 s</text>
-  <text x="440" y="418" text-anchor="middle" class="s">15 s</text>
   <line x1="280" y1="396" x2="280" y2="404" class="axe"/>
-  <line x1="440" y1="396" x2="440" y2="404" class="axe"/>
 
   <text x="20" y="292" class="s">règles des nœuds</text>
-  <rect x="200" y="278" width="110" height="22" rx="3" class="att"/>
-  <text x="320" y="294" class="s">la copie est retirée du Service, nœud par nœud : plus de 5 s ici</text>
+  <rect x="200" y="278" width="16" height="22" rx="3" class="att"/>
+  <text x="300" y="294" class="s">la copie est retirée du Service, nœud par nœud : moins d'une seconde ici</text>
 
-  <text x="20" y="332" class="s">arrêt propre de 5 s</text>
-  <rect x="200" y="318" width="80" height="22" rx="3" class="ok"/>
-  <rect x="280" y="318" width="30" height="22" rx="3" class="ko"/>
-  <text x="320" y="334" class="s">la copie ne répond plus, des requêtes arrivent encore : erreurs</text>
+  <text x="20" y="332" class="s">arrêt immédiat</text>
+  <rect x="200" y="318" width="16" height="22" rx="3" class="ko"/>
+  <text x="300" y="334" class="s">la copie ne répond plus, des requêtes arrivent encore : erreurs</text>
 
-  <text x="20" y="372" class="s">arrêt propre de 15 s</text>
-  <rect x="200" y="358" width="240" height="22" rx="3" class="ok"/>
-  <text x="450" y="374" class="s">la copie répond jusqu'à ce que plus rien ne lui arrive : 0 erreur</text>
+  <text x="20" y="372" class="s">arrêt propre de 5 s</text>
+  <rect x="200" y="358" width="80" height="22" rx="3" class="ok"/>
+  <text x="300" y="374" class="s">la copie répond jusqu'à ce que plus rien ne lui arrive : 0 erreur</text>
 </svg>

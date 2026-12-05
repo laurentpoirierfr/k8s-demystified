@@ -3,13 +3,13 @@
 #   make labo && ./demo.sh
 #
 # Un pod client appelle la boutique en continu (environ 15 requêtes par
-# seconde) pendant qu'elle passe de la version 0.1.0 à la 0.2.0. Deux essais :
+# seconde) pendant qu'elle passe de la version 0.1.0 à la 0.2.0. Trois essais :
 #   A. sans précaution : pas de sonde de disponibilité, arrêt immédiat ;
-#   B. avec précaution : la sonde /readyz, et 5 s d'arrêt propre (DELAI_ARRET) ;
-#   C. comme B, avec 15 s d'arrêt propre.
+#   B. la sonde /readyz seule, arrêt immédiat ;
+#   C. la sonde, et 5 s d'arrêt propre (DELAI_ARRET).
 # Pour chacun : requêtes, erreurs, versions servies, durée de la mise à jour.
 #
-# Utilise l'espace de noms boutique, supprimé à la fin. Durée : 5 à 6 minutes.
+# Utilise l'espace de noms boutique, supprimé à la fin. Durée : environ 4 minutes.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -76,29 +76,31 @@ k apply -f boutique.yaml >/dev/null
 pret postgres
 pret boutique
 
+# Chaque essai fixe DELAI_ARRET explicitement : un kubectl apply du manifeste
+# ne retirerait pas une variable ajoutée à la main (chapitre II.2).
 titre "A. Sans précaution : pas de sonde, arrêt immédiat"
 k -n "$NS" patch deployment boutique --type=json -p '[
-	{"op": "remove", "path": "/spec/template/spec/containers/0/readinessProbe"},
-	{"op": "add", "path": "/spec/template/spec/containers/0/env/-",
-	 "value": {"name": "DELAI_ARRET", "value": "0"}}]' >/dev/null
+	{"op": "remove", "path": "/spec/template/spec/containers/0/readinessProbe"}]' >/dev/null
+k -n "$NS" set env deployment/boutique DELAI_ARRET=0 >/dev/null
 pret boutique
 until [ "$(k -n "$NS" get pods -l app=boutique --no-headers | wc -l)" -eq 4 ]; do sleep 1; done
 essai sans
 
-titre "B. Avec précaution : sonde /readyz, arrêt propre de 5 s"
-k apply -f boutique.yaml >/dev/null # retour au manifeste : 0.1.0, sonde, arrêt propre
+titre "B. La sonde seule : sonde /readyz, arrêt immédiat"
+k apply -f boutique.yaml >/dev/null # retour au manifeste : 0.1.0 et la sonde
+k -n "$NS" set env deployment/boutique DELAI_ARRET=0 >/dev/null
 pret boutique
 until [ "$(k -n "$NS" get pods -l app=boutique --no-headers | wc -l)" -eq 4 ]; do sleep 1; done
 sleep 5
-essai avec
+essai sonde
 
-titre "C. Avec précaution : sonde /readyz, arrêt propre de 15 s"
+titre "C. La sonde et l'arrêt propre : sonde /readyz, 5 s d'arrêt propre"
 k apply -f boutique.yaml >/dev/null
-k -n "$NS" set env deployment/boutique DELAI_ARRET=15s >/dev/null
+k -n "$NS" set env deployment/boutique DELAI_ARRET=5s >/dev/null
 pret boutique
 until [ "$(k -n "$NS" get pods -l app=boutique --no-headers | wc -l)" -eq 4 ]; do sleep 1; done
 sleep 5
-essai quinze
+essai propre
 
 titre "Les ReplicaSets après les mises à jour"
 k -n "$NS" get replicasets -l app=boutique \
