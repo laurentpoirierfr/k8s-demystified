@@ -22,7 +22,7 @@ endif
 
 help: ## Affiche cette aide
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-22s\033[0m %s\n", $$1, $$2}'
 
 serve: ## Prévisualise le livre avec rechargement à chaud (http://localhost:1313/<livre>/)
 	hugo server --port $(PORT) --renderToMemory
@@ -83,3 +83,18 @@ labo-supprime: ## Supprime le cluster du labo
 
 boutique: ## Teste l'API boutique (format, vet, tests)
 	cd exemples/boutique && test -z "$$(gofmt -l .)" && go vet ./... && go test -count=1 ./...
+
+# --- Labo complet (parties III à V) : k8s-provisioner, Vagrant et VirtualBox ---
+.PHONY: labo-complet labo-complet-etat labo-complet-arrete labo-complet-supprime
+
+labo-complet: ## Crée le labo complet (4 VM kubeadm, k8s-provisioner ; annexe C)
+	labo/labo-complet.sh demarre
+
+labo-complet-etat: ## Nœuds du labo complet
+	labo/labo-complet.sh etat
+
+labo-complet-arrete: ## Arrête les VM du labo complet
+	labo/labo-complet.sh arrete
+
+labo-complet-supprime: ## Supprime les VM du labo complet
+	labo/labo-complet.sh supprime

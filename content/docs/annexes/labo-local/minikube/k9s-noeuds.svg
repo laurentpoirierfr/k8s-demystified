@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1116 368" width="1116" height="368" role="img" aria-labelledby="titre">
+  <title id="titre">k9s : les trois nœuds du labo léger</title>
+  <style>text{font-family:ui-monospace,"SFMono-Regular","DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13.5px;white-space:pre}</style>
+  <rect width="1116" height="368" rx="8" fill="#000000"/>
+  <circle cx="18" cy="15" r="5.5" fill="#ff5f57"/><circle cx="36" cy="15" r="5.5" fill="#febc2e"/><circle cx="54" cy="15" r="5.5" fill="#28c840"/>
+  <rect x="12.0" y="30" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="43.5" fill="#ffa500" textLength="67.2" lengthAdjust="spacingAndGlyphs">Context:</text>
+  <text x="96.0" y="43.5" fill="#ffffff" font-weight="bold" textLength="159.6" lengthAdjust="spacingAndGlyphs">k8s-demystified [R]</text>
+  <text x="440.4" y="43.5" fill="#1e90ff" font-weight="bold" textLength="33.6" lengthAdjust="spacingAndGlyphs">&lt;d&gt; </text>
+  <text x="474.0" y="43.5" fill="#ffffff" textLength="92.4" lengthAdjust="spacingAndGlyphs">Describe   </text>
+  <rect x="12.0" y="48" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="61.5" fill="#ffa500" textLength="67.2" lengthAdjust="spacingAndGlyphs">Cluster:</text>
+  <text x="96.0" y="61.5" fill="#ffffff" font-weight="bold" textLength="126.0" lengthAdjust="spacingAndGlyphs">k8s-demystified</text>
+  <text x="440.4" y="61.5" fill="#1e90ff" font-weight="bold" textLength="33.6" lengthAdjust="spacingAndGlyphs">&lt;?&gt; </text>
+  <text x="474.0" y="61.5" fill="#ffffff" textLength="42.0" lengthAdjust="spacingAndGlyphs">Help </text>
+  <rect x="12.0" y="66" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="79.5" fill="#ffa500" textLength="42.0" lengthAdjust="spacingAndGlyphs">User:</text>
+  <text x="96.0" y="79.5" fill="#ffffff" font-weight="bold" textLength="126.0" lengthAdjust="spacingAndGlyphs">k8s-demystified</text>
+  <text x="440.4" y="79.5" fill="#1e90ff" font-weight="bold" textLength="33.6" lengthAdjust="spacingAndGlyphs">&lt;y&gt; </text>
+  <text x="474.0" y="79.5" fill="#ffffff" textLength="42.0" lengthAdjust="spacingAndGlyphs">YAML </text>
+  <rect x="12.0" y="84" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="97.5" fill="#ffa500" textLength="67.2" lengthAdjust="spacingAndGlyphs">K9s Rev:</text>
+  <text x="96.0" y="97.5" fill="#ffffff" font-weight="bold" textLength="75.6" lengthAdjust="spacingAndGlyphs">v0.0.0 ⚡</text>
+  <text x="171.6" y="97.5" fill="#5fafaf" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">v0.51.0</text>
+  <rect x="12.0" y="102" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="115.5" fill="#ffa500" textLength="67.2" lengthAdjust="spacingAndGlyphs">K8s Rev:</text>
+  <text x="96.0" y="115.5" fill="#ffffff" font-weight="bold" textLength="58.8" lengthAdjust="spacingAndGlyphs">v1.37.0</text>
+  <rect x="12.0" y="120" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="133.5" fill="#ffa500" textLength="33.6" lengthAdjust="spacingAndGlyphs">CPU:</text>
+  <text x="96.0" y="133.5" fill="#ffffff" font-weight="bold" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+  <text x="112.8" y="133.5" fill="#0dbc79" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">↓</text>
+  <rect x="12.0" y="138" width="1092.0" height="18" fill="#000000"/>
+  <text x="20.4" y="151.5" fill="#ffa500" textLength="33.6" lengthAdjust="spacingAndGlyphs">MEM:</text>
+  <text x="96.0" y="151.5" fill="#ffffff" font-weight="bold" textLength="16.8" lengthAdjust="spacingAndGlyphs">0%</text>
+  <text x="112.8" y="151.5" fill="#0dbc79" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">↓</text>
+  <rect x="12.0" y="156" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="169.5" fill="#87cefa" font-weight="bold" textLength="478.8" lengthAdjust="spacingAndGlyphs">┌────────────────────────────────────────────────────────</text>
+  <text x="499.2" y="169.5" fill="#00ffff" font-weight="bold" textLength="50.4" lengthAdjust="spacingAndGlyphs">nodes(</text>
+  <text x="549.6" y="169.5" fill="#ff00ff" font-weight="bold" textLength="25.2" lengthAdjust="spacingAndGlyphs">all</text>
+  <text x="574.8" y="169.5" fill="#00ffff" textLength="16.8" lengthAdjust="spacingAndGlyphs">)[</text>
+  <text x="591.6" y="169.5" fill="#ffefd5" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+  <text x="600.0" y="169.5" fill="#00ffff" textLength="16.8" lengthAdjust="spacingAndGlyphs">] </text>
+  <text x="616.8" y="169.5" fill="#87cefa" font-weight="bold" textLength="487.2" lengthAdjust="spacingAndGlyphs">─────────────────────────────────────────────────────────┐</text>
+  <rect x="12.0" y="174" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="187.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="28.8" y="187.5" fill="#87cefa" textLength="33.6" lengthAdjust="spacingAndGlyphs">NAME</text>
+  <text x="62.4" y="187.5" fill="#00ffff" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">↑</text>
+  <text x="205.2" y="187.5" fill="#ffffff" textLength="50.4" lengthAdjust="spacingAndGlyphs">STATUS</text>
+  <text x="264.0" y="187.5" fill="#ffffff" textLength="33.6" lengthAdjust="spacingAndGlyphs">ROLE</text>
+  <text x="390.0" y="187.5" fill="#ffffff" textLength="50.4" lengthAdjust="spacingAndGlyphs">TAINTS</text>
+  <text x="448.8" y="187.5" fill="#ffffff" textLength="58.8" lengthAdjust="spacingAndGlyphs">VERSION</text>
+  <text x="524.4" y="187.5" fill="#ffffff" textLength="33.6" lengthAdjust="spacingAndGlyphs">PODS</text>
+  <text x="566.4" y="187.5" fill="#ffffff" textLength="25.2" lengthAdjust="spacingAndGlyphs">CPU</text>
+  <text x="600.0" y="187.5" fill="#ffffff" textLength="42.0" lengthAdjust="spacingAndGlyphs">CPU/A</text>
+  <text x="650.4" y="187.5" fill="#ffffff" textLength="33.6" lengthAdjust="spacingAndGlyphs">%CPU</text>
+  <text x="700.8" y="187.5" fill="#ffffff" textLength="25.2" lengthAdjust="spacingAndGlyphs">MEM</text>
+  <text x="734.4" y="187.5" fill="#ffffff" textLength="42.0" lengthAdjust="spacingAndGlyphs">MEM/A</text>
+  <text x="784.8" y="187.5" fill="#ffffff" textLength="33.6" lengthAdjust="spacingAndGlyphs">%MEM</text>
+  <text x="826.8" y="187.5" fill="#ffffff" textLength="42.0" lengthAdjust="spacingAndGlyphs">GPU/A</text>
+  <text x="877.2" y="187.5" fill="#ffffff" textLength="42.0" lengthAdjust="spacingAndGlyphs">GPU/C</text>
+  <text x="927.6" y="187.5" fill="#ffffff" textLength="67.2" lengthAdjust="spacingAndGlyphs">SH-GPU/A</text>
+  <text x="1003.2" y="187.5" fill="#ffffff" textLength="67.2" lengthAdjust="spacingAndGlyphs">SH-GPU/C</text>
+  <text x="1078.8" y="187.5" fill="#ffffff" textLength="8.4" lengthAdjust="spacingAndGlyphs">A</text>
+  <text x="1095.6" y="187.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="192" width="16.8" height="18" fill="#000000"/>
+  <rect x="28.8" y="192" width="1058.4" height="18" fill="#87cefa"/>
+  <rect x="1087.2" y="192" width="16.8" height="18" fill="#000000"/>
+  <text x="12.0" y="205.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="28.8" y="205.5" fill="#000000" font-weight="bold" textLength="1058.4" lengthAdjust="spacingAndGlyphs">k8s-demystified      Ready  control-plane  1      v1.37.0     9 379 16000    2 1253 61872    2   n/a   n/a      n/a      n/a 4</text>
+  <text x="1095.6" y="205.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="210" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="223.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="28.8" y="223.5" fill="#87cefa" textLength="168.0" lengthAdjust="spacingAndGlyphs">k8s-demystified-m02 </text>
+  <text x="205.2" y="223.5" fill="#87cefa" textLength="50.4" lengthAdjust="spacingAndGlyphs">Ready </text>
+  <text x="264.0" y="223.5" fill="#87cefa" textLength="117.6" lengthAdjust="spacingAndGlyphs">&lt;none&gt;        </text>
+  <text x="390.0" y="223.5" fill="#87cefa" textLength="50.4" lengthAdjust="spacingAndGlyphs">0     </text>
+  <text x="448.8" y="223.5" fill="#87cefa" textLength="67.2" lengthAdjust="spacingAndGlyphs">v1.37.0 </text>
+  <text x="549.6" y="223.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">3</text>
+  <text x="574.8" y="223.5" fill="#87cefa" textLength="16.8" lengthAdjust="spacingAndGlyphs">50</text>
+  <text x="600.0" y="223.5" fill="#87cefa" textLength="42.0" lengthAdjust="spacingAndGlyphs">16000</text>
+  <text x="675.6" y="223.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+  <text x="700.8" y="223.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">270</text>
+  <text x="734.4" y="223.5" fill="#87cefa" textLength="42.0" lengthAdjust="spacingAndGlyphs">61872</text>
+  <text x="810.0" y="223.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+  <text x="843.6" y="223.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="894.0" y="223.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="969.6" y="223.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="1045.2" y="223.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="1078.8" y="223.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">4</text>
+  <text x="1095.6" y="223.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="228" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="241.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="28.8" y="241.5" fill="#87cefa" textLength="168.0" lengthAdjust="spacingAndGlyphs">k8s-demystified-m03 </text>
+  <text x="205.2" y="241.5" fill="#87cefa" textLength="50.4" lengthAdjust="spacingAndGlyphs">Ready </text>
+  <text x="264.0" y="241.5" fill="#87cefa" textLength="117.6" lengthAdjust="spacingAndGlyphs">&lt;none&gt;        </text>
+  <text x="390.0" y="241.5" fill="#87cefa" textLength="50.4" lengthAdjust="spacingAndGlyphs">0     </text>
+  <text x="448.8" y="241.5" fill="#87cefa" textLength="67.2" lengthAdjust="spacingAndGlyphs">v1.37.0 </text>
+  <text x="549.6" y="241.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">4</text>
+  <text x="574.8" y="241.5" fill="#87cefa" textLength="16.8" lengthAdjust="spacingAndGlyphs">57</text>
+  <text x="600.0" y="241.5" fill="#87cefa" textLength="42.0" lengthAdjust="spacingAndGlyphs">16000</text>
+  <text x="675.6" y="241.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+  <text x="700.8" y="241.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">344</text>
+  <text x="734.4" y="241.5" fill="#87cefa" textLength="42.0" lengthAdjust="spacingAndGlyphs">61872</text>
+  <text x="810.0" y="241.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">0</text>
+  <text x="843.6" y="241.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="894.0" y="241.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="969.6" y="241.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="1045.2" y="241.5" fill="#87cefa" textLength="25.2" lengthAdjust="spacingAndGlyphs">n/a</text>
+  <text x="1078.8" y="241.5" fill="#87cefa" textLength="8.4" lengthAdjust="spacingAndGlyphs">4</text>
+  <text x="1095.6" y="241.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="246" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="259.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="1095.6" y="259.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="264" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="277.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="1095.6" y="277.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="282" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="295.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <text x="1095.6" y="295.5" fill="#87cefa" font-weight="bold" textLength="8.4" lengthAdjust="spacingAndGlyphs">│</text>
+  <rect x="12.0" y="300" width="1092.0" height="18" fill="#000000"/>
+  <text x="12.0" y="313.5" fill="#87cefa" font-weight="bold" textLength="1092.0" lengthAdjust="spacingAndGlyphs">└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+  <rect x="12.0" y="318" width="8.4" height="18" fill="#000000"/>
+  <rect x="20.4" y="318" width="67.2" height="18" fill="#ffa500"/>
+  <rect x="87.6" y="318" width="1016.4" height="18" fill="#000000"/>
+  <text x="20.4" y="331.5" fill="#000000" font-weight="bold" textLength="67.2" lengthAdjust="spacingAndGlyphs"> &lt;node&gt; </text>
+  <rect x="12.0" y="336" width="1083.6" height="18" fill="#000000"/>
+</svg>
