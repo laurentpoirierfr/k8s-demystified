@@ -7,11 +7,13 @@
 #   labo/labo-complet.sh demarre    crée et provisionne les VM (long : quatre VM et toute la plateforme)
 #   labo/labo-complet.sh kubeconfig écrit ~/.kube/config-k8s-lab
 #   labo/labo-complet.sh etat       nœuds du cluster
+#   labo/labo-complet.sh urls       interfaces web du labo, leur compte, et si elles répondent
+#   labo/labo-complet.sh mdp NOM    un mot de passe, lu dans Vault (NOM : voir « urls »)
 #   labo/labo-complet.sh arrete     arrête les VM (vagrant halt)
 #   labo/labo-complet.sh supprime   supprime les VM (vagrant destroy)
 #
-# Prérequis : VirtualBox 7+, Vagrant 2.4+, Go 1.27+, kubectl ; environ 20 Go de
-# mémoire et 9 processeurs pour les quatre VM. La configuration de l'hôte
+# Prérequis : VirtualBox 7+, Vagrant 2.4+, Go 1.27+, kubectl ; 19 Go de
+# mémoire et 10 processeurs pour les quatre VM. La configuration de l'hôte
 # (DNS lab.internal, confiance dans les autorités du labo) demande sudo : la
 # commande « demarre » les affiche à la fin, sans les lancer.
 set -euo pipefail
@@ -66,15 +68,66 @@ kubeconfig() {
 	echo "kubeconfig : $KUBECONFIG_LABO"
 }
 
+# Les interfaces web : nom, URL, compte, et NOM à passer à « mdp »
+# (« - » : pas de connexion). Grafana, Argo CD et Gitea acceptent aussi le
+# compte unique de Keycloak (sso), par leur bouton « Keycloak ».
+INTERFACES="
+Grafana|https://grafana.lab.internal/|admin|grafana
+Argo CD|https://argocd.lab.internal/|admin|argocd
+Gitea|https://gitea.lab.internal:3000/|labadmin|gitea
+Keycloak|https://keycloak.lab.internal/admin/|admin|keycloak
+Vault|https://vault.lab.internal:8200/ui/|jeton racine|vault
+Prometheus|https://prometheus.lab.internal/|-|-
+Alertmanager|https://alertmanager.lab.internal/|-|-
+Kiali|https://kiali.lab.internal/kiali/|-|-
+SSO (Keycloak)|grafana, argocd, gitea|k8sadmin|sso
+"
+
+urls() {
+	printf '%-14s %-38s %-13s %-9s %s\n' INTERFACE URL COMPTE MDP RÉPOND
+	echo "$INTERFACES" | grep . | while IFS='|' read -r nom url compte cle; do
+		etat=""
+		case "$url" in
+		https://*) etat=$(curl -s --compressed -o /dev/null --max-time 5 -w '%{http_code}' "$url" || true) ;;
+		esac
+		printf '%-14s %-38s %-13s %-9s %s\n' "$nom" "$url" "$compte" "$cle" "$etat"
+	done
+	echo
+	echo "Un mot de passe : labo/labo-complet.sh mdp NOM (ou make labo-complet-mdp N=NOM)."
+	echo "Sans réponse ? Faire d'abord l'étape sudo de l'annexe C (DNS lab.internal, certificats)."
+}
+
+mdp() {
+	local chemin cle
+	case "${1:-}" in
+	grafana) chemin=grafana/admin cle=password ;;
+	argocd) chemin=argocd/admin cle=password ;;
+	gitea) chemin=gitea cle=admin_password ;;
+	keycloak) chemin=keycloak/admin cle=password ;;
+	sso) chemin=keycloak/users/k8sadmin cle=password ;;
+	developpeur) chemin=keycloak/users/developer cle=password ;;
+	vault)
+		(cd "$depot/vagrant" && vagrant ssh storage -c 'sudo cat /etc/vault.d/vault-init.json' 2>/dev/null) |
+			tr -d '\r' | sed -n 's/.*"root_token": *"\([^"]*\)".*/\1/p'
+		return ;;
+	*) echo "NOM : grafana, argocd, gitea, keycloak, sso, developpeur ou vault" >&2; exit 1 ;;
+	esac
+	(cd "$depot/vagrant" && vagrant ssh controlplane -c \
+		"sudo k8s-provisioner vault get k8s-provisioner/$chemin $cle -c /etc/k8s-provisioner/config.yaml" 2>/dev/null) |
+		tr -d '\r'
+}
+
 case "${1:-}" in
 recupere) recupere ;;
 demarre) demarre ;;
 kubeconfig) kubeconfig ;;
 etat) KUBECONFIG=$KUBECONFIG_LABO kubectl get nodes -o wide ;;
+urls) urls ;;
+mdp) mdp "${2:-}" ;;
 arrete) (cd "$depot/vagrant" && vagrant halt) ;;
 supprime) (cd "$depot/vagrant" && vagrant destroy -f) ;;
 *)
-	sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'
+	sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
 	exit 1
 	;;
 esac

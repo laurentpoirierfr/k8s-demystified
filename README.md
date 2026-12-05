@@ -86,6 +86,21 @@ make labo-complet        # VirtualBox, Vagrant et Go requis ; 20 Go de mémoire
 export KUBECONFIG=$HOME/.kube/config-k8s-lab  # $HOME, et non ~ (fish)
 ```
 
+Interfaces web du labo complet (après l'étape `sudo` de l'annexe C ;
+`make labo-complet-urls` les vérifie) :
+
+| Interface | URL | Compte | Mot de passe |
+|---|---|---|---|
+| Grafana | <https://grafana.lab.internal/> | `admin` | `make labo-complet-mdp N=grafana` |
+| Argo CD | <https://argocd.lab.internal/> | `admin` | `make labo-complet-mdp N=argocd` |
+| Gitea | <https://gitea.lab.internal:3000/> | `labadmin` | `make labo-complet-mdp N=gitea` |
+| Keycloak (console) | <https://keycloak.lab.internal/admin/> | `admin` | `make labo-complet-mdp N=keycloak` |
+| Vault | <https://vault.lab.internal:8200/ui/> | jeton racine | `make labo-complet-mdp N=vault` |
+| Prometheus | <https://prometheus.lab.internal/> | aucun | — |
+| Alertmanager | <https://alertmanager.lab.internal/> | aucun | — |
+| Kiali | <https://kiali.lab.internal/kiali/> | aucun (mode anonyme) | — |
+| Connexion unique (Keycloak) | bouton « Keycloak » de Grafana, Argo CD, Gitea | `k8sadmin` | `make labo-complet-mdp N=sso` |
+
 L'application fil rouge, l'API de la boutique en Go et PostgreSQL, est décrite
 dans [`exemples/boutique/`](exemples/boutique/).
 

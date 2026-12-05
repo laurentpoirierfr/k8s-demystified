@@ -145,6 +145,38 @@ make labo-complet-supprime   # les supprime (vagrant destroy)
 > et récupérer à nouveau le kubeconfig. La documentation de k8s-provisioner
 > détaille ces cas, ainsi que la connexion à `kubectl` par Keycloak.
 
+## Les interfaces web
+
+Une fois l'étape `sudo` faite, le navigateur ouvre les interfaces du labo en
+HTTPS, sans alerte de certificat. Tous les mots de passe sont générés à la
+création et rangés dans **Vault** ; `make labo-complet-mdp` va les y lire,
+sans les écrire nulle part.
+
+| Interface | URL | Compte | Mot de passe |
+|---|---|---|---|
+| Grafana | <https://grafana.lab.internal/> | `admin` | `make labo-complet-mdp N=grafana` |
+| Argo CD | <https://argocd.lab.internal/> | `admin` | `make labo-complet-mdp N=argocd` |
+| Gitea | <https://gitea.lab.internal:3000/> | `labadmin` | `make labo-complet-mdp N=gitea` |
+| Keycloak (console) | <https://keycloak.lab.internal/admin/> | `admin` | `make labo-complet-mdp N=keycloak` |
+| Vault | <https://vault.lab.internal:8200/ui/> | jeton racine | `make labo-complet-mdp N=vault` |
+| Prometheus | <https://prometheus.lab.internal/> | aucun | — |
+| Alertmanager | <https://alertmanager.lab.internal/> | aucun | — |
+| Kiali | <https://kiali.lab.internal/kiali/> | aucun (mode anonyme) | — |
+| Connexion unique (Keycloak) | bouton « Keycloak » de Grafana, Argo CD, Gitea | `k8sadmin` | `make labo-complet-mdp N=sso` |
+
+`make labo-complet-urls` affiche ce tableau et vérifie que chaque interface
+répond. Grafana, Argo CD et Gitea acceptent aussi le compte unique de
+Keycloak, `k8sadmin` (administrateur), ou `developer` (sans droits
+d'administration, `N=developpeur`) : c'est la connexion par **SSO** (*single sign-on*), qu'un
+cluster d'entreprise utilise plutôt qu'un compte par outil. Les comptes
+`admin` de chaque outil restent là en secours, si Keycloak est en panne.
+
+> [!NOTE]
+> Vérifié le 5 décembre 2026 : chaque URL répond avec un certificat reconnu,
+> et chaque compte du tableau ouvre une session (par l'API de l'outil). Les
+> journaux, métriques et traces (Loki, Tempo) n'ont pas d'interface à eux : on
+> les consulte dans Grafana.
+
 ## Un labo, pas une production
 
 k8s-provisioner est conçu pour apprendre. Sa documentation liste ses choix de
