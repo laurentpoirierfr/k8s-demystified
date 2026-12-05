@@ -1,0 +1,15 @@
+# La page III.1.3 : le ConfigMap est généré, et son nom porte une empreinte
+# de son contenu. kubectl apply -k .
+resources:
+  - ../configmap
+configMapGenerator:
+  - name: boutique-config
+    namespace: boutique
+    literals:
+      - PGHOST=postgres
+      - PGUSER=postgres
+      - DELAI_ARRET=5s
+    files:
+      - bandeau.txt
+    options:
+      immutable: true             # on ne le modifie plus : on en crée un autre

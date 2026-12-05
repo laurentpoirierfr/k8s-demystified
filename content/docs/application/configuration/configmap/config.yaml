@@ -1,0 +1,13 @@
+# La configuration de la boutique (chapitre III.1).
+# kubectl apply -f config.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: boutique-config
+  namespace: boutique
+data:
+  PGHOST: postgres                # des paires clé-valeur…
+  PGUSER: postgres
+  DELAI_ARRET: 5s
+  bandeau.txt: |                  # … ou le contenu d'un fichier
+    Livraison offerte dès 50 €

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Modifier un ConfigMap ordinaire ne change pas le modèle de pod du Deployment : rien ne redémarre. Avec Kustomize, le nom du ConfigMap porte une empreinte de son contenu : un nouveau contenu donne un nouveau nom, donc un nouveau modèle de pod, donc une mise à jour progressive ; l'ancien ConfigMap reste</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .vide{fill:none;stroke:#6b7280;stroke-width:1.2;stroke-dasharray:5 3}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.ok{fill:#14532d;stroke:#4ade80}
+      .co{fill:#7c2d12;stroke:#fb923c}.vide{stroke:#9ca3af}
+      .ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- ConfigMap ordinaire -->
+  <text x="20" y="24" class="b">Un ConfigMap ordinaire</text>
+  <rect x="20" y="40" width="230" height="50" rx="6" class="box"/>
+  <text x="32" y="60" class="m">boutique-config</text>
+  <text x="32" y="78" class="s">contenu modifié, même nom</text>
+  <line x1="250" y1="65" x2="288" y2="65" class="ln" marker-end="url(#f)"/>
+  <rect x="290" y="40" width="250" height="50" rx="6" class="box"/>
+  <text x="302" y="60" class="b">modèle de pod du Deployment</text>
+  <text x="302" y="78" class="s">inchangé : il cite le même nom</text>
+  <line x1="540" y1="65" x2="578" y2="65" class="ln" marker-end="url(#f)"/>
+  <rect x="580" y="40" width="260" height="50" rx="6" class="co"/>
+  <text x="592" y="60" class="b">rien ne redémarre</text>
+  <text x="592" y="78" class="s">les variables gardent l'ancienne valeur</text>
+
+  <line x1="20" y1="112" x2="840" y2="112" class="sep"/>
+
+  <!-- ConfigMap généré -->
+  <text x="20" y="138" class="b">Un ConfigMap généré par Kustomize</text>
+  <rect x="20" y="154" width="230" height="50" rx="6" class="box"/>
+  <text x="32" y="174" class="m">boutique-config-2d5f87gfdc</text>
+  <text x="32" y="192" class="s">autre contenu, autre empreinte</text>
+  <line x1="250" y1="179" x2="288" y2="179" class="ln" marker-end="url(#f)"/>
+  <rect x="290" y="154" width="250" height="50" rx="6" class="box"/>
+  <text x="302" y="174" class="b">modèle de pod du Deployment</text>
+  <text x="302" y="192" class="s">changé : il cite le nouveau nom</text>
+  <line x1="540" y1="179" x2="578" y2="179" class="ln" marker-end="url(#f)"/>
+  <rect x="580" y="154" width="260" height="50" rx="6" class="ok"/>
+  <text x="592" y="174" class="b">mise à jour progressive</text>
+  <text x="592" y="192" class="s">nouveau ReplicaSet, sans coupure (II.4)</text>
+
+  <rect x="20" y="222" width="230" height="50" rx="6" class="vide"/>
+  <text x="32" y="242" class="m">boutique-config-t2t7842mhb</text>
+  <text x="32" y="260" class="s">l'ancien reste, immuable</text>
+  <text x="270" y="242" class="s">Il sert encore aux anciens pods, et à revenir en arrière : rollout undo</text>
+  <text x="270" y="260" class="s">retrouve l'ancien nom. On le supprime plus tard (prune, chapitre V.3).</text>
+</svg>

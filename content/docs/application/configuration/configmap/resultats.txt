@@ -1,0 +1,21 @@
+
+== 1. Le ConfigMap, vu d'un conteneur
+  DELAI_ARRET=5s
+  PGHOST=postgres
+  PGUSER=postgres
+  fichiers de /config : DELAI_ARRET PGHOST PGUSER bandeau.txt
+boutique : 2 copie(s) prête(s), base trouvée par PGHOST
+
+== 2. On modifie le ConfigMap
+modification 1 (bandeau à 40 €, DELAI_ARRET=10s) : fichier à jour en 76 s
+modification 2 (bandeau à 30 €, DELAI_ARRET=20s) : fichier à jour en 82 s
+modification 3 (bandeau à 20 €, DELAI_ARRET=30s) : fichier à jour en 84 s
+après les trois modifications :
+  variable DELAI_ARRET          : 5s
+  fichier /config/bandeau.txt   : Livraison offerte dès 20 €
+  fichier monté par subPath     : Livraison offerte dès 50 €
+
+== 3. Après un redémarrage des pods
+  variable DELAI_ARRET          : 30s
+  fichier /config/bandeau.txt   : Livraison offerte dès 20 €
+  fichier monté par subPath     : Livraison offerte dès 20 €

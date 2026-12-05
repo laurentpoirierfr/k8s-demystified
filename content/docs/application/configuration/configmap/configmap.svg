@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Un ConfigMap entre dans un pod par trois chemins : en variables d'environnement, copiées au démarrage et jamais mises à jour ; en volume, des fichiers que le kubelet met à jour en une à deux minutes ; en fichier monté par subPath, copié au démarrage et jamais mis à jour</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.co{fill:#7c2d12;stroke:#fb923c}
+      .ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="96" width="200" height="104" rx="6" class="acc"/>
+  <text x="120" y="120" text-anchor="middle" class="b">ConfigMap</text>
+  <text x="120" y="140" text-anchor="middle" class="m">boutique-config</text>
+  <text x="34" y="166" class="m">DELAI_ARRET: 5s</text>
+  <text x="34" y="186" class="m">bandeau.txt: …</text>
+
+  <text x="250" y="24" class="b">Le chemin</text>
+  <text x="530" y="24" class="b">Le ConfigMap change : le pod déjà lancé voit…</text>
+
+  <line x1="220" y1="120" x2="248" y2="62" class="ln" marker-end="url(#f)"/>
+  <line x1="220" y1="148" x2="248" y2="148" class="ln" marker-end="url(#f)"/>
+  <line x1="220" y1="176" x2="248" y2="234" class="ln" marker-end="url(#f)"/>
+
+  <rect x="250" y="40" width="260" height="48" rx="6" class="box"/>
+  <text x="262" y="60" class="b">variables (envFrom, env)</text>
+  <text x="262" y="78" class="s">copiées au démarrage du conteneur</text>
+  <rect x="530" y="40" width="310" height="48" rx="6" class="co"/>
+  <text x="542" y="60" class="b">l'ancienne valeur, toujours</text>
+  <text x="542" y="78" class="s">jusqu'au redémarrage du pod</text>
+
+  <rect x="250" y="124" width="260" height="48" rx="6" class="box"/>
+  <text x="262" y="144" class="b">volume (un fichier par clé)</text>
+  <text x="262" y="162" class="s">tenu à jour par le kubelet</text>
+  <rect x="530" y="124" width="310" height="48" rx="6" class="ok"/>
+  <text x="542" y="144" class="b">la nouvelle valeur, plus tard</text>
+  <text x="542" y="162" class="s">76 à 84 s dans le labo complet</text>
+
+  <rect x="250" y="208" width="260" height="48" rx="6" class="box"/>
+  <text x="262" y="228" class="b">un seul fichier (subPath)</text>
+  <text x="262" y="246" class="s">copié au démarrage, comme une variable</text>
+  <rect x="530" y="208" width="310" height="48" rx="6" class="co"/>
+  <text x="542" y="228" class="b">l'ancienne valeur, toujours</text>
+  <text x="542" y="246" class="s">jusqu'au redémarrage du pod</text>
+
+  <text x="20" y="286" class="s">Une application ne voit donc un changement de configuration que si elle relit ses fichiers, ou si l'on redémarre ses pods.</text>
+</svg>

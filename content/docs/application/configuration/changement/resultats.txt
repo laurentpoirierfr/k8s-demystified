@@ -1,0 +1,21 @@
+
+== 1. Un ConfigMap ordinaire
+ReplicaSets de la boutique : 1
+DELAI_ARRET passé à 15s ; 20 s plus tard, ReplicaSets : 1
+variable vue par la vitrine : 5s
+
+== 2. Le ConfigMap généré par Kustomize
+  boutique-config-t2t7842mhb   immuable : oui
+le Deployment de la boutique y fait référence :
+  boutique-config-t2t7842mhb
+essai de modification :
+  The ConfigMap "boutique-config-t2t7842mhb" is invalid :
+    data: Forbidden: field is immutable when `immutable` is set
+
+== 3. On change le bandeau
+ReplicaSets de la boutique : 1 ; bandeau : Livraison offerte dès 50 €
+mise à jour progressive terminée en 6 s ; ReplicaSets : 2
+bandeau vu par la vitrine : Livraison offerte dès 30 €
+les ConfigMaps :
+  boutique-config-2d5f87gfdc   immuable : oui
+  boutique-config-t2t7842mhb   immuable : oui
