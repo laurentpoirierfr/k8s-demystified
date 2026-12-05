@@ -47,6 +47,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | II.4.1 | [`content/docs/fondations/deployments/chaine/demo.sh`](content/docs/fondations/deployments/chaine/demo.sh) | Deployment, ReplicaSet, pods : propriétaires, passage à l'échelle, ReplicaSet recréé |
 | II.4.2 | [`content/docs/fondations/deployments/mise-a-jour/demo.sh`](content/docs/fondations/deployments/mise-a-jour/demo.sh) | mise à jour progressive sous trafic : erreurs sans précaution, avec la sonde seule, avec 5 s d'arrêt propre |
 | II.4.3 | [`content/docs/fondations/deployments/retour/demo.sh`](content/docs/fondations/deployments/retour/demo.sh) | historique, mise à jour bloquée par une image inexistante, `rollout undo` |
+| II.5.1 | [`content/docs/fondations/services/adresse/demo.sh`](content/docs/fondations/services/adresse/demo.sh) | Service : adresse stable, liste des pods (EndpointSlice), quarantaine, pods non prêts |
+| II.5.2 | [`content/docs/fondations/services/dns/demo.sh`](content/docs/fondations/services/dns/demo.sh) | DNS du cluster : resolv.conf, noms d'un espace de noms à l'autre, Service sans tête, coût de `ndots:5` |
+| II.5.3 | [`content/docs/fondations/services/kube-proxy/demo.sh`](content/docs/fondations/services/kube-proxy/demo.sh) | règles iptables d'un nœud, répartition, délai des règles quand un pod s'arrête, NodePort et LoadBalancer |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
@@ -80,7 +83,7 @@ avec MetalLB, NFS, Istio, Vault, Prometheus, Grafana et Argo CD (annexe C) :
 
 ```bash
 make labo-complet        # VirtualBox, Vagrant et Go requis ; 20 Go de mémoire
-export KUBECONFIG=~/.kube/config-k8s-lab
+export KUBECONFIG=$HOME/.kube/config-k8s-lab  # $HOME, et non ~ (fish)
 ```
 
 L'application fil rouge, l'API de la boutique en Go et PostgreSQL, est décrite

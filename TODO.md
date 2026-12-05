@@ -62,8 +62,8 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
       Helm v4.3.1, Helmfile 1.8.3, Go 1.27.4, PostgreSQL 18 ; Kustomize = `kubectl kustomize`
 - [x] Makefile du livre (`make help`)
 - [x] Labo complet : `labo/labo-complet.sh`, `make labo-complet` (k8s-provisioner v2.6.0, cloné, jamais recopié)
-- [ ] Installer VirtualBox 7+ et Vagrant 2.4+ sur le poste, monter le labo complet et
-      vérifier l'annexe C.2 (commandes, durée, mémoire) avant le chapitre III.1
+- [x] Installer VirtualBox 7+ et Vagrant 2.4+ sur le poste, monter le labo complet et
+      vérifier l'annexe C.2 (commandes, durée, mémoire) : fait le 5 décembre 2026, v0.9.1
 - [x] Captures k9s : `tools/k9s-capture.sh` (k9s dans `script`, rendu SVG par `tools/capture-terminal.py`, sans dépendance)
 - [x] Ingress (III.3) : contrôleur Traefik retenu (ingress-nginx retiré en mars 2026, à confirmer
       avant d'écrire le chapitre) ; puis la Gateway API
@@ -75,10 +75,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie II — Les fondations (`content/docs/fondations/`)
 
-- [ ] **II.5 Services et réseau** (`fondations/services/`) : comment les pods se trouvent entre eux malgré des adresses qui changent.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
@@ -87,6 +83,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.2 Le stockage : volumes, PV et PVC** (`application/stockage/`) : garder les données de PostgreSQL quand le pod redémarre.
+  - [ ] Promis en II.5.2 : le StatefulSet et son Service sans tête (un nom DNS stable par pod)
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -180,13 +177,23 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 - [ ] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`) : les commandes du quotidien sur une page.
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
   - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)
-  - [x] C.2 Le labo complet : k8s-provisioner (d'après sa documentation v2.6.0, pas encore monté)
+  - [x] C.2 Le labo complet : k8s-provisioner (monté et vérifié, v0.9.1 : 34 min, 19 Go, 77 pods)
+  - [ ] C.2 : un tableau des interfaces web du labo complet (Grafana, Argo CD, Keycloak, Gitea,
+        Kiali, Vault…) avec leur URL, leur identifiant et où trouver le mot de passe ; vérifier
+        chaque URL dans le navigateur une fois l'étape `sudo` faite (DNS `lab.internal`, autorités
+        de certification) ; ajouter aussi le tableau au README et une cible `make labo-complet-urls`
   - [x] C.3 Choisir son labo : minikube, kind, k3d, k8s-provisioner, cloud ; quel labo pour quelle partie
   - [x] Relecture, puis fusion dans `develop`
 - [ ] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`) : ce qui surprend tout le monde la première fois.
 
 ## Fait
 
+- [x] **II.5 Services et réseau** (`fondations/services/`, v0.10.0)
+  - [x] II.5.1 Le Service, une adresse stable : liste (EndpointSlice) en 0,6 s, quarantaine, pods non prêts, limite ICMP (`demo.sh`)
+  - [x] II.5.2 Le DNS du cluster : noms d'un espace de noms à l'autre, Service sans tête, 12 requêtes pour un nom externe (`demo.sh`)
+  - [x] II.5.3 De l'adresse du Service au pod : règles iptables, liste en 60-80 ms puis règles +20-50 ms, NodePort, LoadBalancer en attente (`demo.sh`)
+  - [x] Schémas `service.svg`, `dns.svg`, `kube-proxy.svg` (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **II.4 Deployments et ReplicaSets** (`fondations/deployments/`, v0.9.0)
   - [x] Image `boutique:0.2.0` publiée (tag `boutique-v0.2.0`)
   - [x] II.4.1 Deployment, ReplicaSet, pods (`demo.sh`)

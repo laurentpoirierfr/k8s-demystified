@@ -1,0 +1,109 @@
+# La boutique du chapitre II.5 : trois copies derrière un Service, et un pod
+# client pour l'appeler de l'intérieur du cluster.
+# kubectl apply -f boutique.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boutique
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              value: demo   # en clair : provisoire, voir III.1
+          ports:
+            - name: postgres
+              containerPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: postgres
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: boutique
+  template:
+    metadata:
+      labels:
+        app: boutique             # c'est cette étiquette que le Service cherche
+    spec:
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.2.0
+          env:
+            - name: PGHOST
+              value: postgres     # le nom du Service de la base (II.5.2)
+            - name: PGUSER
+              value: postgres
+            - name: PGPASSWORD
+              value: demo
+            - name: DELAI_ARRET
+              value: 5s           # la leçon du chapitre II.4
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /readyz       # répond 503 si la base ne répond pas
+              port: http
+            periodSeconds: 2
+            failureThreshold: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  type: ClusterIP                 # le type par défaut : une adresse interne
+  selector:
+    app: boutique
+  ports:
+    - name: http
+      port: 8080                  # le port du Service
+      targetPort: http            # le port nommé des pods
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  namespace: boutique
+spec:
+  terminationGracePeriodSeconds: 0
+  containers:
+    - name: client
+      image: docker.io/curlimages/curl:8.17.0
+      command: ["sleep", "infinity"]

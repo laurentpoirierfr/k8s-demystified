@@ -1,0 +1,48 @@
+
+== 1. Le resolv.conf d'un pod
+  search boutique.svc.cluster.local svc.cluster.local cluster.local
+  dns.podman home
+  nameserver 10.96.0.10
+  options ndots:5
+adresse du Service kube-dns : 10.96.0.10
+
+== 2. Les noms d'un Service
+adresse du Service boutique : 10.111.10.74
+  DEPUIS       NOM                                       ADRESSE
+  boutique     boutique                               -> 10.111.10.74
+  boutique     boutique.boutique                      -> 10.111.10.74
+  boutique     boutique.boutique.svc.cluster.local    -> 10.111.10.74
+  boutique     postgres                               -> 10.110.153.36
+  back-office  boutique                               -> introuvable
+  back-office  boutique.boutique                      -> 10.111.10.74
+  back-office  postgres.boutique                      -> 10.110.153.36
+depuis back-office, http://boutique.boutique:8080/ : 200
+
+== 3. Un Service sans tête
+  boutique-pods   None
+  le DNS répond :
+    10.244.1.53
+    10.244.1.54
+    10.244.2.105
+  les pods :
+    10.244.1.53
+    10.244.1.54
+    10.244.2.105
+
+== 4. Ce que coûte un nom externe
+curl http://www.example.com:9/ : 12 requêtes
+  AAAA  www.example.com.boutique.svc.cluster.local.          NXDOMAIN
+  A     www.example.com.boutique.svc.cluster.local.          NXDOMAIN
+  AAAA  www.example.com.svc.cluster.local.                   NXDOMAIN
+  A     www.example.com.svc.cluster.local.                   NXDOMAIN
+  A     www.example.com.cluster.local.                       NXDOMAIN
+  AAAA  www.example.com.cluster.local.                       NXDOMAIN
+  AAAA  www.example.com.dns.podman.                          NXDOMAIN
+  A     www.example.com.dns.podman.                          NXDOMAIN
+  A     www.example.com.home.                                NXDOMAIN
+  AAAA  www.example.com.home.                                NXDOMAIN
+  A     www.example.com.                                     NOERROR
+  AAAA  www.example.com.                                     NOERROR
+curl http://www.example.com.:9/ : 2 requêtes
+  AAAA  www.example.com.                                     NOERROR
+  A     www.example.com.                                     NOERROR

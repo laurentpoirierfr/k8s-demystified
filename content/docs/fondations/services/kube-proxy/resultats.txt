@@ -1,0 +1,28 @@
+
+== 1. Les règles d'un nœud (k8s-demystified-m03)
+adresse du Service : 10.101.156.28:8080
+  vers 10.244.1.49:8080 : probabilité 0.33
+  vers 10.244.1.50:8080 : probabilité 0.50
+  vers 10.244.2.99:8080 : tout le reste
+
+== 2. La répartition de 300 appels
+  92 boutique-5b98fd9cf7-gkt9r
+  101 boutique-5b98fd9cf7-hd7vq
+  107 boutique-5b98fd9cf7-jczlf
+
+== 3. Un pod s'arrête : le retard de chaque nœud
+nœuds : k8s-demystified k8s-demystified-m02 k8s-demystified-m03
+essai 1 : liste +79 ms ; règles des nœuds +129 +127 +127 ms
+essai 2 : liste +67 ms ; règles des nœuds +89 +89 +89 ms
+essai 3 : liste +64 ms ; règles des nœuds +84 +84 +84 ms
+essai 4 : liste +72 ms ; règles des nœuds +114 +109 +109 ms
+essai 5 : liste +58 ms ; règles des nœuds +83 +83 +83 ms
+(le pod supprimé, lui, sert encore 5 s : DELAI_ARRET)
+
+== 4. NodePort et LoadBalancer
+NodePort : le port 31387 est ouvert sur chaque nœud ; 3 appels par nœud
+  k8s-demystified      0 copie(s) ; 192.168.67.2:31387 -> rzdjv rzdjv qj9ps
+  k8s-demystified-m02  2 copie(s) ; 192.168.67.3:31387 -> rzdjv qj9ps xz6sm
+  k8s-demystified-m03  1 copie(s) ; 192.168.67.4:31387 -> xz6sm qj9ps rzdjv
+LoadBalancer, 20 s après sa création :
+  boutique-lb   LoadBalancer   (en attente)
