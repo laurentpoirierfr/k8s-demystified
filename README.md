@@ -44,6 +44,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | II.3.1 | [`content/docs/fondations/pod/anatomie/demo.sh`](content/docs/fondations/pod/anatomie/demo.sh) | trois conteneurs dans un pod : réseau et volume partagés, conteneur `pause` |
 | II.3.2 | [`content/docs/fondations/pod/vie/demo.sh`](content/docs/fondations/pod/vie/demo.sh) | conteneur d'initialisation, délai de redémarrage croissant, politiques de redémarrage |
 | II.3.3 | [`content/docs/fondations/pod/a-la-main/demo.sh`](content/docs/fondations/pod/a-la-main/demo.sh) | un pod se modifie à peine ; pod nu perdu, pod de Deployment remplacé |
+| II.4.1 | [`content/docs/fondations/deployments/chaine/demo.sh`](content/docs/fondations/deployments/chaine/demo.sh) | Deployment, ReplicaSet, pods : propriétaires, passage à l'échelle, ReplicaSet recréé |
+| II.4.2 | [`content/docs/fondations/deployments/mise-a-jour/demo.sh`](content/docs/fondations/deployments/mise-a-jour/demo.sh) | mise à jour progressive sous trafic : erreurs sans précaution, avec 5 s et 15 s d'arrêt propre |
+| II.4.3 | [`content/docs/fondations/deployments/retour/demo.sh`](content/docs/fondations/deployments/retour/demo.sh) | historique, mise à jour bloquée par une image inexistante, `rollout undo` |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

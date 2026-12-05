@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-labelledby="titre">
+  <title id="titre">La mise à jour progressive, une copie à la fois, et la course entre l'arrêt d'un pod et la mise à jour des règles réseau : un arrêt propre trop court laisse passer des erreurs</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .v1{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .v2{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .dem{fill:none;stroke:#15803d;stroke-width:1.2;stroke-dasharray:4 3}
+    .fin{fill:none;stroke:#0369a1;stroke-width:1.2;stroke-dasharray:4 3}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .axe{fill:none;stroke:#9ca3af;stroke-width:1}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .v1{fill:#0c4a6e;stroke:#7dd3fc}.v2{fill:#14532d;stroke:#4ade80}
+      .dem{stroke:#4ade80}.fin{stroke:#7dd3fc}.att{fill:#78350f;stroke:#fbbf24}
+      .ko{fill:#7c2d12;stroke:#fb923c}.ok{fill:#14532d;stroke:#4ade80}
+      .axe{stroke:#6b7280}.sep{stroke:#4b5563}
+    }
+  </style>
+
+  <!-- Étapes -->
+  <text x="20" y="24" class="b">Une copie à la fois (maxSurge: 1, maxUnavailable: 0)</text>
+  <text x="20" y="58" class="s">au départ</text>
+  <rect x="160" y="42" width="56" height="26" rx="3" class="v1"/><rect x="222" y="42" width="56" height="26" rx="3" class="v1"/>
+  <rect x="284" y="42" width="56" height="26" rx="3" class="v1"/><rect x="346" y="42" width="56" height="26" rx="3" class="v1"/>
+
+  <text x="20" y="96" class="s">une de plus</text>
+  <rect x="160" y="80" width="56" height="26" rx="3" class="v1"/><rect x="222" y="80" width="56" height="26" rx="3" class="v1"/>
+  <rect x="284" y="80" width="56" height="26" rx="3" class="v1"/><rect x="346" y="80" width="56" height="26" rx="3" class="v1"/>
+  <rect x="408" y="80" width="56" height="26" rx="3" class="dem"/>
+  <text x="480" y="98" class="s">0.2.0 démarre, sans trafic avant sa sonde « prête »</text>
+
+  <text x="20" y="134" class="s">prête : une s'en va</text>
+  <rect x="160" y="118" width="56" height="26" rx="3" class="fin"/><rect x="222" y="118" width="56" height="26" rx="3" class="v1"/>
+  <rect x="284" y="118" width="56" height="26" rx="3" class="v1"/><rect x="346" y="118" width="56" height="26" rx="3" class="v1"/>
+  <rect x="408" y="118" width="56" height="26" rx="3" class="v2"/>
+  <text x="480" y="136" class="s">une copie 0.1.0 reçoit SIGTERM ; 4 copies prêtes à tout instant</text>
+
+  <text x="20" y="172" class="s">à la fin</text>
+  <rect x="160" y="156" width="56" height="26" rx="3" class="v2"/><rect x="222" y="156" width="56" height="26" rx="3" class="v2"/>
+  <rect x="284" y="156" width="56" height="26" rx="3" class="v2"/><rect x="346" y="156" width="56" height="26" rx="3" class="v2"/>
+  <text x="480" y="174" class="s">quatre fois de suite ; environ 4 s dans le labo</text>
+
+  <rect x="160" y="196" width="14" height="14" rx="2" class="v1"/><text x="180" y="208" class="s">0.1.0</text>
+  <rect x="240" y="196" width="14" height="14" rx="2" class="v2"/><text x="260" y="208" class="s">0.2.0</text>
+  <rect x="320" y="196" width="14" height="14" rx="2" class="dem"/><text x="340" y="208" class="s">pas encore prête</text>
+  <rect x="460" y="196" width="14" height="14" rx="2" class="fin"/><text x="480" y="208" class="s">en cours d'arrêt</text>
+
+  <line x1="20" y1="232" x2="860" y2="232" class="sep"/>
+
+  <!-- La course -->
+  <text x="20" y="258" class="b">La course : une copie qui s'arrête, et les règles réseau des nœuds</text>
+  <!-- échelle : 0 s à x=200, 16 px par seconde -->
+  <line x1="200" y1="400" x2="860" y2="400" class="axe"/>
+  <text x="200" y="418" text-anchor="middle" class="s">0 s : SIGTERM</text>
+  <text x="280" y="418" text-anchor="middle" class="s">5 s</text>
+  <text x="440" y="418" text-anchor="middle" class="s">15 s</text>
+  <line x1="280" y1="396" x2="280" y2="404" class="axe"/>
+  <line x1="440" y1="396" x2="440" y2="404" class="axe"/>
+
+  <text x="20" y="292" class="s">règles des nœuds</text>
+  <rect x="200" y="278" width="110" height="22" rx="3" class="att"/>
+  <text x="320" y="294" class="s">la copie est retirée du Service, nœud par nœud : plus de 5 s ici</text>
+
+  <text x="20" y="332" class="s">arrêt propre de 5 s</text>
+  <rect x="200" y="318" width="80" height="22" rx="3" class="ok"/>
+  <rect x="280" y="318" width="30" height="22" rx="3" class="ko"/>
+  <text x="320" y="334" class="s">la copie ne répond plus, des requêtes arrivent encore : erreurs</text>
+
+  <text x="20" y="372" class="s">arrêt propre de 15 s</text>
+  <rect x="200" y="358" width="240" height="22" rx="3" class="ok"/>
+  <text x="450" y="374" class="s">la copie répond jusqu'à ce que plus rien ne lui arrive : 0 erreur</text>
+</svg>

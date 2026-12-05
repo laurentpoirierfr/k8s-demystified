@@ -1,0 +1,27 @@
+
+== 1. L'historique
+  1         installation 0.1.0
+  2         passage en 0.2.0
+
+== 2. Une image qui n'existe pas
+  Progressing=False (ProgressDeadlineExceeded)
+  boutique-576f689456-5x84r      boutique:0.2.0   en marche 
+  boutique-576f689456-pnpdp      boutique:0.2.0   en marche 
+  boutique-576f689456-smdx4      boutique:0.2.0   en marche 
+  boutique-576f689456-zfs7r      boutique:0.2.0   en marche 
+  boutique-5849b58599-8f6d8      boutique:9.9.9   en attente (ImagePullBackOff)
+le service, pendant ce temps :
+  20 appels : 20 réponses 200 ; copies prêtes : 4
+
+== 3. Retour arrière
+Warning: resource deployments/boutique was previously managed with 'kubectl 
+apply'. Rolling back will not update the 
+kubectl.kubernetes.io/last-applied-configuration annotation, which may cause 
+unexpected behavior on future 'kubectl apply' operations. Consider using 
+'kubectl apply' with your previous configuration file instead.
+après rollout undo :
+  image : boutique:0.2.0
+  1         installation 0.1.0
+  3         passage en 9.9.9 (erreur de frappe)
+  4         passage en 0.2.0
+  20 appels : 20 réponses 200 ; copies prêtes : 4

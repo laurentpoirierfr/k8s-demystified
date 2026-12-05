@@ -1,0 +1,103 @@
+# La boutique du chapitre II.4 : le Deployment règle sa mise à jour
+# progressive, et une sonde dit quand une copie peut recevoir du trafic.
+# kubectl apply -f boutique.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boutique
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              value: demo   # en clair : provisoire, voir III.1
+          ports:
+            - name: postgres
+              containerPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: postgres
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+  namespace: boutique
+  labels:
+    app: boutique
+spec:
+  replicas: 4
+  revisionHistoryLimit: 5         # versions gardées pour revenir en arrière
+  progressDeadlineSeconds: 60     # au-delà, la mise à jour est déclarée bloquée
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1                 # au plus 1 copie de plus que demandé
+      maxUnavailable: 0           # jamais moins de copies prêtes que demandé
+  selector:
+    matchLabels:
+      app: boutique
+  template:
+    metadata:
+      labels:
+        app: boutique
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.1.0
+          env:
+            - name: PGHOST
+              value: postgres
+            - name: PGUSER
+              value: postgres
+            - name: PGPASSWORD
+              value: demo
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:         # prête à recevoir du trafic ? (III.4)
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  selector:
+    app: boutique
+  ports:
+    - port: 8080
+      targetPort: http
