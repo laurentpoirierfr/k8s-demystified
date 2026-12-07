@@ -1,0 +1,70 @@
+# La boutique du chapitre III.2, sans sa base : chaque page fournit la sienne.
+# kubectl apply -f boutique.yaml -f postgres-pvc.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boutique
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres
+  namespace: boutique
+stringData:
+  password: moulin-a-cafe-1923    # à sortir de git : chapitre V.5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: boutique
+  template:
+    metadata:
+      labels:
+        app: boutique
+    spec:
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.2.0
+          env:
+            - name: PGHOST
+              value: postgres
+            - name: PGUSER
+              value: postgres
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  selector:
+    app: boutique
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client                    # pour passer des commandes de l'intérieur
+  namespace: boutique
+spec:
+  containers:
+    - name: client
+      image: docker.io/curlimages/curl:8.17.0
+      command: ["sleep", "infinity"]

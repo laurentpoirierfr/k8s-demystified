@@ -1,0 +1,60 @@
+# PostgreSQL avec un PersistentVolumeClaim : un volume qui vit sans le pod.
+# kubectl apply -f boutique.yaml -f postgres-pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi                # la classe par défaut du cluster choisit où
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate                # jamais deux bases sur les mêmes fichiers
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres"]
+          volumeMounts:
+            - name: donnees
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: donnees
+          persistentVolumeClaim:
+            claimName: postgres
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  selector:
+    app: postgres
+  ports:
+    - port: 5432

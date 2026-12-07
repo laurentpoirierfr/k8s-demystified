@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Le pod cite une réclamation (PVC) dans son espace de noms ; la réclamation nomme une classe de stockage ; le provisionneur de la classe crée un volume (PV), objet du cluster, qui désigne un dossier du serveur NFS. Quand la réclamation est supprimée, la politique Delete supprime le volume, la politique Retain le garde, libéré mais pas réutilisable sans intervention</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .zone{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.co{fill:#7c2d12;stroke:#fb923c}
+      .zone{stroke:#6b7280}.ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <rect x="12" y="30" width="352" height="96" rx="8" class="zone"/>
+  <text x="24" y="24" class="s">espace de noms boutique (l'équipe)</text>
+  <rect x="440" y="30" width="408" height="96" rx="8" class="zone"/>
+  <text x="452" y="24" class="s">le cluster (l'administrateur)</text>
+
+  <rect x="24" y="48" width="140" height="62" rx="6" class="box"/>
+  <text x="94" y="74" text-anchor="middle" class="b">pod</text>
+  <text x="94" y="94" text-anchor="middle" class="s">claimName</text>
+  <line x1="164" y1="79" x2="198" y2="79" class="ln" marker-end="url(#f)"/>
+
+  <rect x="200" y="48" width="152" height="62" rx="6" class="acc"/>
+  <text x="276" y="74" text-anchor="middle" class="b">réclamation (PVC)</text>
+  <text x="276" y="94" text-anchor="middle" class="s">100 Mi, ReadWriteOnce</text>
+  <line x1="352" y1="79" x2="462" y2="79" class="ln" marker-end="url(#f)"/>
+  <text x="407" y="72" text-anchor="middle" class="s">liée à</text>
+
+  <rect x="464" y="48" width="168" height="62" rx="6" class="acc"/>
+  <text x="548" y="74" text-anchor="middle" class="b">volume (PV)</text>
+  <text x="548" y="94" text-anchor="middle" class="s">un dossier NFS</text>
+  <line x1="632" y1="79" x2="666" y2="79" class="ln" marker-end="url(#f)" transform="rotate(180 649 79)"/>
+
+  <rect x="668" y="48" width="168" height="62" rx="6" class="box"/>
+  <text x="752" y="74" text-anchor="middle" class="b">classe (StorageClass)</text>
+  <text x="752" y="94" text-anchor="middle" class="s">son provisionneur le crée</text>
+
+  <rect x="444" y="150" width="208" height="44" rx="6" class="box"/>
+  <text x="548" y="170" text-anchor="middle" class="b">serveur NFS</text>
+  <text x="548" y="186" text-anchor="middle" class="m">/exports/k8s-volumes/…</text>
+  <line x1="548" y1="110" x2="548" y2="148" class="ln" marker-end="url(#f)"/>
+
+  <line x1="20" y1="214" x2="840" y2="214" class="sep"/>
+  <text x="20" y="240" class="b">La réclamation est supprimée : reclaimPolicy de la classe</text>
+  <rect x="20" y="254" width="400" height="56" rx="6" class="co"/>
+  <text x="34" y="276" class="m">Delete (par défaut)</text>
+  <text x="34" y="296" class="s">le volume est supprimé ; ici, le dossier est archivé</text>
+  <rect x="440" y="254" width="400" height="56" rx="6" class="ok"/>
+  <text x="454" y="276" class="m">Retain</text>
+  <text x="454" y="296" class="s">le volume reste, Released : le récupérer est manuel</text>
+</svg>

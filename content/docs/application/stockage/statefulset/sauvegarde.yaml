@@ -1,0 +1,49 @@
+# Une sauvegarde de la base chaque nuit, dans un volume à part (page III.2.3).
+# kubectl apply -f sauvegarde.yaml
+# kubectl -n boutique create job --from=cronjob/sauvegarde maintenant
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sauvegardes
+  namespace: boutique
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sauvegarde
+  namespace: boutique
+spec:
+  schedule: "0 3 * * *"           # chaque nuit à 3 h
+  concurrencyPolicy: Forbid       # jamais deux sauvegardes à la fois
+  jobTemplate:
+    spec:
+      backoffLimit: 2             # deux nouvelles tentatives en cas d'échec
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: pg-dump
+              image: docker.io/library/postgres:18-alpine
+              command:
+                - sh
+                - -c
+                - pg_dump -h postgres-0.postgres -U postgres
+                  -f /sauvegardes/boutique-$(date +%Y%m%d-%H%M%S).sql
+              env:
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: postgres
+                      key: password
+              volumeMounts:
+                - name: sauvegardes
+                  mountPath: /sauvegardes
+          volumes:
+            - name: sauvegardes
+              persistentVolumeClaim:
+                claimName: sauvegardes

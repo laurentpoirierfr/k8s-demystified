@@ -78,11 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.2 Le stockage : volumes, PV et PVC** (`application/stockage/`) : garder les données de PostgreSQL quand le pod redémarre.
-  - [ ] Promis en II.5.2 : le StatefulSet et son Service sans tête (un nom DNS stable par pod)
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.3 Ingress et exposition vers l'extérieur** (`application/ingress/`) : un nom de domaine et HTTPS pour l'API de la boutique.
   - [ ] Contrôleur : **Traefik** (ingress-nginx retiré) ; Ingress puis Gateway API
   - [ ] Plan des trois pages et de l'exercice
@@ -184,6 +179,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.2 Le stockage : volumes, PV et PVC** (`application/stockage/`, v0.12.0, labo complet)
+  - [x] III.2.1 Des données qui survivent au pod : sans volume, base vide dès le redémarrage du conteneur ; emptyDir ; PVC NFS (`demo.sh`)
+  - [x] III.2.2 La réclamation, le volume et la classe : provisionnement dynamique, 300 Mo dans 100 Mi, Delete (archive) et Retain (`demo.sh`)
+  - [x] III.2.3 Le StatefulSet : noms et réclamations stables, création ordonnée, 3 copies = 3 bases, sauvegarde CronJob (`demo.sh`)
+  - [x] Promesses tenues : StatefulSet et Service sans tête (II.5.2), Job et CronJob (II.3)
+  - [x] Schémas `volume.svg`, `pvc.svg`, `statefulset.svg` (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.1 ConfigMaps et Secrets** (`application/configuration/`, v0.11.0, labo complet)
   - [x] III.1.1 La configuration hors de l'image : fichier monté à jour en 76-84 s, variable et subPath jamais (`demo.sh`)
   - [x] III.1.2 Ce que protège un Secret : base64, create pods suffit pour le lire, etcd en clair (léger) ou chiffré KMS Vault (complet) (`demo.sh`)

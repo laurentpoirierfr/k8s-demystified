@@ -1,0 +1,49 @@
+
+== 1. PostgreSQL en StatefulSet
+deux moulins vendus (HTTP 201, 201) : stock 1, 2 commande(s)
+le pod et sa réclamation :
+  postgres-0   10.244.140.121   node02
+  donnees-postgres-0   Bound
+noms DNS, vus du client :
+  postgres            -> 10.244.140.121
+  postgres-0.postgres -> 10.244.140.121
+
+== 2. Trois copies
+  postgres-1 : créé à +1 s, prêt à +24 s
+  postgres-2 : créé à +24 s, prêt à +37 s
+  postgres-0   10.244.140.121   node02
+  postgres-1   10.244.49.120    controlplane
+  postgres-2   10.244.196.153   node01
+  donnees-postgres-0   Bound
+  donnees-postgres-1   Bound
+  donnees-postgres-2   Bound
+  postgres -> 10.244.140.121 10.244.196.153 10.244.49.120
+le stock vu par chaque copie :
+  postgres-0 : 1
+  postgres-1 : pas de table produit
+  postgres-2 : pas de table produit
+
+== 3. postgres-1 supprimé
+  avant : postgres-1, IP 10.244.49.120
+  après : postgres-1, IP 10.244.49.71, réclamation donnees-postgres-1
+  postgres-1.postgres -> 10.244.49.71
+
+== 4. Retour à une copie, puis plus de StatefulSet
+une copie :
+  postgres-0   10.244.140.121   node02
+  donnees-postgres-0   Bound
+  donnees-postgres-1   Bound
+  donnees-postgres-2   Bound
+StatefulSet supprimé ; les réclamations :
+  donnees-postgres-0   Bound
+  donnees-postgres-1   Bound
+  donnees-postgres-2   Bound
+StatefulSet recréé : postgres-0, stock 1, 2 commande(s)
+
+== 5. Une sauvegarde
+CronJob : 0 3 * * *, déclenché une fois à la main
+Job maintenant : terminé en 6 s
+dans le volume sauvegardes :
+  boutique-AAAAMMJJ-HHMMSS.sql
+  lignes : 111
+  1	Moulin à café	4990	1

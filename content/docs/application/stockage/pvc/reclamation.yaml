@@ -1,0 +1,12 @@
+# Une réclamation de 100 Mi, servie par la classe par défaut (page III.2.2).
+# kubectl apply -f reclamation.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: catalogue
+  namespace: boutique
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi

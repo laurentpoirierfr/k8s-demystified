@@ -1,0 +1,53 @@
+# PostgreSQL en StatefulSet : un nom stable, un volume à lui (page III.2.3).
+# kubectl apply -f ../volume/boutique.yaml -f postgres.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  clusterIP: None                 # sans tête : un nom DNS par pod
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  serviceName: postgres           # le Service sans tête qui nomme les pods
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres"]
+          volumeMounts:
+            - name: donnees
+              mountPath: /var/lib/postgresql
+  volumeClaimTemplates:           # une réclamation par pod
+    - metadata:
+        name: donnees
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources:
+          requests:
+            storage: 1Gi

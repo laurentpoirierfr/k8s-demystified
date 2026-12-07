@@ -1,0 +1,20 @@
+# Une classe qui garde les volumes rendus, et une réclamation qui s'en sert.
+# kubectl apply -f conserve.yaml
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: nfs-conserve
+provisioner: cluster.local/nfs-provisioner-nfs-subdir-external-provisioner
+reclaimPolicy: Retain             # le volume survit à sa réclamation
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: factures
+  namespace: boutique
+spec:
+  storageClassName: nfs-conserve
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi
