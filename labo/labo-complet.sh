@@ -11,8 +11,9 @@
 #   labo/labo-complet.sh mdp NOM    un mot de passe, lu dans Vault (NOM : voir « urls »)
 #   labo/labo-complet.sh arrete     arrête les VM (vagrant halt)
 #   labo/labo-complet.sh supprime   supprime les VM (vagrant destroy)
+#   labo/labo-complet.sh redimensionne  applique la mémoire du livre à controlplane (vagrant reload)
 #
-# Prérequis : VirtualBox 7+, Vagrant 2.4+, Go 1.27+, kubectl ; 19 Go de
+# Prérequis : VirtualBox 7+, Vagrant 2.4+, Go 1.27+, kubectl ; 23 Go de
 # mémoire et 10 processeurs pour les quatre VM. La configuration de l'hôte
 # (DNS lab.internal, confiance dans les autorités du labo) demande sudo : la
 # commande « demarre » les affiche à la fin, sans les lancer.
@@ -23,6 +24,10 @@ racine=$(cd "$(dirname "$0")/.." && pwd)
 source "$racine/versions.env"
 depot="$racine/labo/k8s-provisioner"
 KUBECONFIG_LABO=${KUBECONFIG_LABO:-$HOME/.kube/config-k8s-lab}
+# controlplane porte le serveur d'API, etcd, Prometheus, Grafana… : à 6 Go
+# (le réglage de k8s-provisioner), il manque de mémoire, son serveur d'API
+# ralentit et les contrôleurs perdent leur bail (constaté au chapitre III.4).
+MEMOIRE_CONTROLPLANE=10240
 
 prerequis() {
 	local manque=0
@@ -35,16 +40,36 @@ prerequis() {
 recupere() {
 	if [ -d "$depot/.git" ]; then
 		git -C "$depot" fetch -q --tags origin
+		git -C "$depot" checkout -q -- vagrant/settings.yaml  # notre réglage, retiré
 		git -C "$depot" -c advice.detachedHead=false checkout -q "$K8S_PROVISIONER_REF"
 	else
 		git -c advice.detachedHead=false clone -q --branch "$K8S_PROVISIONER_REF" "$K8S_PROVISIONER_REPO" "$depot"
 	fi
 	echo "k8s-provisioner $(git -C "$depot" describe --tags) dans $depot"
+	dimensionne
+}
+
+# dimensionne donne MEMOIRE_CONTROLPLANE à controlplane dans settings.yaml
+dimensionne() {
+	awk -v m="$MEMOIRE_CONTROLPLANE" '
+		/- name:/ { cp = ($0 ~ /"controlplane"/) }
+		cp && /memory:/ { sub(/"[0-9]+"/, "\"" m "\"") }
+		{ print }' "$depot/vagrant/settings.yaml" >"$depot/vagrant/settings.yaml.tmp"
+	mv "$depot/vagrant/settings.yaml.tmp" "$depot/vagrant/settings.yaml"
+}
+
+# redimensionne applique le réglage à un labo déjà créé : controlplane redémarre
+redimensionne() {
+	dimensionne
+	(cd "$depot/vagrant" && GOWORK=off vagrant reload controlplane)
+	(cd "$depot" && ./build/k8s-provisioner vbox promisc)
+	KUBECONFIG=$KUBECONFIG_LABO kubectl wait --for=condition=Ready node/controlplane --timeout=600s
 }
 
 demarre() {
 	prerequis
 	[ -d "$depot/.git" ] || recupere
+	dimensionne
 	# GOWORK=off : le go.work du livre engloberait le clone et bloquerait sa
 	# compilation (déclenchée par vagrant up).
 	(cd "$depot/vagrant" && GOWORK=off vagrant up)
@@ -127,8 +152,9 @@ urls) urls ;;
 mdp) mdp "${2:-}" ;;
 arrete) (cd "$depot/vagrant" && vagrant halt) ;;
 supprime) (cd "$depot/vagrant" && vagrant destroy -f) ;;
+redimensionne) redimensionne ;;
 *)
-	sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
+	sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
 	exit 1
 	;;
 esac

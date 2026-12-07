@@ -52,17 +52,26 @@ la reconstruction du cluster.
 | kubectl | 1.37 ou plus | piloter le cluster |
 
 Il faut aussi de la place : les quatre VM réclament ensemble **10 processeurs
-et 19 Go de mémoire** (`vagrant/settings.yaml`) :
+et 23 Go de mémoire** (`vagrant/settings.yaml`) :
 
 | VM | Processeurs | Mémoire | Rôle |
 |---|---|---|---|
 | `storage` | 2 | 3 Go | NFS, Vault, DNS du labo, Gitea, hors du cluster |
-| `controlplane` | 4 | 6 Go | le control plane |
+| `controlplane` | 4 | 10 Go | le control plane, Prometheus, Grafana… |
 | `node01` | 2 | 6 Go | nœud de travail |
 | `node02` | 2 | 4 Go | nœud de travail |
 
 La taille de chaque VM s'ajuste dans ce fichier. Sur le poste de l'auteur
-(64 Go), il restait 34 Go de libres une fois le labo démarré.
+(64 Go), il restait 34 Go de libres une fois le labo démarré, avec les 19 Go
+d'origine.
+
+> [!NOTE]
+> k8s-provisioner donne 6 Go à `controlplane`. Au chapitre III.4, cela n'a
+> plus suffi : le nœud a manqué de mémoire, son serveur d'API a ralenti, et
+> le planificateur comme d'autres contrôleurs, qui doivent renouveler un bail
+> auprès de lui, se sont arrêtés en boucle. `labo/labo-complet.sh` lui donne
+> donc **10 Go**, à chaque récupération du clone ; pour un labo déjà créé,
+> `make labo-complet-redimensionne` applique le réglage et redémarre le nœud.
 
 > [!WARNING]
 > Sous Linux, VirtualBox installe un module du noyau (`vboxdrv`), et ses

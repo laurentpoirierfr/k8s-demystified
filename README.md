@@ -59,6 +59,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.3.1 | [`content/docs/application/ingress/controleur/demo.sh`](content/docs/application/ingress/controleur/demo.sh) | labo complet : Service LoadBalancer, Traefik et Ingress (nom, chemin), en-têtes X-Forwarded-* |
 | III.3.2 | [`content/docs/application/ingress/https/demo.sh`](content/docs/application/ingress/https/demo.sh) | labo complet : certificat cert-manager, client avec ou sans l'autorité du labo, sans SNI, redirection HTTP vers HTTPS |
 | III.3.3 | [`content/docs/application/ingress/gateway/demo.sh`](content/docs/application/ingress/gateway/demo.sh) | labo complet : Gateway API (GatewayClass, Gateway, HTTPRoute), route refusée, canari 90/10 |
+| III.4.1 | [`content/docs/application/sondes/vie/demo.sh`](content/docs/application/sondes/vie/demo.sh) | labo complet : copie bloquée (POST /panne), sans puis avec sonde liveness |
+| III.4.2 | [`content/docs/application/sondes/demarrage/demo.sh`](content/docs/application/sondes/demarrage/demo.sh) | labo complet : démarrage de 60 s, liveness seule (CrashLoopBackOff) puis sonde startup |
+| III.4.3 | [`content/docs/application/sondes/piege/demo.sh`](content/docs/application/sondes/piege/demo.sh) | labo complet : base arrêtée 150 s, liveness sur /healthz ou sur /readyz, avec ou sans startup |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

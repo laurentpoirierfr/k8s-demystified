@@ -1,0 +1,27 @@
+
+== A. liveness /healthz, readiness /readyz
+  au départ : copies prêtes 2/2, redémarrages 0
+  base arrêtée, +30 s : copies prêtes 0/2, redémarrages 0
+  base arrêtée, +60 s : copies prêtes 0/2, redémarrages 0
+  base arrêtée, +90 s : copies prêtes 0/2, redémarrages 0
+  base arrêtée, +120 s : copies prêtes 0/2, redémarrages 0
+  base arrêtée, +150 s : copies prêtes 0/2, redémarrages 0
+  base revenue : 2 copies prêtes en 5 s ; copies prêtes 2/2, redémarrages 0
+
+== B. liveness /readyz : la sonde de vie dépend de la base
+  au départ : copies prêtes 2/2, redémarrages 0
+  base arrêtée, +30 s : copies prêtes 0/2, redémarrages 2
+  base arrêtée, +60 s : copies prêtes 0/2, redémarrages 2
+  base arrêtée, +90 s : copies prêtes 0/2, redémarrages 2
+  base arrêtée, +120 s : copies prêtes 0/2, redémarrages 2
+  base arrêtée, +150 s : copies prêtes 0/2, redémarrages 2
+  base revenue : 2 copies prêtes en 8 s ; copies prêtes 2/2, redémarrages 2
+
+== C. liveness /readyz, sans sonde startup
+  au départ : copies prêtes 2/2, redémarrages 1
+  base arrêtée, +30 s : copies prêtes 0/2, redémarrages 2
+  base arrêtée, +60 s : copies prêtes 0/2, redémarrages 6
+  base arrêtée, +90 s : copies prêtes 0/2, redémarrages 8
+  base arrêtée, +120 s : copies prêtes 0/2, redémarrages 8, CrashLoopBackOff
+  base arrêtée, +150 s : copies prêtes 0/2, redémarrages 9, CrashLoopBackOff
+  base revenue : 2 copies prêtes en 98 s ; copies prêtes 2/2, redémarrages 11

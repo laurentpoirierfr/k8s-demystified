@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Les trois sondes du kubelet. La sonde startup demande si le conteneur a fini de démarrer ; tant qu'elle échoue, les deux autres attendent, et si elle échoue jusqu'au bout, le conteneur est redémarré. La sonde liveness demande si le processus vit ; si elle échoue, le conteneur est redémarré. La sonde readiness demande s'il est prêt à recevoir du trafic ; si elle échoue, le pod est retiré des Services, sans redémarrage</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .co{fill:#7c2d12;stroke:#fb923c}.att{fill:#78350f;stroke:#fbbf24}
+      .ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" class="b">La sonde</text>
+  <text x="300" y="24" class="b">La question</text>
+  <text x="590" y="24" class="b">Si elle échoue, le kubelet…</text>
+
+  <rect x="20" y="40" width="250" height="64" rx="6" class="acc"/>
+  <text x="32" y="64" class="m">startupProbe</text>
+  <text x="32" y="86" class="s">boutique : /healthz, 30 × 5 s</text>
+  <rect x="300" y="40" width="260" height="64" rx="6" class="box"/>
+  <text x="312" y="64" class="b">as-tu fini de démarrer ?</text>
+  <text x="312" y="86" class="s">les deux autres attendent sa réponse</text>
+  <line x1="560" y1="72" x2="588" y2="72" class="ln" marker-end="url(#f)"/>
+  <rect x="590" y="40" width="250" height="64" rx="6" class="co"/>
+  <text x="602" y="64" class="b">redémarre le conteneur</text>
+  <text x="602" y="86" class="s">une fois le délai épuisé (150 s)</text>
+
+  <rect x="20" y="120" width="250" height="64" rx="6" class="acc"/>
+  <text x="32" y="144" class="m">livenessProbe</text>
+  <text x="32" y="166" class="s">boutique : /healthz, 3 × 5 s</text>
+  <rect x="300" y="120" width="260" height="64" rx="6" class="box"/>
+  <text x="312" y="144" class="b">es-tu vivant ?</text>
+  <text x="312" y="166" class="s">le processus seul, pas ses dépendances</text>
+  <line x1="560" y1="152" x2="588" y2="152" class="ln" marker-end="url(#f)"/>
+  <rect x="590" y="120" width="250" height="64" rx="6" class="co"/>
+  <text x="602" y="144" class="b">redémarre le conteneur</text>
+  <text x="602" y="166" class="s">même pod, même nœud</text>
+
+  <rect x="20" y="200" width="250" height="64" rx="6" class="acc"/>
+  <text x="32" y="224" class="m">readinessProbe</text>
+  <text x="32" y="246" class="s">boutique : /readyz, toutes les 5 s</text>
+  <rect x="300" y="200" width="260" height="64" rx="6" class="box"/>
+  <text x="312" y="224" class="b">peux-tu servir ?</text>
+  <text x="312" y="246" class="s">base joignable, pas en cours d'arrêt</text>
+  <line x1="560" y1="232" x2="588" y2="232" class="ln" marker-end="url(#f)"/>
+  <rect x="590" y="200" width="250" height="64" rx="6" class="att"/>
+  <text x="602" y="224" class="b">retire le pod des Services</text>
+  <text x="602" y="246" class="s">sans le redémarrer ; il y revient</text>
+
+  <text x="20" y="290" class="s">Sans sonde liveness, un processus bloqué reste « Running » ; sans readiness, il reçoit du trafic qu'il ne sert pas.</text>
+</svg>

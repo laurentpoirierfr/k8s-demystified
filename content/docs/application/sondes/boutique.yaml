@@ -1,0 +1,88 @@
+# La boutique du chapitre III.4, avec ses trois sondes. Chaque démonstration
+# en retire ou en modifie une, pour voir ce qu'elle apporte.
+# kubectl apply -f boutique.yaml -f ../stockage/volume/postgres-pvc.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boutique
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres
+  namespace: boutique
+stringData:
+  password: moulin-a-cafe-1923    # à sortir de git : chapitre V.5
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: boutique
+  template:
+    metadata:
+      labels:
+        app: boutique
+    spec:
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.3.0
+          env:
+            - name: PGHOST
+              value: postgres
+            - name: PGUSER
+              value: postgres
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+            - name: PANNES_SIMULEES   # ouvre POST /panne : jamais en production
+              value: "oui"
+          startupProbe:           # démarré ? tant qu'elle échoue, rien d'autre
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 30  # jusqu'à 30 × 5 s = 150 s pour démarrer
+          livenessProbe:          # vivant ? sinon, le conteneur est redémarré
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 1
+            failureThreshold: 3   # 3 échecs de suite : environ 15 s
+          readinessProbe:         # prêt ? sinon, retiré des Services
+            httpGet:
+              path: /readyz
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  selector:
+    app: boutique
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client                    # pour appeler les pods de l'intérieur
+  namespace: boutique
+spec:
+  containers:
+    - name: client
+      image: docker.io/curlimages/curl:8.17.0
+      command: ["sleep", "infinity"]
