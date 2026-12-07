@@ -53,6 +53,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.1.1 | [`content/docs/application/configuration/configmap/demo.sh`](content/docs/application/configuration/configmap/demo.sh) | labo complet : ConfigMap en variables, en volume, par subPath ; délai de mise à jour d'un fichier monté |
 | III.1.2 | [`content/docs/application/configuration/secret/demo.sh`](content/docs/application/configuration/secret/demo.sh) | labo complet et léger : base64, droits (get secrets, create pods), Secret en clair ou chiffré (KMS Vault) dans etcd |
 | III.1.3 | [`content/docs/application/configuration/changement/demo.sh`](content/docs/application/configuration/changement/demo.sh) | labo complet : ConfigMap ordinaire, ConfigMap généré par Kustomize (empreinte, immuable), mise à jour progressive |
+| III.2.1 | [`content/docs/application/stockage/volume/demo.sh`](content/docs/application/stockage/volume/demo.sh) | labo complet : PostgreSQL sans volume, emptyDir, PVC ; conteneur redémarré, pod recréé sur un autre nœud |
+| III.2.2 | [`content/docs/application/stockage/pvc/demo.sh`](content/docs/application/stockage/pvc/demo.sh) | labo complet : provisionnement dynamique NFS, taille non imposée, reclaimPolicy Delete (archive) et Retain (récupération manuelle) |
+| III.2.3 | [`content/docs/application/stockage/statefulset/demo.sh`](content/docs/application/stockage/statefulset/demo.sh) | labo complet : StatefulSet et Service sans tête, création ordonnée, réclamations gardées, sauvegarde par CronJob |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

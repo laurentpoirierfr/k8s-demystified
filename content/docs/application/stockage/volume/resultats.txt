@@ -1,0 +1,18 @@
+
+== PostgreSQL sans-volume
+deux moulins vendus (HTTP 201, 201)
+  au départ                     : stock 1, 2 commande(s) (sur controlplane)
+  conteneur redémarré           : base vide (sur controlplane)
+  pod supprimé, recréé ailleurs : base vide (sur node01)
+
+== PostgreSQL emptydir
+deux moulins vendus (HTTP 201, 201)
+  au départ                     : stock 1, 2 commande(s) (sur controlplane)
+  conteneur redémarré           : stock 1, 2 commande(s) (sur controlplane)
+  pod supprimé, recréé ailleurs : base vide (sur node01)
+
+== PostgreSQL pvc
+deux moulins vendus (HTTP 201, 201)
+  au départ                     : stock 1, 2 commande(s) (sur controlplane)
+  conteneur redémarré           : stock 1, 2 commande(s) (sur controlplane)
+  pod supprimé, recréé ailleurs : stock 1, 2 commande(s) (sur node01)

@@ -1,0 +1,21 @@
+# Un pod qui monte le partage NFS du nœud storage : le point de vue du
+# serveur, où le provisionneur range les volumes. La démonstration s'en sert
+# aussi pour faire le ménage, que personne d'autre ne fait.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: serveur-nfs
+  namespace: boutique
+spec:
+  containers:
+    - name: regard
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: partage
+          mountPath: /partage
+  volumes:
+    - name: partage
+      nfs:
+        server: 192.168.56.20
+        path: /exports/k8s-volumes

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" aria-labelledby="titre">
+  <title id="titre">Durée de vie des données de PostgreSQL : dans la couche d'écriture du conteneur, elles disparaissent au premier redémarrage du conteneur ; dans un emptyDir, elles survivent au conteneur mais pas au pod ; dans un PersistentVolumeClaim, elles survivent au pod, et le pod suivant les retrouve, même sur un autre nœud</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ev{fill:none;stroke:#374151;stroke-width:1.4;stroke-dasharray:5 4}
+    .ax{fill:none;stroke:#9ca3af;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .ok{fill:#14532d;stroke:#4ade80}.co{fill:#7c2d12;stroke:#fb923c}
+      .ev{stroke:#9ca3af}.ax{stroke:#4b5563}
+    }
+  </style>
+
+  <!-- événements -->
+  <text x="20" y="24" class="b">Où sont les fichiers</text>
+  <text x="250" y="24" class="s">2 moulins vendus</text>
+  <line x1="440" y1="34" x2="440" y2="236" class="ev"/>
+  <text x="440" y="24" text-anchor="middle" class="s">conteneur redémarré</text>
+  <line x1="660" y1="34" x2="660" y2="236" class="ev"/>
+  <text x="660" y="24" text-anchor="middle" class="s">pod recréé ailleurs</text>
+
+  <!-- sans volume -->
+  <text x="20" y="62" class="b">sans volume</text>
+  <text x="20" y="80" class="s">couche du conteneur</text>
+  <rect x="250" y="50" width="188" height="36" rx="5" class="ok"/>
+  <text x="262" y="73" class="m">stock 1, 2 commandes</text>
+  <rect x="442" y="50" width="398" height="36" rx="5" class="co"/>
+  <text x="454" y="73" class="s">base vide</text>
+
+  <!-- emptyDir -->
+  <text x="20" y="132" class="b">emptyDir</text>
+  <text x="20" y="150" class="s">un dossier du nœud, pour le pod</text>
+  <rect x="250" y="120" width="408" height="36" rx="5" class="ok"/>
+  <text x="262" y="143" class="m">stock 1, 2 commandes</text>
+  <rect x="662" y="120" width="178" height="36" rx="5" class="co"/>
+  <text x="674" y="143" class="s">base vide</text>
+
+  <!-- PVC -->
+  <text x="20" y="202" class="b">PersistentVolumeClaim</text>
+  <text x="20" y="220" class="s">un volume hors du nœud (NFS)</text>
+  <rect x="250" y="190" width="590" height="36" rx="5" class="ok"/>
+  <text x="262" y="213" class="m">stock 1, 2 commandes</text>
+
+  <line x1="20" y1="248" x2="840" y2="248" class="ax"/>
+  <text x="20" y="274" class="s">Les données vivent autant que l'endroit qui les porte : le conteneur, le pod, ou la réclamation, qui ne disparaît qu'à sa suppression.</text>
+</svg>

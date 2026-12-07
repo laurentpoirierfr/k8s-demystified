@@ -1,0 +1,36 @@
+
+== 1. Les classes de stockage du labo
+  NOM           RECUPERATION   LIAISON                EXTENSION
+  nfs-dynamic   Delete         Immediate              true
+  nfs-static    Retain         WaitForFirstConsumer   <none>
+  nfs-storage   Delete         Immediate              <none>
+  par défaut : nfs-dynamic
+
+== 2. Une réclamation
+réclamation catalogue : Bound en 402 ms, au volume pvc-fb95a8cd…
+le volume : 100Mi, nfs-dynamic, récupération Delete
+  nfs : 192.168.56.20:/exports/k8s-volumes/boutique-catalogue-pvc-…
+sur le serveur NFS :
+  boutique-catalogue-pvc-…
+
+== 3. La taille demandée
+on écrit 300 Mo dans les 100 Mi demandés :
+  314572800 bytes (300.0MB) copied, 1.018059 seconds, 294.7MB/s
+  300.0M	/data/gros
+                           58.8G      4.7G     51.1G   8% /data
+
+== 4a. La réclamation supprimée, reclaimPolicy: Delete
+le volume pvc-fb95a8cd… : supprimé
+sur le serveur NFS (archiveOnDelete de la classe) :
+  archived-boutique-catalogue-pvc-…
+
+== 4b. La réclamation supprimée, reclaimPolicy: Retain
+réclamation factures, on y écrit une facture :
+  facture-0001.txt
+réclamation supprimée ; le volume pvc-630d499f… : Released
+même réclamation recréée : volume pvc-4bb372a0…, et son contenu :
+  (vide)
+pour retrouver l'ancien : on libère le volume, et on le désigne par son nom
+  volume pvc-630d499f… : Available
+  réclamation factures : Bound pvc-630d499f-…
+  facture 0001 : 2 moulins
