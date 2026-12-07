@@ -28,7 +28,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 - **III.1** [ConfigMaps et Secrets](application/configuration/)
 - **III.2** [Le stockage : volumes, PV et PVC](application/stockage/)
-- **III.3** Ingress et exposition vers l'extérieur
+- **III.3** [Ingress et exposition vers l'extérieur](application/ingress/)
 - **III.4** Health checks
 - **III.5** Requests, limits et autoscaling
 

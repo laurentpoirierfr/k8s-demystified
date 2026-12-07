@@ -1,0 +1,51 @@
+# La passerelle du labo, côté équipe plateforme (page III.3.3) : un point
+# d'entrée HTTP et HTTPS pour *.lab.internal, ouvert aux seuls espaces de
+# noms marqués passerelle=lab. kubectl apply -f passerelle.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: passerelles
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: lab-internal
+  namespace: passerelles
+spec:
+  secretName: lab-internal-tls
+  dnsNames: ["*.lab.internal"]    # un certificat pour tous les noms du labo
+  issuerRef:
+    kind: ClusterIssuer
+    name: lab-ca-issuer
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: lab
+  namespace: passerelles
+spec:
+  gatewayClassName: traefik       # le contrôleur qui la réalise
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 8000                  # le port d'écoute de Traefik (web)
+      hostname: "*.lab.internal"
+      allowedRoutes:
+        namespaces:
+          from: Selector          # pas toutes les équipes : celles marquées
+          selector:
+            matchLabels:
+              passerelle: lab
+    - name: https
+      protocol: HTTPS
+      port: 8443                  # le port d'écoute de Traefik (websecure)
+      hostname: "*.lab.internal"
+      tls:
+        certificateRefs:
+          - name: lab-internal-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              passerelle: lab

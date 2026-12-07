@@ -53,8 +53,9 @@ demarre() {
 	kubeconfig
 	cat <<EOF
 
-Labo créé. Étape à faire une fois, avec sudo, depuis $depot/vagrant
-(voir l'annexe C et la sortie de vagrant up ci-dessus) :
+Labo prêt. Étape à faire avec sudo, depuis $depot/vagrant (voir l'annexe C
+et la sortie de vagrant up ci-dessus) ; les certificats une fois, les deux
+lignes resolvectl après chaque redémarrage du poste :
   sudo resolvectl dns vboxnet0 192.168.56.20 && sudo resolvectl domain vboxnet0 '~lab.internal'
   sudo cp certs/*.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates
 Puis : export KUBECONFIG=$KUBECONFIG_LABO

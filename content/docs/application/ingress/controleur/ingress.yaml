@@ -1,0 +1,37 @@
+# Deux applications derrière une seule adresse : celle de Traefik.
+# kubectl apply -f ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  ingressClassName: traefik       # le contrôleur qui doit le servir
+  rules:
+    - host: boutique.lab.internal
+      http:
+        paths:
+          - path: /qui              # un chemin vers la vitrine…
+            pathType: Prefix
+            backend:
+              service:
+                name: vitrine
+                port:
+                  number: 80
+          - path: /                 # … et tout le reste vers la boutique
+            pathType: Prefix
+            backend:
+              service:
+                name: boutique
+                port:
+                  number: 80
+    - host: vitrine.lab.internal
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: vitrine
+                port:
+                  number: 80

@@ -1,0 +1,46 @@
+# Une seconde version de la boutique, à essayer sur une part du trafic.
+# kubectl apply -f canari.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique-canari
+  namespace: boutique
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: boutique-canari
+  template:
+    metadata:
+      labels:
+        app: boutique-canari
+    spec:
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.2.0
+          env:
+            - name: PGHOST
+              value: postgres
+            - name: PGUSER
+              value: postgres
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-canari
+  namespace: boutique
+spec:
+  selector:
+    app: boutique-canari
+  ports:
+    - port: 80
+      targetPort: 8080

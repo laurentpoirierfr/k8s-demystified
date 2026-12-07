@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">À gauche, un Service LoadBalancer par application : chacune consomme une adresse, et le Service ne lit pas les requêtes HTTP. À droite, un contrôleur d'Ingress, Traefik, derrière une seule adresse : il lit le nom demandé et le chemin de chaque requête, et l'envoie au bon Service, d'après les règles des Ingress</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.co{fill:#7c2d12;stroke:#fb923c}
+      .ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- gauche -->
+  <text x="20" y="24" class="b">Un Service LoadBalancer par application</text>
+  <rect x="20" y="44" width="170" height="48" rx="6" class="co"/>
+  <text x="32" y="64" class="m">192.168.56.202</text>
+  <text x="32" y="82" class="s">boutique-directe</text>
+  <line x1="190" y1="68" x2="258" y2="68" class="ln" marker-end="url(#f)"/>
+  <rect x="260" y="44" width="130" height="48" rx="6" class="box"/>
+  <text x="325" y="73" text-anchor="middle" class="b">boutique</text>
+  <rect x="20" y="110" width="170" height="48" rx="6" class="co"/>
+  <text x="32" y="130" class="m">192.168.56.203</text>
+  <text x="32" y="148" class="s">vitrine-directe</text>
+  <line x1="190" y1="134" x2="258" y2="134" class="ln" marker-end="url(#f)"/>
+  <rect x="260" y="110" width="130" height="48" rx="6" class="box"/>
+  <text x="325" y="139" text-anchor="middle" class="b">vitrine</text>
+  <text x="20" y="190" class="s">une adresse par application ;</text>
+  <text x="20" y="208" class="s">des paquets, pas des requêtes :</text>
+  <text x="20" y="226" class="s">ni nom, ni chemin, ni HTTPS</text>
+
+  <line x1="420" y1="20" x2="420" y2="300" class="sep"/>
+
+  <!-- droite -->
+  <text x="450" y="24" class="b">Un contrôleur d'Ingress, une adresse</text>
+  <rect x="450" y="76" width="150" height="62" rx="6" class="ok"/>
+  <text x="462" y="98" class="m">192.168.56.201</text>
+  <text x="462" y="118" class="b">Traefik</text>
+  <line x1="600" y1="92" x2="698" y2="58" class="ln" marker-end="url(#f)"/>
+  <line x1="600" y1="107" x2="698" y2="107" class="ln" marker-end="url(#f)"/>
+  <line x1="600" y1="122" x2="698" y2="156" class="ln" marker-end="url(#f)"/>
+  <rect x="700" y="36" width="140" height="44" rx="6" class="box"/>
+  <text x="770" y="63" text-anchor="middle" class="b">boutique</text>
+  <rect x="700" y="86" width="140" height="44" rx="6" class="box"/>
+  <text x="770" y="113" text-anchor="middle" class="b">vitrine</text>
+  <rect x="700" y="136" width="140" height="44" rx="6" class="co"/>
+  <text x="770" y="163" text-anchor="middle" class="s">404</text>
+
+  <rect x="450" y="200" width="390" height="112" rx="6" class="acc"/>
+  <text x="462" y="222" class="b">Les règles des Ingress</text>
+  <text x="462" y="244" class="m" xml:space="preserve">boutique.lab.internal/qui → vitrine</text>
+  <text x="462" y="262" class="m" xml:space="preserve">boutique.lab.internal/    → boutique</text>
+  <text x="462" y="280" class="m" xml:space="preserve">vitrine.lab.internal/     → vitrine</text>
+  <text x="462" y="298" class="s">tout autre nom : 404</text>
+</svg>

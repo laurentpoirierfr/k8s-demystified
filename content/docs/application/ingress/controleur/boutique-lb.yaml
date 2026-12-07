@@ -1,0 +1,14 @@
+# La boutique exposée seule, par un Service LoadBalancer (page III.3.1).
+# kubectl apply -f boutique-lb.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-directe
+  namespace: boutique
+spec:
+  type: LoadBalancer              # MetalLB lui donne une adresse à elle
+  selector:
+    app: boutique
+  ports:
+    - port: 80
+      targetPort: 8080

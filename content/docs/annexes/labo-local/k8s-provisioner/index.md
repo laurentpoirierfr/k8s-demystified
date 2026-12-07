@@ -118,7 +118,7 @@ node02         Ready    v1.37.3   192.168.56.12   cri-o://1.37.5
 
 et 77 pods répartis dans 20 espaces de noms, avant la moindre application.
 
-Il reste une étape **à faire soi-même, avec `sudo`**, une fois : faire résoudre
+Il reste une étape **à faire soi-même, avec `sudo`** : faire résoudre
 le domaine du labo (`lab.internal`) par le DNS du nœud `storage`, et faire
 confiance aux deux autorités de certification du labo, pour ouvrir Grafana,
 Argo CD ou Keycloak en HTTPS sans alerte. `vagrant up` affiche les commandes
@@ -130,6 +130,13 @@ sudo resolvectl domain vboxnet0 '~lab.internal'
 sudo cp certs/*.crt /usr/local/share/ca-certificates/
 sudo update-ca-certificates
 ```
+
+> [!NOTE]
+> Les deux lignes `resolvectl` règlent le DNS **jusqu'au prochain démarrage
+> du poste** : après un redémarrage, `*.lab.internal` ne se résout plus, et
+> il faut les relancer. Les certificats copiés, eux, restent. Les
+> démonstrations du livre ne dépendent pas de ce réglage : elles interrogent
+> directement le DNS du labo.
 
 Ensuite :
 

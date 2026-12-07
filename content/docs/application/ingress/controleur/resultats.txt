@@ -1,0 +1,32 @@
+Traefik v3.8.0, adresse 192.168.56.201
+
+== 1. Un Service LoadBalancer
+boutique-directe : 192.168.56.202 (adresses MetalLB en service : 2, puis 3)
+curl http://192.168.56.202/
+  {"pod":"boutique-6774965c76-45rss","service":"boutique","version":"0.2.0"}
+même adresse, Host: n-importe-quoi.example -> HTTP 200
+
+== 2. Traefik et un Ingress
+  INGRESS    CLASSE    ADRESSE
+  boutique   traefik   192.168.56.201
+DNS du labo : boutique.lab.internal -> 192.168.56.201
+DNS du labo : vitrine.lab.internal -> 192.168.56.201
+http://boutique.lab.internal/
+  {"pod":"boutique-6774965c76-45rss","service":"boutique","version":"0.2.0"}
+http://boutique.lab.internal/qui et http://vitrine.lab.internal/ :
+  Hostname: vitrine-87cb85b6c-bx7d8 ; Hostname: vitrine-87cb85b6c-bx7d8
+même adresse 192.168.56.201, Host: n-importe-quoi.example -> HTTP 404
+
+== 3. Ce que reçoit l'application
+http://vitrine.lab.internal/ (whoami renvoie la requête reçue) :
+  Hostname: vitrine-87cb85b6c-bx7d8
+  RemoteAddr: 10.244.196.169:54682
+  GET / HTTP/1.1
+  Host: vitrine.lab.internal
+  X-Forwarded-For: 192.168.56.12
+  X-Forwarded-Host: vitrine.lab.internal
+  X-Forwarded-Port: 80
+  X-Forwarded-Proto: http
+  X-Forwarded-Server: traefik-5c596d98d8-74wdx
+  X-Real-Ip: 192.168.56.12
+le poste qui a fait la requête : 192.168.56.1

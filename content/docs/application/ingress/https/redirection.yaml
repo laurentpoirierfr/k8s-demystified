@@ -1,0 +1,40 @@
+# HTTP redirigé vers HTTPS : l'Ingress n'a pas de champ pour cela, Traefik
+# le fait par un middleware, cité dans une annotation (page III.3.2).
+# kubectl apply -f redirection.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: vers-https
+  namespace: boutique
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique
+  namespace: boutique
+  annotations:
+    cert-manager.io/cluster-issuer: lab-ca-issuer
+    # <espace de noms>-<nom>@kubernetescrd : la syntaxe propre à Traefik
+    traefik.ingress.kubernetes.io/router.middlewares: >-
+      boutique-vers-https@kubernetescrd
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - boutique.lab.internal
+      secretName: boutique-tls
+  rules:
+    - host: boutique.lab.internal
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: boutique
+                port:
+                  number: 80

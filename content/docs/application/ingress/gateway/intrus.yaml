@@ -1,0 +1,22 @@
+# Une route venue d'un espace de noms que la passerelle n'accepte pas.
+# kubectl apply -f intrus.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: intrus                    # sans le label passerelle=lab
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: detournement
+  namespace: intrus
+spec:
+  parentRefs:
+    - name: lab
+      namespace: passerelles
+      sectionName: https
+  hostnames: ["boutique.lab.internal"]
+  rules:
+    - backendRefs:
+        - name: ailleurs
+          port: 80

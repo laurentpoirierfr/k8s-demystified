@@ -1,0 +1,26 @@
+Traefik v3.8.0, adresse 192.168.56.201
+
+== 1. Les classes de passerelle
+  CLASSE         CONTROLEUR
+  istio          istio.io/gateway-controller
+  istio-remote   istio.io/unmanaged-gateway
+  traefik        traefik.io/gateway-controller
+
+== 2. La passerelle de l'équipe plateforme
+  PASSERELLE   CLASSE    ADRESSE          PROGRAMMEE
+  lab          traefik   192.168.56.201   True
+  certificat : ["*.lab.internal"], prêt : True
+
+== 3. Les routes de l'équipe boutique
+  route vers-https : True (Accepted) ; route boutique : True (Accepted)
+https://boutique.lab.internal/ :
+  {"pod":"boutique-6774965c76-gt667","service":"boutique","version":"0.2.0"}
+http://boutique.lab.internal/ -> HTTP 301 vers https://boutique.lab.internal/
+
+== 4. Une route d'un espace de noms non autorisé
+  route intrus/detournement : False (NotAllowedByListeners)
+
+== 5. Un canari
+200 requêtes sur https://boutique.lab.internal/, réparties par pod :
+  boutique         180 requêtes (90 %)
+  boutique-canari   20 requêtes (10 %)

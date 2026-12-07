@@ -78,11 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.3 Ingress et exposition vers l'extérieur** (`application/ingress/`) : un nom de domaine et HTTPS pour l'API de la boutique.
-  - [ ] Contrôleur : **Traefik** (ingress-nginx retiré) ; Ingress puis Gateway API
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.4 Health checks** (`application/sondes/`) : sondes liveness, readiness et startup : redémarrer ce qui est bloqué, n'envoyer du trafic qu'à ce qui est prêt.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -141,6 +136,8 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
     `app.kubernetes.io/version` et de colonne dans `helm list` et Argo CD.
     Démontrer quand elle ment (tag forcé dans les valeurs), et trancher :
     une version unique, `helm package --version --app-version` en CI.
+    Exemple réel relevé en III.3 : la charte Traefik 43.1.0 annonce
+    `appVersion: v3.8.0` le jour où Traefik publie la v3.8.1.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -179,6 +176,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.3 Ingress et exposition vers l'extérieur** (`application/ingress/`, v0.13.0, labo complet)
+  - [x] Contrôleur Traefik confirmé : ingress-nginx archivé en mars 2026 ; Traefik 3.8 (charte 43.1.0), Gateway API v1.7.0 (`versions.env`, `traefik.sh`)
+  - [x] III.3.1 Une adresse pour plusieurs applications : LoadBalancer, Ingress par nom et chemin, X-Forwarded-For = un nœud (`demo.sh`)
+  - [x] III.3.2 HTTPS : cert-manager en 0 à 3 s, 90 jours, J-30 ; autorité, SNI, horloge ; redirection par middleware (`demo.sh`)
+  - [x] III.3.3 La Gateway API : trois rôles, route refusée (NotAllowedByListeners), canari 180/20 (`demo.sh`)
+  - [x] Schémas `controleur.svg`, `https.svg`, `gateway.svg` (clair et sombre)
+  - [x] Annexe C.2 : les réglages resolvectl se perdent au redémarrage du poste
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.2 Le stockage : volumes, PV et PVC** (`application/stockage/`, v0.12.0, labo complet)
   - [x] III.2.1 Des données qui survivent au pod : sans volume, base vide dès le redémarrage du conteneur ; emptyDir ; PVC NFS (`demo.sh`)
   - [x] III.2.2 La réclamation, le volume et la classe : provisionnement dynamique, 300 Mo dans 100 Mi, Delete (archive) et Retain (`demo.sh`)

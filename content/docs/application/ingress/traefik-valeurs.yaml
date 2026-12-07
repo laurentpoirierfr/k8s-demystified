@@ -1,0 +1,22 @@
+# Traefik dans le labo complet (chapitre III.3), par sa charte Helm.
+# ./traefik.sh l'installe ou le met à jour.
+ingressClass:
+  enabled: true
+  isDefaultClass: false           # un Ingress doit choisir : ingressClassName
+  name: traefik
+providers:
+  kubernetesIngress:
+    enabled: true                 # lit les Ingress (III.3.1, III.3.2)
+  kubernetesGateway:
+    enabled: true                 # lit les Gateway et HTTPRoute (III.3.3)
+gatewayClass:
+  enabled: true
+  name: traefik
+gateway:
+  enabled: false                  # la page III.3.3 écrit la sienne
+service:                          # LoadBalancer : une adresse de MetalLB
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.56.201
+    # external-dns publie ces noms dans le DNS lab.internal
+    external-dns.kubernetes.io/hostname: >-
+      boutique.lab.internal,vitrine.lab.internal,api.lab.internal
