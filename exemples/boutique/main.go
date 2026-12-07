@@ -40,7 +40,7 @@ func run(log *slog.Logger) error {
 	defer store.Close()
 
 	pod, _ := os.Hostname() // dans Kubernetes : le nom du pod
-	etat := &Etat{}
+	etat := &Etat{PannesSimulees: env("PANNES_SIMULEES", "") == "oui"}
 	api := NewAPI(store, etat, version, pod, log)
 	srv := &http.Server{
 		Addr:              ":" + env("PORT", "8080"),

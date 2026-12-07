@@ -85,7 +85,7 @@ boutique: ## Teste l'API boutique (format, vet, tests)
 	cd exemples/boutique && test -z "$$(gofmt -l .)" && go vet ./... && go test -count=1 ./...
 
 # --- Labo complet (parties III à V) : k8s-provisioner, Vagrant et VirtualBox ---
-.PHONY: labo-complet labo-complet-etat labo-complet-urls labo-complet-mdp labo-complet-arrete labo-complet-supprime
+.PHONY: labo-complet labo-complet-etat labo-complet-urls labo-complet-mdp labo-complet-arrete labo-complet-supprime labo-complet-redimensionne
 
 labo-complet: ## Crée le labo complet (4 VM kubeadm, k8s-provisioner ; annexe C)
 	labo/labo-complet.sh demarre
@@ -101,6 +101,9 @@ labo-complet-mdp: ## Un mot de passe du labo complet, lu dans Vault (N=grafana, 
 
 labo-complet-arrete: ## Arrête les VM du labo complet
 	labo/labo-complet.sh arrete
+
+labo-complet-redimensionne: ## Donne à controlplane la mémoire du livre (10 Go ; le redémarre)
+	labo/labo-complet.sh redimensionne
 
 labo-complet-supprime: ## Supprime les VM du labo complet
 	labo/labo-complet.sh supprime

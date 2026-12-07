@@ -19,6 +19,11 @@ import (
 type Etat struct {
 	demarre atomic.Bool // initialisation terminée (sonde startup, liveness)
 	arret   atomic.Bool // SIGTERM reçu : ne plus recevoir de trafic (readiness)
+	bloque  atomic.Bool // panne simulée : plus aucune requête ne reçoit de réponse
+
+	// PannesSimulees ouvre la route POST /panne (PANNES_SIMULEES=oui), pour
+	// démontrer la sonde liveness. Jamais en production.
+	PannesSimulees bool
 }
 
 // API regroupe les dépendances des handlers HTTP.
@@ -62,7 +67,30 @@ func (a *API) Routes() http.Handler {
 	mux.HandleFunc("GET /healthz", a.healthz)
 	mux.HandleFunc("GET /readyz", a.readyz)
 	mux.Handle("GET /metrics", promhttp.HandlerFor(a.reg, promhttp.HandlerOpts{}))
-	return mux
+	if a.etat.PannesSimulees {
+		mux.HandleFunc("POST /panne", a.panne)
+	}
+	return a.bloquable(mux)
+}
+
+// panne simule un interblocage : à partir de maintenant, plus aucune requête
+// ne reçoit de réponse, sondes comprises. Seul un redémarrage en sort.
+func (a *API) panne(w http.ResponseWriter, _ *http.Request) {
+	a.log.Warn("panne simulée : plus aucune réponse")
+	ecrire(w, http.StatusAccepted, map[string]string{"panne": "plus aucune réponse"})
+	a.etat.bloque.Store(true)
+}
+
+// bloquable fait attendre chaque requête tant que la panne dure, jusqu'à ce
+// que le client abandonne : le processus vit, mais ne répond plus.
+func (a *API) bloquable(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if a.etat.bloque.Load() {
+			<-r.Context().Done()
+			return
+		}
+		h.ServeHTTP(w, r)
+	})
 }
 
 // route enregistre un handler en mesurant ses requêtes.

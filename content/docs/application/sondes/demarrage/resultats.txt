@@ -1,0 +1,11 @@
+
+== A. Sonde liveness seule (5 s × 3 échecs), démarrage de 60 s
+  +30 s : copies prêtes 0/2, redémarrages 2
+  +60 s : copies prêtes 0/2, redémarrages 4
+  +90 s : copies prêtes 0/2, redémarrages 8
+  +120 s : copies prêtes 0/2, redémarrages 8, CrashLoopBackOff
+  +150 s : copies prêtes 0/2, redémarrages 10
+  +180 s : copies prêtes 0/2, redémarrages 10, CrashLoopBackOff
+
+== B. Sonde startup (5 s × 30 essais), puis liveness, démarrage de 60 s
+  2 copies prêtes à +66 s : copies prêtes 2/2, redémarrages 0

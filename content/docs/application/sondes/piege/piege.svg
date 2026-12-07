@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">PostgreSQL s'arrête 150 secondes. Réglage A, liveness sur /healthz et readiness sur /readyz : les copies sont retirées du Service sans être redémarrées, et reviennent 5 secondes après la base. Réglage B, liveness sur /readyz avec une sonde startup : les deux copies sont tuées, puis attendent la base dans leur sonde startup ; 2 redémarrages, retour en 8 secondes. Réglage C, liveness sur /readyz sans sonde startup : les copies sont tuées en boucle, finissent en CrashLoopBackOff, et mettent 98 secondes à revenir après la base, avec 10 redémarrages pendant la panne</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.ok{fill:#14532d;stroke:#4ade80}
+      .att{fill:#78350f;stroke:#fbbf24}.ko{fill:#7c2d12;stroke:#fb923c}
+      .ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" class="b">Le réglage</text>
+  <text x="290" y="24" class="b">PostgreSQL arrêté 150 s</text>
+  <text x="600" y="24" class="b">Après le retour de la base</text>
+
+  <rect x="20" y="40" width="240" height="70" rx="6" class="box"/>
+  <text x="32" y="62" class="b">A</text>
+  <text x="50" y="62" class="m" xml:space="preserve">liveness   /healthz</text>
+  <text x="50" y="82" class="m" xml:space="preserve">readiness  /readyz</text>
+  <line x1="260" y1="75" x2="288" y2="75" class="ln" marker-end="url(#f)"/>
+  <rect x="290" y="40" width="280" height="70" rx="6" class="att"/>
+  <text x="302" y="62" class="b">retirées du Service, vivantes</text>
+  <text x="302" y="84" class="s">0 redémarrage</text>
+  <line x1="570" y1="75" x2="598" y2="75" class="ln" marker-end="url(#f)"/>
+  <rect x="600" y="40" width="240" height="70" rx="6" class="ok"/>
+  <text x="612" y="62" class="b">prêtes en 5 s</text>
+  <text x="612" y="84" class="s">dès que /readyz rejoint la base</text>
+
+  <rect x="20" y="126" width="240" height="70" rx="6" class="box"/>
+  <text x="32" y="148" class="b">B</text>
+  <text x="50" y="148" class="m" xml:space="preserve">liveness   /readyz</text>
+  <text x="50" y="168" class="m" xml:space="preserve">+ startup  /healthz</text>
+  <line x1="260" y1="161" x2="288" y2="161" class="ln" marker-end="url(#f)"/>
+  <rect x="290" y="126" width="280" height="70" rx="6" class="ko"/>
+  <text x="302" y="148" class="b">tuées toutes les deux, une fois</text>
+  <text x="302" y="170" class="s">2 redémarrages ; la startup attend la base</text>
+  <line x1="570" y1="161" x2="598" y2="161" class="ln" marker-end="url(#f)"/>
+  <rect x="600" y="126" width="240" height="70" rx="6" class="ok"/>
+  <text x="612" y="148" class="b">prêtes en 8 s</text>
+  <text x="612" y="170" class="s">la panne a tenu dans ses 150 s</text>
+
+  <rect x="20" y="212" width="240" height="70" rx="6" class="box"/>
+  <text x="32" y="234" class="b">C</text>
+  <text x="50" y="234" class="m" xml:space="preserve">liveness   /readyz</text>
+  <text x="50" y="254" class="s">sans sonde startup</text>
+  <line x1="260" y1="247" x2="288" y2="247" class="ln" marker-end="url(#f)"/>
+  <rect x="290" y="212" width="280" height="70" rx="6" class="ko"/>
+  <text x="302" y="234" class="b">tuées en boucle : CrashLoopBackOff</text>
+  <text x="302" y="256" class="s">10 redémarrages pendant la panne</text>
+  <line x1="570" y1="247" x2="598" y2="247" class="ln" marker-end="url(#f)"/>
+  <rect x="600" y="212" width="240" height="70" rx="6" class="ko"/>
+  <text x="612" y="234" class="b">prêtes en 98 s</text>
+  <text x="612" y="256" class="s">le temps que l'attente s'achève</text>
+</svg>

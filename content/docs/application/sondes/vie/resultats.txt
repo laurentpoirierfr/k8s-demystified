@@ -1,0 +1,18 @@
+
+== A. Sans sonde liveness
+panne de boutique-85449c79-fsq5k : {"panne":"plus aucune réponse"}
+  /healthz : code 000 (000 : pas de réponse en 3 s)
+  +0 s : prête true, redémarrages 0, Running ; copies dans le Service : 2
+  +30 s : prête false, redémarrages 0, Running ; copies dans le Service : 1
+  +60 s : prête false, redémarrages 0, Running ; copies dans le Service : 1
+  +90 s : prête false, redémarrages 0, Running ; copies dans le Service : 1
+
+== B. Avec la sonde liveness
+panne de boutique-6d577bc788-9b5tr : {"panne":"plus aucune réponse"}
+  redémarré à +21 s, de nouveau prêt à +22 s
+  prête true, redémarrages 1, Running ; copies dans le Service : 2
+les événements du pod :
+  Unhealthy Liveness probe failed: context deadline exceeded
+  Killing Container boutique failed liveness probe, will be restarted
+  Unhealthy Readiness probe failed: context deadline exceeded
+  Unhealthy Readiness probe failed: HTTP probe failed with statuscode: 503

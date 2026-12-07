@@ -78,10 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.4 Health checks** (`application/sondes/`) : sondes liveness, readiness et startup : redémarrer ce qui est bloqué, n'envoyer du trafic qu'à ce qui est prêt.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.5 Requests, limits et autoscaling** (`application/ressources/`) : réserver le processeur et la mémoire, et ajouter des pods quand la charge monte (HPA).
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -176,6 +172,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.4 Health checks : liveness, readiness, startup** (`application/sondes/`, v0.14.0, labo complet)
+  - [x] Boutique 0.3.0 : panne simulée `POST /panne` (`PANNES_SIMULEES=oui`), image publiée
+  - [x] III.4.1 Vivant ou bloqué : sans liveness, Running indéfiniment ; avec, redémarrée à +21 s (`demo.sh`)
+  - [x] III.4.2 Un démarrage lent : liveness seule, CrashLoopBackOff ; startup, prêtes à 66 s (`demo.sh`)
+  - [x] III.4.3 La mauvaise sonde : base arrêtée 150 s ; liveness /readyz sans startup, retour en 98 s au lieu de 5 (`demo.sh`)
+  - [x] Schémas `sondes.svg`, `demarrage.svg`, `piege.svg` (clair et sombre)
+  - [x] Labo complet : controlplane passé de 6 à 10 Go (saturé, contrôleurs en boucle) ; `make labo-complet-redimensionne`, annexe C.2
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.3 Ingress et exposition vers l'extérieur** (`application/ingress/`, v0.13.0, labo complet)
   - [x] Contrôleur Traefik confirmé : ingress-nginx archivé en mars 2026 ; Traefik 3.8 (charte 43.1.0), Gateway API v1.7.0 (`versions.env`, `traefik.sh`)
   - [x] III.3.1 Une adresse pour plusieurs applications : LoadBalancer, Ingress par nom et chemin, X-Forwarded-For = un nœud (`demo.sh`)
