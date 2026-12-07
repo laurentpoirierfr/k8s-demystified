@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 )
 
 // fauxStore : un catalogue en mémoire, et une base qui peut être « en panne ».
@@ -91,6 +92,26 @@ func TestAPI(t *testing.T) {
 				t.Fatalf("%s %s = %d %s ; attendu %d et %q", c.methode, c.chemin, code, corps, c.code, c.contient)
 			}
 		})
+	}
+}
+
+func TestPanne(t *testing.T) {
+	api, _, etat := nouvelleAPI(t)
+	if c, _ := appel(t, api.Routes(), "POST", "/panne", ""); c != http.StatusMethodNotAllowed && c != http.StatusNotFound {
+		t.Fatalf("sans PANNES_SIMULEES : POST /panne = %d, attendu 404 ou 405", c)
+	}
+	etat.PannesSimulees = true
+	srv := httptest.NewServer(api.Routes())
+	defer srv.Close()
+	client := &http.Client{Timeout: 200 * time.Millisecond}
+	r, err := client.Post(srv.URL+"/panne", "application/json", nil)
+	if err != nil || r.StatusCode != http.StatusAccepted {
+		t.Fatalf("POST /panne : %v, %v", r, err)
+	}
+	r.Body.Close()
+	if r, err := client.Get(srv.URL + "/healthz"); err == nil {
+		r.Body.Close()
+		t.Fatalf("après la panne, /healthz répond encore : %d", r.StatusCode)
 	}
 }
 
