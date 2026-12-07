@@ -1,0 +1,27 @@
+# La boutique en HTTPS : cert-manager fournit le certificat (page III.3.2).
+# kubectl apply -f https.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique
+  namespace: boutique
+  annotations:
+    # cert-manager lit l'annotation et demande le certificat à l'autorité
+    cert-manager.io/cluster-issuer: lab-ca-issuer
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - boutique.lab.internal
+      secretName: boutique-tls    # où cert-manager range clé et certificat
+  rules:
+    - host: boutique.lab.internal
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: boutique
+                port:
+                  number: 80

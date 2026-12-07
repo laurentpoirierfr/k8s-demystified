@@ -1,0 +1,23 @@
+Traefik v3.8.0, adresse 192.168.56.201
+
+== 1. Le certificat
+Certificate boutique-tls créé par cert-manager, prêt en 3 s
+  noms : ["boutique.lab.internal"]
+  autorité : ClusterIssuer/lab-ca-issuer
+  valable jusqu au : 2027-03-07T13:42:00Z
+  renouvelé à partir du : 2027-02-05T13:42:00Z
+Secret boutique-tls : kubernetes.io/tls, clés ca.crt tls.crt tls.key
+
+== 2. HTTPS vu du poste
+curl https://boutique.lab.internal/ avec l'autorité du labo :
+  {"pod":"boutique-6774965c76-w4wlp","service":"boutique","version":"0.2.0"}
+  certificat présenté : DNS:boutique.lab.internal issuer=CN=k8s-lab-ca
+le même, avec les seules autorités publiques :
+  curl échoue (code 60) : unable to get local issuer certificate
+la même adresse, sans dire le nom (pas de SNI) :
+  certificat présenté : subject=CN=TRAEFIK DEFAULT CERT
+
+== 3. HTTP redirigé vers HTTPS
+avant : http://boutique.lab.internal/ -> 200
+après : http://boutique.lab.internal/ -> 301 vers https://boutique.lab.internal/
+        https://boutique.lab.internal/ -> 200

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" aria-labelledby="titre">
+  <title id="titre">L'annotation de l'Ingress demande un certificat à cert-manager ; cert-manager le fait signer par l'autorité du labo et le range dans le Secret boutique-tls ; Traefik le présente aux clients qui demandent le nom boutique.lab.internal. Un client qui connaît l'autorité du labo l'accepte ; un client qui ne connaît que les autorités publiques le refuse ; un client qui ne donne pas de nom reçoit le certificat par défaut de Traefik</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .co{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.co{fill:#7c2d12;stroke:#fb923c}
+      .ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" class="b">Dans le cluster : le certificat se fabrique tout seul</text>
+  <rect x="20" y="40" width="180" height="58" rx="6" class="box"/>
+  <text x="110" y="62" text-anchor="middle" class="b">Ingress boutique</text>
+  <text x="110" y="82" text-anchor="middle" class="s">annotation, tls.secretName</text>
+  <line x1="200" y1="69" x2="228" y2="69" class="ln" marker-end="url(#f)"/>
+  <rect x="230" y="40" width="180" height="58" rx="6" class="acc"/>
+  <text x="320" y="62" text-anchor="middle" class="b">cert-manager</text>
+  <text x="320" y="82" text-anchor="middle" class="s">crée un Certificate</text>
+  <line x1="410" y1="69" x2="438" y2="69" class="ln" marker-end="url(#f)"/>
+  <rect x="440" y="40" width="180" height="58" rx="6" class="acc"/>
+  <text x="530" y="62" text-anchor="middle" class="b">autorité du labo</text>
+  <text x="530" y="82" text-anchor="middle" class="m">lab-ca-issuer</text>
+  <line x1="620" y1="69" x2="648" y2="69" class="ln" marker-end="url(#f)"/>
+  <rect x="650" y="40" width="190" height="58" rx="6" class="ok"/>
+  <text x="745" y="62" text-anchor="middle" class="b">Secret boutique-tls</text>
+  <text x="745" y="82" text-anchor="middle" class="s">90 jours, renouvelé à J-30</text>
+  <line x1="745" y1="98" x2="745" y2="128" class="ln" marker-end="url(#f)"/>
+  <rect x="650" y="130" width="190" height="44" rx="6" class="box"/>
+  <text x="745" y="157" text-anchor="middle" class="b">Traefik le présente</text>
+
+  <line x1="20" y1="194" x2="840" y2="194" class="sep"/>
+
+  <text x="20" y="220" class="b">Vu du client : ce que donne la même adresse</text>
+  <rect x="20" y="234" width="260" height="66" rx="6" class="ok"/>
+  <text x="32" y="256" class="b">connaît l'autorité du labo</text>
+  <text x="32" y="276" class="s">nom boutique.lab.internal :</text>
+  <text x="32" y="292" class="s">certificat accepté</text>
+  <rect x="300" y="234" width="260" height="66" rx="6" class="co"/>
+  <text x="312" y="256" class="b">autorités publiques seules</text>
+  <text x="312" y="276" class="s">même certificat : refusé,</text>
+  <text x="312" y="292" class="s">« unable to get local issuer »</text>
+  <rect x="580" y="234" width="260" height="66" rx="6" class="co"/>
+  <text x="592" y="256" class="b">ne dit pas de nom (pas de SNI)</text>
+  <text x="592" y="276" class="s">reçoit le certificat par défaut :</text>
+  <text x="592" y="292" class="m">TRAEFIK DEFAULT CERT</text>
+</svg>

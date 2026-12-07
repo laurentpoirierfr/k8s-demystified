@@ -56,6 +56,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.2.1 | [`content/docs/application/stockage/volume/demo.sh`](content/docs/application/stockage/volume/demo.sh) | labo complet : PostgreSQL sans volume, emptyDir, PVC ; conteneur redémarré, pod recréé sur un autre nœud |
 | III.2.2 | [`content/docs/application/stockage/pvc/demo.sh`](content/docs/application/stockage/pvc/demo.sh) | labo complet : provisionnement dynamique NFS, taille non imposée, reclaimPolicy Delete (archive) et Retain (récupération manuelle) |
 | III.2.3 | [`content/docs/application/stockage/statefulset/demo.sh`](content/docs/application/stockage/statefulset/demo.sh) | labo complet : StatefulSet et Service sans tête, création ordonnée, réclamations gardées, sauvegarde par CronJob |
+| III.3.1 | [`content/docs/application/ingress/controleur/demo.sh`](content/docs/application/ingress/controleur/demo.sh) | labo complet : Service LoadBalancer, Traefik et Ingress (nom, chemin), en-têtes X-Forwarded-* |
+| III.3.2 | [`content/docs/application/ingress/https/demo.sh`](content/docs/application/ingress/https/demo.sh) | labo complet : certificat cert-manager, client avec ou sans l'autorité du labo, sans SNI, redirection HTTP vers HTTPS |
+| III.3.3 | [`content/docs/application/ingress/gateway/demo.sh`](content/docs/application/ingress/gateway/demo.sh) | labo complet : Gateway API (GatewayClass, Gateway, HTTPRoute), route refusée, canari 90/10 |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
