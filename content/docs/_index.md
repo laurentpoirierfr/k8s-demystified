@@ -30,7 +30,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **III.2** [Le stockage : volumes, PV et PVC](application/stockage/)
 - **III.3** [Ingress et exposition vers l'extérieur](application/ingress/)
 - **III.4** [Health checks : liveness, readiness, startup](application/sondes/)
-- **III.5** Requests, limits et autoscaling
+- **III.5** [Requests, limits et autoscaling](application/ressources/)
 
 **[Partie IV — Exploiter au quotidien](exploitation/)**
 

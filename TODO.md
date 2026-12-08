@@ -78,11 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.5 Requests, limits et autoscaling** (`application/ressources/`) : réserver le processeur et la mémoire, et ajouter des pods quand la charge monte (HPA).
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
-
 - [ ] **III.6 Volumes et systèmes de fichiers en détail** (`application/volumes/`) : ce que voit un conteneur de ses fichiers, et d'où ils viennent.
   - [ ] Couches de l'image et couche d'écriture ; `readOnlyRootFilesystem`
   - [ ] Types de volumes : `emptyDir` (disque ou `medium: Memory`), `hostPath`, `configMap`, `secret`, `projected`, `downwardAPI`, PVC, éphémères génériques
@@ -172,6 +167,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.5 Requests, limits et autoscaling** (`application/ressources/`, v0.15.0, labo complet)
+  - [x] Boutique 0.4.0 : `GET /calcul` et `POST /memoire` (`PANNES_SIMULEES=oui`), image publiée
+  - [x] III.5.1 Réserver : allocatable et requests des nœuds, pod Pending (Insufficient cpu), 20 copies de 500m : 5 placées (`demo.sh`)
+  - [x] III.5.2 Plafonner : calcul ×10 sous 100m, OOMKilled (137) à 128 Mi, classes de QoS ; PostgreSQL BestEffort (`demo.sh`)
+  - [x] III.5.3 L'HPA : 2 → 10 copies sous la charge, retour à 2 après la fenêtre de stabilisation (`demo.sh`)
+  - [x] Schémas `requests.svg`, `limites.svg`, `hpa.svg` (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.4 Health checks : liveness, readiness, startup** (`application/sondes/`, v0.14.0, labo complet)
   - [x] Boutique 0.3.0 : panne simulée `POST /panne` (`PANNES_SIMULEES=oui`), image publiée
   - [x] III.4.1 Vivant ou bloqué : sans liveness, Running indéfiniment ; avec, redémarrée à +21 s (`demo.sh`)

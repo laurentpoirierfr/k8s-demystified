@@ -1,0 +1,25 @@
+# Des clients qui appellent GET /calcul sans arrêt, chacun à son rythme.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: charge
+  namespace: boutique
+spec:
+  replicas: 0                     # la démonstration choisit le nombre
+  selector:
+    matchLabels:
+      app: charge
+  template:
+    metadata:
+      labels:
+        app: charge
+    spec:
+      containers:
+        - name: charge
+          image: docker.io/curlimages/curl:8.17.0
+          command: ["sh", "-c"]
+          args:
+            - while true; do
+                curl -s -o /dev/null http://boutique/calcul?n=100000;
+                sleep 0.1;
+              done

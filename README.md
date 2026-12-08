@@ -62,6 +62,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.4.1 | [`content/docs/application/sondes/vie/demo.sh`](content/docs/application/sondes/vie/demo.sh) | labo complet : copie bloquée (POST /panne), sans puis avec sonde liveness |
 | III.4.2 | [`content/docs/application/sondes/demarrage/demo.sh`](content/docs/application/sondes/demarrage/demo.sh) | labo complet : démarrage de 60 s, liveness seule (CrashLoopBackOff) puis sonde startup |
 | III.4.3 | [`content/docs/application/sondes/piege/demo.sh`](content/docs/application/sondes/piege/demo.sh) | labo complet : base arrêtée 150 s, liveness sur /healthz ou sur /readyz, avec ou sans startup |
+| III.5.1 | [`content/docs/application/ressources/requests/demo.sh`](content/docs/application/ressources/requests/demo.sh) | labo complet : ce que les nœuds offrent et ont promis, pod Pending, 20 copies de 500m |
+| III.5.2 | [`content/docs/application/ressources/limits/demo.sh`](content/docs/application/ressources/limits/demo.sh) | labo complet : calcul sous trois limites de processeur, OOMKilled, classes de QoS |
+| III.5.3 | [`content/docs/application/ressources/hpa/demo.sh`](content/docs/application/ressources/hpa/demo.sh) | labo complet : HorizontalPodAutoscaler sous la charge de trois clients, puis sans |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

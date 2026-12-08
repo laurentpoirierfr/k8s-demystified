@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" role="img" aria-labelledby="titre">
+  <title id="titre">Deux limites, deux effets. En haut, le processeur : avec une limite de 100m, le noyau accorde au conteneur 10 millisecondes de calcul par période de 100 millisecondes, puis le met en attente jusqu'à la période suivante ; un calcul d'environ 270 millisecondes en prend 2 500 à 3 700. Le conteneur est ralenti, jamais tué. En bas, la mémoire : la boutique retient 30, 60, 90 puis 120 Mi ; au-delà de la limite de 128 Mi, le noyau tue le processus, OOMKilled, code 137, et le kubelet le redémarre avec une mémoire vide</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .run{fill:#0369a1}
+    .wait{fill:#f3f4f6;stroke:#9ca3af;stroke-width:1}
+    .mem{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .lim{stroke:#c2410c;stroke-width:1.6;stroke-dasharray:6 4}
+    .ln{fill:none;stroke:#374151;stroke-width:1.2}
+    .kot{fill:#c2410c}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .run{fill:#7dd3fc}.wait{fill:#374151;stroke:#6b7280}
+      .mem{fill:#0c4a6e;stroke:#7dd3fc}.ko{fill:#7c2d12;stroke:#fb923c}
+      .lim{stroke:#fb923c}.ln{stroke:#9ca3af}.kot{fill:#fb923c}
+    }
+  </style>
+
+  <text x="20" y="26" class="b">Processeur : limite de 100m, ralenti</text>
+  <text x="20" y="46" class="s">le noyau accorde 10 ms de calcul par période de 100 ms, puis fait attendre</text>
+  <!-- 6 périodes de 100 ms, 120 px chacune ; 10 ms = 12 px -->
+  <g>
+    <rect x="20" y="60" width="12" height="28" class="run"/><rect x="32" y="60" width="108" height="28" class="wait"/>
+    <rect x="140" y="60" width="12" height="28" class="run"/><rect x="152" y="60" width="108" height="28" class="wait"/>
+    <rect x="260" y="60" width="12" height="28" class="run"/><rect x="272" y="60" width="108" height="28" class="wait"/>
+    <rect x="380" y="60" width="12" height="28" class="run"/><rect x="392" y="60" width="108" height="28" class="wait"/>
+    <rect x="500" y="60" width="12" height="28" class="run"/><rect x="512" y="60" width="108" height="28" class="wait"/>
+    <rect x="620" y="60" width="12" height="28" class="run"/><rect x="632" y="60" width="108" height="28" class="wait"/>
+  </g>
+  <g class="s" text-anchor="middle">
+    <text x="20" y="104">0</text><text x="140" y="104">100 ms</text><text x="260" y="104">200 ms</text>
+    <text x="380" y="104">300 ms</text><text x="500" y="104">400 ms</text><text x="620" y="104">500 ms</text>
+    <text x="740" y="104">600 ms</text>
+  </g>
+  <rect x="760" y="62" width="12" height="10" class="run"/><text x="778" y="71" class="s">calcule</text>
+  <rect x="760" y="78" width="12" height="10" class="wait"/><text x="778" y="87" class="s">attend</text>
+  <text x="20" y="128" class="s">GET /calcul : environ 270 ms sous une limite de 1, de 2 500 à 3 700 ms sous 100m ; 0 redémarrage</text>
+
+  <text x="20" y="168" class="b">Mémoire : limite de 128 Mi, tué</text>
+  <text x="20" y="188" class="s">un appel à POST /memoire?mo=30 de plus à chaque ligne</text>
+  <!-- échelle : x = 20 + Mi × 4 ; 128 Mi à x = 532 -->
+  <line x1="532" y1="198" x2="532" y2="310" class="lim"/>
+  <text x="538" y="210" class="s kot">limite : 128 Mi</text>
+  <rect x="20" y="200" width="120" height="16" class="mem"/><text x="148" y="212" class="s">30 Mi</text>
+  <rect x="20" y="222" width="240" height="16" class="mem"/><text x="268" y="234" class="s">60 Mi</text>
+  <rect x="20" y="244" width="360" height="16" class="mem"/><text x="388" y="256" class="s">90 Mi</text>
+  <rect x="20" y="266" width="480" height="16" class="mem"/><text x="452" y="278" class="s">120 Mi</text>
+  <rect x="20" y="288" width="600" height="16" class="ko"/><text x="628" y="300" class="s">150 Mi : tué</text>
+  <text x="20" y="324" class="s">OOMKilled, code 137 (128 + 9 : SIGKILL) ; le kubelet relance le conteneur, sa mémoire repart de zéro</text>
+</svg>

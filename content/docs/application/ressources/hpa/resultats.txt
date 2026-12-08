@@ -1,0 +1,41 @@
+
+== Au repos
+  +  0 s  processeur    1 %  copies voulues  2, prêtes  2
+
+== 3 clients appellent GET /calcul sans arrêt
+  +  0 s  processeur    1 %  copies voulues  2, prêtes  2
+  + 16 s  processeur    1 %  copies voulues  2, prêtes  2
+  + 31 s  processeur  264 %  copies voulues  6, prêtes  2
+  + 46 s  processeur  293 %  copies voulues 10, prêtes  6
+  + 61 s  processeur  208 %  copies voulues 10, prêtes 10
+  + 76 s  processeur   77 %  copies voulues 10, prêtes 10
+  + 91 s  processeur   63 %  copies voulues 10, prêtes 10
+  +107 s  processeur   66 %  copies voulues 10, prêtes 10
+  +122 s  processeur   64 %  copies voulues 10, prêtes 10
+  +137 s  processeur   65 %  copies voulues 10, prêtes 10
+  +152 s  processeur   63 %  copies voulues 10, prêtes 10
+  +167 s  processeur   63 %  copies voulues 10, prêtes 10
+  +182 s  processeur   64 %  copies voulues 10, prêtes 10
+  +198 s  processeur   60 %  copies voulues 10, prêtes 10
+  +213 s  processeur   61 %  copies voulues 10, prêtes 10
+  +228 s  processeur   64 %  copies voulues 10, prêtes 10
+
+== Les clients s'arrêtent
+  +  0 s  processeur   66 %  copies voulues 10, prêtes 10
+  + 16 s  processeur   60 %  copies voulues 10, prêtes 10
+  + 31 s  processeur   66 %  copies voulues 10, prêtes 10
+  + 46 s  processeur   64 %  copies voulues 10, prêtes 10
+  + 61 s  processeur   10 %  copies voulues 10, prêtes 10
+  + 76 s  processeur    1 %  copies voulues 10, prêtes 10
+  + 91 s  processeur    1 %  copies voulues 10, prêtes 10
+  +107 s  processeur    1 %  copies voulues  2, prêtes  2
+  +122 s  processeur    1 %  copies voulues  2, prêtes  2
+  +137 s  processeur    1 %  copies voulues  2, prêtes  2
+  +152 s  processeur    1 %  copies voulues  2, prêtes  2
+  +167 s  processeur    1 %  copies voulues  2, prêtes  2
+les décisions de l'HPA (événements) :
+  - New size: 6; reason: cpu resource utilization (percentage of request)
+    above target
+  - New size: 10; reason: cpu resource utilization (percentage of request)
+    above target
+  - New size: 2; reason: All metrics below target
