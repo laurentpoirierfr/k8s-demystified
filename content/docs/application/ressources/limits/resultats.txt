@@ -1,0 +1,20 @@
+
+== A. Processeur : GET /calcul?n=1000000, trois appels par limite
+  limite 1     : 269 ms 246 ms 312 ms
+  limite 200m  : 1411 ms 1537 ms 1602 ms
+  limite 100m  : 3691 ms 2598 ms 2500 ms
+  la copie a-t-elle redémarré ? 0 redémarrage
+
+== B. Mémoire : limite de 128Mi, 30 Mi de plus à chaque appel
+  appel 1 : {"pod":"boutique-7b9f5768c5-2s7lr","retenu_mo":30}
+  appel 2 : {"pod":"boutique-7b9f5768c5-2s7lr","retenu_mo":60}
+  appel 3 : {"pod":"boutique-7b9f5768c5-2s7lr","retenu_mo":90}
+  appel 4 : {"pod":"boutique-7b9f5768c5-2s7lr","retenu_mo":120}
+  appel 5 : (pas de réponse)
+  boutique-7b9f5768c5-2s7lr : 1 redémarrage, arrêt : OOMKilled, code 137
+  après le redémarrage : {"pod":"boutique-7b9f5768c5-2s7lr","retenu_mo":30}
+
+== C. Les classes de QoS
+  requests 100m/64Mi, limits 1/128Mi : Burstable
+  requests = limits (200m/128Mi)     : Guaranteed
+  postgres, ni requests ni limits     : BestEffort

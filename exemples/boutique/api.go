@@ -2,11 +2,13 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"log/slog"
 	"net/http"
 	"strconv"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -21,9 +23,13 @@ type Etat struct {
 	arret   atomic.Bool // SIGTERM reçu : ne plus recevoir de trafic (readiness)
 	bloque  atomic.Bool // panne simulée : plus aucune requête ne reçoit de réponse
 
-	// PannesSimulees ouvre la route POST /panne (PANNES_SIMULEES=oui), pour
-	// démontrer la sonde liveness. Jamais en production.
+	// PannesSimulees ouvre les routes de démonstration (PANNES_SIMULEES=oui) :
+	// POST /panne (sonde liveness), GET /calcul et POST /memoire (requests,
+	// limits, autoscaling). Jamais en production.
 	PannesSimulees bool
+
+	mu     sync.Mutex
+	retenu [][]byte // mémoire retenue par POST /memoire
 }
 
 // API regroupe les dépendances des handlers HTTP.
@@ -69,6 +75,8 @@ func (a *API) Routes() http.Handler {
 	mux.Handle("GET /metrics", promhttp.HandlerFor(a.reg, promhttp.HandlerOpts{}))
 	if a.etat.PannesSimulees {
 		mux.HandleFunc("POST /panne", a.panne)
+		mux.HandleFunc("GET /calcul", a.calcul)
+		mux.HandleFunc("POST /memoire", a.memoire)
 	}
 	return a.bloquable(mux)
 }
@@ -161,6 +169,55 @@ func (a *API) commander(w http.ResponseWriter, r *http.Request) {
 		a.cmdes.Inc()
 		ecrire(w, http.StatusCreated, c)
 	}
+}
+
+// calcul simule une requête coûteuse en processeur : n tours de SHA-256
+// (100 000 par défaut, au plus 100 millions), une quantité de travail fixe.
+// Sous une limite de processeur, le même travail prend plus de temps.
+func (a *API) calcul(w http.ResponseWriter, r *http.Request) {
+	n := 100_000
+	if v := r.URL.Query().Get("n"); v != "" {
+		var err error
+		if n, err = strconv.Atoi(v); err != nil || n < 1 || n > 100_000_000 {
+			ecrireErreur(w, http.StatusBadRequest, "n : un entier de 1 à 100000000")
+			return
+		}
+	}
+	debut := time.Now()
+	h := sha256.Sum256([]byte(a.pod))
+	for range n {
+		h = sha256.Sum256(h[:])
+	}
+	ecrire(w, http.StatusOK, map[string]any{
+		"pod": a.pod, "tours": n, "duree_ms": time.Since(debut).Milliseconds(),
+		"empreinte": strconv.FormatUint(uint64(h[0])<<8|uint64(h[1]), 16),
+	})
+}
+
+// memoire retient mo Mio de plus (10 par défaut, au plus 1024 par appel),
+// écrits pour qu'ils comptent vraiment, et dit le total retenu.
+func (a *API) memoire(w http.ResponseWriter, r *http.Request) {
+	mo := 10
+	if v := r.URL.Query().Get("mo"); v != "" {
+		var err error
+		if mo, err = strconv.Atoi(v); err != nil || mo < 1 || mo > 1024 {
+			ecrireErreur(w, http.StatusBadRequest, "mo : un entier de 1 à 1024")
+			return
+		}
+	}
+	b := make([]byte, mo<<20)
+	for i := range b {
+		b[i] = byte(i)
+	}
+	a.etat.mu.Lock()
+	a.etat.retenu = append(a.etat.retenu, b)
+	total := 0
+	for _, x := range a.etat.retenu {
+		total += len(x) >> 20
+	}
+	a.etat.mu.Unlock()
+	a.log.Warn("mémoire retenue", "mo", total)
+	ecrire(w, http.StatusOK, map[string]any{"pod": a.pod, "retenu_mo": total})
 }
 
 // healthz (liveness et startup) : le processus est-il en état de servir ?

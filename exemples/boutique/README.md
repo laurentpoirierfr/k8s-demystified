@@ -13,6 +13,8 @@ chapitre s'appuie sur l'un de ses comportements.
 | `GET /readyz` | sonde readiness : prête, base joignable, pas en cours d'arrêt | III.4 |
 | `GET /metrics` | métriques Prometheus | IV.3 |
 | `POST /panne` | panne simulée : plus aucune requête ne reçoit de réponse ; seulement avec `PANNES_SIMULEES=oui` | III.4 sonde liveness |
+| `GET /calcul?n=100000` | calcul simulé : `n` tours de SHA-256, durée mesurée ; seulement avec `PANNES_SIMULEES=oui` | III.5 limite de processeur, autoscaling |
+| `POST /memoire?mo=10` | retient `mo` Mio de plus, jusqu'à l'arrêt ; seulement avec `PANNES_SIMULEES=oui` | III.5 limite de mémoire, OOMKilled |
 
 ## Configuration (variables d'environnement)
 
@@ -25,7 +27,7 @@ chapitre s'appuie sur l'un de ses comportements.
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARN`, `ERROR` ; journal JSON sur la sortie standard | IV.3 |
 | `DELAI_ARRET` | `5s` | après SIGTERM, temps pendant lequel l'API se dit « pas prête » avant de s'arrêter | II.4 |
 | `DEMARRAGE_LENT` | `0` | démarrage lent simulé | III.4 sonde startup |
-| `PANNES_SIMULEES` | — | `oui` ouvre `POST /panne` ; jamais en production | III.4 sonde liveness |
+| `PANNES_SIMULEES` | — | `oui` ouvre `POST /panne`, `GET /calcul` et `POST /memoire` ; jamais en production | III.4, III.5 |
 
 ## Comportements utiles au livre
 

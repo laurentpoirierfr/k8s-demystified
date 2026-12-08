@@ -1,0 +1,23 @@
+# Ajouter des copies de la boutique quand son processeur chauffe.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  scaleTargetRef:                 # ce qu'il fait grandir
+    apiVersion: apps/v1
+    kind: Deployment
+    name: boutique
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization       # en pourcentage de la request
+          averageUtilization: 50  # 50 % de 100m : 50m par copie, en moyenne
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 60   # 300 s par défaut ; raccourci ici

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Le planificateur range les copies d'après leurs requests, comme des boîtes dans des étagères. controlplane offre 4 processeurs, dont environ 2,3 déjà réservés : il reçoit 3 copies de 500m, et il lui reste 220m. node01 offre 2 processeurs, dont 1,58 réservés : il ne reste que 420m, aucune copie de 500m n'y entre. node02 offre 2 processeurs, dont 0,95 réservés : il reçoit 2 copies. Les 15 autres copies restent Pending, alors que chacune consomme environ 1m</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .cadre{fill:none;stroke:#374151;stroke-width:1.2}
+    .deja{fill:#e5e7eb;stroke:#9ca3af;stroke-width:1}
+    .bq{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .cadre{stroke:#9ca3af}.deja{fill:#374151;stroke:#6b7280}
+      .bq{fill:#0c4a6e;stroke:#7dd3fc}.att{fill:#78350f;stroke:#fbbf24}
+    }
+  </style>
+  <!-- échelle : 1 processeur = 120 px -->
+  <text x="20" y="24" class="b">Le planificateur compte les requests (processeur), pas la consommation</text>
+
+  <text x="20" y="66" class="b">controlplane</text>
+  <text x="20" y="84" class="s">4 processeurs</text>
+  <rect x="130" y="52" width="480" height="36" class="cadre"/>
+  <rect x="130" y="52" width="274" height="36" class="deja"/>
+  <text x="140" y="75" class="s">déjà réservé</text>
+  <rect x="404" y="52" width="60" height="36" class="bq"/>
+  <rect x="464" y="52" width="60" height="36" class="bq"/>
+  <rect x="524" y="52" width="60" height="36" class="bq"/>
+  <text x="620" y="75" class="s">3 copies ; reste 220m</text>
+
+  <text x="20" y="126" class="b">node01</text>
+  <text x="20" y="144" class="s">2 processeurs</text>
+  <rect x="130" y="112" width="240" height="36" class="cadre"/>
+  <rect x="130" y="112" width="190" height="36" class="deja"/>
+  <text x="140" y="135" class="s">déjà réservé : 1580m</text>
+  <text x="380" y="135" class="s">reste 420m : aucune copie de 500m n'entre</text>
+
+  <text x="20" y="186" class="b">node02</text>
+  <text x="20" y="204" class="s">2 processeurs</text>
+  <rect x="130" y="172" width="240" height="36" class="cadre"/>
+  <rect x="130" y="172" width="114" height="36" class="deja"/>
+  <text x="136" y="195" class="s">950m</text>
+  <rect x="244" y="172" width="60" height="36" class="bq"/>
+  <rect x="304" y="172" width="60" height="36" class="bq"/>
+  <text x="380" y="195" class="s">2 copies ; reste 50m</text>
+
+  <text x="20" y="250" class="b">Pending</text>
+  <g>
+    <rect x="130" y="236" width="28" height="24" class="att"/><rect x="162" y="236" width="28" height="24" class="att"/>
+    <rect x="194" y="236" width="28" height="24" class="att"/><rect x="226" y="236" width="28" height="24" class="att"/>
+    <rect x="258" y="236" width="28" height="24" class="att"/><rect x="290" y="236" width="28" height="24" class="att"/>
+    <rect x="322" y="236" width="28" height="24" class="att"/><rect x="354" y="236" width="28" height="24" class="att"/>
+    <rect x="386" y="236" width="28" height="24" class="att"/><rect x="418" y="236" width="28" height="24" class="att"/>
+    <rect x="450" y="236" width="28" height="24" class="att"/><rect x="482" y="236" width="28" height="24" class="att"/>
+    <rect x="514" y="236" width="28" height="24" class="att"/><rect x="546" y="236" width="28" height="24" class="att"/>
+    <rect x="578" y="236" width="28" height="24" class="att"/>
+  </g>
+  <text x="620" y="253" class="s">15 copies sans place</text>
+
+  <rect x="130" y="276" width="14" height="10" class="bq"/><text x="150" y="285" class="s">une copie de la boutique : 500m réservés, environ 1m consommé</text>
+</svg>

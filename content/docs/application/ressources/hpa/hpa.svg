@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">L'HPA de la boutique, mesuré toutes les 15 secondes. À 0 seconde, trois clients appellent GET /calcul sans arrêt. L'utilisation du processeur, en pourcentage de la request, bondit à 264 puis 293 % ; l'HPA passe de 2 à 6 copies voulues, puis à 10, son maximum, prêtes à 61 secondes. L'utilisation retombe autour de 63 %, au-dessus de la cible de 50 %, mais le maximum est atteint. À 243 secondes, les clients s'arrêtent ; la mesure retombe une minute plus tard, et les copies reviennent à 2 vers 350 secondes, après la fenêtre de stabilisation de 60 secondes</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .gr{stroke:#e5e7eb;stroke-width:1}
+    .cop{fill:none;stroke:#0369a1;stroke-width:2.5}
+    .cpu{fill:none;stroke:#c2410c;stroke-width:1.8;stroke-dasharray:5 3}
+    .cib{stroke:#c2410c;stroke-width:1;stroke-dasharray:2 4}
+    .zone{fill:#fef3c7;opacity:.6}
+    .ln{stroke:#374151;stroke-width:1.2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}.gr{stroke:#374151}
+      .cop{stroke:#7dd3fc}.cpu,.cib{stroke:#fb923c}.zone{fill:#78350f;opacity:.45}
+      .ln{stroke:#9ca3af}
+    }
+  </style>
+  <rect x="70" y="50" width="417" height="200" class="zone"/>
+  <text x="200" y="80" class="s">3 clients appellent GET /calcul</text>
+  <line x1="70" y1="250" x2="790" y2="250" class="gr"/><text x="62" y="254" class="s" text-anchor="end">0</text><text x="798" y="254" class="s">0 %</text>
+  <line x1="70" y1="210" x2="790" y2="210" class="gr"/><text x="62" y="214" class="s" text-anchor="end">2</text><text x="798" y="214" class="s">60 %</text>
+  <line x1="70" y1="170" x2="790" y2="170" class="gr"/><text x="62" y="174" class="s" text-anchor="end">4</text><text x="798" y="174" class="s">120 %</text>
+  <line x1="70" y1="130" x2="790" y2="130" class="gr"/><text x="62" y="134" class="s" text-anchor="end">6</text><text x="798" y="134" class="s">180 %</text>
+  <line x1="70" y1="90" x2="790" y2="90" class="gr"/><text x="62" y="94" class="s" text-anchor="end">8</text><text x="798" y="94" class="s">240 %</text>
+  <line x1="70" y1="50" x2="790" y2="50" class="gr"/><text x="62" y="54" class="s" text-anchor="end">10</text><text x="798" y="54" class="s">300 %</text>
+  <line x1="70" y1="217" x2="790" y2="217" class="cib"/>
+  <text x="584" y="232" class="s">cible : 50 %</text>
+  <path d="M70,210 H97 V210 H123 V210 H149 V130 H175 V50 H200 V50 H226 V50 H253 V50 H279 V50 H305 V50 H331 V50 H356 V50 H382 V50 H409 V50 H435 V50 H461 V50 H487 V50 H514 V50 H540 V50 H565 V50 H591 V50 H617 V50 H643 V50 H670 V210 H696 V210 H721 V210 H747 V210 H773 V210" class="cop"/>
+  <path d="M70,249 L97,249 L123,74 L149,55 L175,111 L200,199 L226,208 L253,206 L279,207 L305,207 L331,208 L356,208 L382,207 L409,210 L435,209 L461,207 L487,206 L514,210 L540,206 L565,207 L591,243 L617,249 L643,249 L670,249 L696,249 L721,249 L747,249 L773,249" class="cpu"/>
+  <line x1="70" y1="250" x2="790" y2="250" class="ln"/>
+  <text x="70" y="268" class="s" text-anchor="middle">0 s</text>
+  <text x="173" y="268" class="s" text-anchor="middle">60 s</text>
+  <text x="276" y="268" class="s" text-anchor="middle">120 s</text>
+  <text x="379" y="268" class="s" text-anchor="middle">180 s</text>
+  <text x="481" y="268" class="s" text-anchor="middle">240 s</text>
+  <text x="584" y="268" class="s" text-anchor="middle">300 s</text>
+  <text x="687" y="268" class="s" text-anchor="middle">360 s</text>
+  <text x="790" y="268" class="s" text-anchor="middle">420 s</text>
+  <text x="20" y="30" class="b">copies prêtes</text>
+  <text x="840" y="30" class="b" text-anchor="end">processeur, % de la request</text>
+  <line x1="70" y1="300" x2="100" y2="300" class="cop"/><text x="108" y="304" class="s">copies prêtes (échelle de gauche)</text>
+  <line x1="380" y1="300" x2="410" y2="300" class="cpu"/><text x="418" y="304" class="s">utilisation moyenne vue par l'HPA (échelle de droite)</text>
+</svg>

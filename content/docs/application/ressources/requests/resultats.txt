@@ -1,0 +1,32 @@
+
+== 1. Ce que les nœuds offrent, et ce qui est déjà réservé (requests)
+  NOEUD         OFFERT      PROCESSEUR    MEMOIRE
+  controlplane  4c 9.6Gi    2380m (59%)   2854Mi (28%)
+  node01        2c 5.7Gi    1580m (79%)   2944Mi (50%)
+  node02        2c 3.7Gi    950m (47%)    1204Mi (31%)
+
+== 2. La boutique : 2 copies, 100m et 64Mi réservés chacune
+  POD                         QOS         NOEUD
+  boutique-7b9f5768c5-drqx6   Burstable   node01
+  boutique-7b9f5768c5-kxjwh   Burstable   controlplane
+  postgres : QoS BestEffort (aucune request, aucune limit)
+  consommation au repos (kubectl top) :
+    boutique-7b9f5768c5-drqx6 : processeur 1m, mémoire 6Mi
+    boutique-7b9f5768c5-kxjwh : processeur 1m, mémoire 6Mi
+
+== 3. Une copie qui demande 4 processeurs
+  gourmande : Pending
+    0/3 nodes are available: 3 Insufficient cpu. preemption: 0/3 nodes are
+    available: 1 No preemption victims found for incoming pod, 2 Preemption
+    is not helpful for scheduling.
+
+== 4. 20 copies qui réservent 500m chacune, sans rien faire
+  Pending : 15
+  Running : 5
+  copies placées, par nœud :
+    controlplane : 3
+    node02 : 2
+  NOEUD         OFFERT      PROCESSEUR    MEMOIRE
+  controlplane  4c 9.6Gi    3780m (94%)   2950Mi (29%)
+  node01        2c 5.7Gi    1580m (79%)   2944Mi (50%)
+  node02        2c 3.7Gi    1950m (97%)   1332Mi (34%)
