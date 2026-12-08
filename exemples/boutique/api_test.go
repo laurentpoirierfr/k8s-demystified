@@ -115,6 +115,25 @@ func TestPanne(t *testing.T) {
 	}
 }
 
+func TestCalculEtMemoire(t *testing.T) {
+	api, _, etat := nouvelleAPI(t)
+	if c, _ := appel(t, api.Routes(), "GET", "/calcul", ""); c == http.StatusOK {
+		t.Fatal("sans PANNES_SIMULEES : GET /calcul répond 200")
+	}
+	etat.PannesSimulees = true
+	h := api.Routes()
+	if c, corps := appel(t, h, "GET", "/calcul?n=1000", ""); c != http.StatusOK || !strings.Contains(corps, `"tours":1000`) {
+		t.Fatalf("GET /calcul?n=1000 : %d %s", c, corps)
+	}
+	if c, _ := appel(t, h, "GET", "/calcul?n=0", ""); c != http.StatusBadRequest {
+		t.Fatalf("GET /calcul?n=0 : %d, attendu 400", c)
+	}
+	appel(t, h, "POST", "/memoire?mo=2", "")
+	if c, corps := appel(t, h, "POST", "/memoire?mo=3", ""); c != http.StatusOK || !strings.Contains(corps, `"retenu_mo":5`) {
+		t.Fatalf("POST /memoire : %d %s", c, corps)
+	}
+}
+
 func TestSondes(t *testing.T) {
 	api, store, etat := nouvelleAPI(t)
 	h := api.Routes()
