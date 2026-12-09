@@ -80,10 +80,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
-- [ ] **IV.1 kubectl, les commandes indispensables** (`exploitation/kubectl/`) : lire, filtrer, modifier et suivre les ressources du cluster.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **IV.2 Débugger un pod qui ne démarre pas** (`exploitation/debug/`) : CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled : lire les symptômes et trouver la cause.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -152,6 +148,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **IV.1 kubectl, les commandes indispensables** (`exploitation/kubectl/`, v0.18.0, labo complet)
+  - [x] IV.1.1 Lire : get, -l, --field-selector, custom-columns-file, --sort-by, jsonpath, describe, events, explain ; piège du tableau découpé par awk ; <invalid> ago (horloges) (`demo.sh`)
+  - [x] IV.1.2 Modifier : scale puis apply (écrasé en silence, diff l'annonce) ; apply --server-side, conflit, managedFields, --force-conflicts ; patch stratégique ou merge ; rollout undo (`demo.sh`)
+  - [x] IV.1.3 Suivre : get -w --output-watch-events (34 événements, 21 s), wait, logs -l --prefix, kubeconfig et contextes sur une copie (`demo.sh`)
+  - [x] Schémas `lire.svg`, `proprietaires.svg`, `kubeconfig.svg` (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.7 Traefik en détail** (`application/traefik/`, v0.17.0, labo complet)
   - [x] III.7.1 Routes et middlewares : IngressRoute, headers, basicAuth (401), rateLimit (5 × 200, 15 × 429), priorités, API par port-forward (`demo.sh`)
   - [x] III.7.2 L'adresse du client : externalTrafficPolicy Cluster (Traefik voit un nœud, 403) puis Local (le poste, 200) ; annonce MetalLB ; Traefik remis comme au III.3 (`demo.sh`)

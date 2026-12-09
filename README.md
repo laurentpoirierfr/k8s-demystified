@@ -71,6 +71,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.7.1 | [`content/docs/application/traefik/routes/demo.sh`](content/docs/application/traefik/routes/demo.sh) | labo complet : IngressRoute, en-têtes, basicAuth, rateLimit (429), API de Traefik |
 | III.7.2 | [`content/docs/application/traefik/client/demo.sh`](content/docs/application/traefik/client/demo.sh) | labo complet : externalTrafficPolicy Cluster puis Local, X-Forwarded-For, ipAllowList |
 | III.7.3 | [`content/docs/application/traefik/mtls/demo.sh`](content/docs/application/traefik/mtls/demo.sh) | labo complet : TLS mutuel, certificat client de cert-manager, refus sans certificat ou d'une autre autorité |
+| IV.1.1 | [`content/docs/exploitation/kubectl/lire/demo.sh`](content/docs/exploitation/kubectl/lire/demo.sh) | labo complet : get, filtres, custom-columns, jsonpath, describe, events, explain ; le piège du tableau découpé |
+| IV.1.2 | [`content/docs/exploitation/kubectl/modifier/demo.sh`](content/docs/exploitation/kubectl/modifier/demo.sh) | labo complet : scale puis apply, apply côté serveur et conflit, patch stratégique ou merge, rollout undo |
+| IV.1.3 | [`content/docs/exploitation/kubectl/suivre/demo.sh`](content/docs/exploitation/kubectl/suivre/demo.sh) | labo complet : get -w pendant un déploiement, wait, logs -l --prefix, contextes du kubeconfig |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
