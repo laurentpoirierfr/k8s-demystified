@@ -1,0 +1,38 @@
+
+== 1. emptyDir en mémoire, limite de 64Mi
+    /cache : tmpfs, 64.0M
+  écrire 30 Mi dans /cache :
+    31457280 bytes (30.0MB) copied, 0.033323 seconds, 900.3MB/s
+  0 redémarrage, dernier arrêt : aucun
+  écrire 50 Mi de plus (80 Mi au total) :
+  1 redémarrage, dernier arrêt : OOMKilled
+  après le redémarrage, /cache contient :
+    31457280 a
+    33386496 b
+
+== 2. Un volume projeté
+  ls /etc/boutique :
+    bandeau.txt etiquettes jeton limite-memoire password pod
+  pod :
+    projete
+  etiquettes :
+    app="projete"
+    equipe="catalogue"
+  limite-memoire :
+    32
+  bandeau.txt :
+    Soldes d'hiver, -20 % sur les moulins
+  jeton : 1128 octets
+  variable NOEUD : controlplane
+  derrière les fichiers, des liens :
+    ..data -> ..2026_12_09_17_30_32.516464244
+    pod -> ..data/pod
+
+== 3. hostPath : /etc du nœud
+  le pod tourne sur : controlplane
+  /noeud/etc/hostname : controlplane
+  /noeud/etc/kubernetes :
+    admin.conf audit controller-manager.conf kube-apiserver.yaml.pre-kms
+    kubeadm-config.yaml kubelet.conf manifests pki scheduler.conf
+    super-admin.conf
+  admin.conf, les clés d'administrateur du cluster : 5641 octets, lisibles

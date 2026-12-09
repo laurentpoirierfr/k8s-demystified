@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Ce que voit un conteneur de ses fichiers. En bas, les couches de l'image, en lecture seule, partagées par tous les conteneurs de la même image. Au-dessus, la couche d'écriture, propre au conteneur, qui disparaît à son redémarrage ; readOnlyRootFilesystem la ferme. Overlay superpose ces couches en une seule racine. Les volumes se montent par-dessus, à un chemin donné : un emptyDir sur /tmp, une réclamation sur /var/lib/postgresql ; ils vivent au moins aussi longtemps que le pod</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .img{fill:#f3f4f6;stroke:#6b7280;stroke-width:1.2}
+    .ecr{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .vol{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .vue{fill:#fff;stroke:#374151;stroke-width:1.4}
+    .ln{fill:none;stroke:#374151;stroke-width:1.2}
+    .ferme{stroke:#c2410c;stroke-width:2}
+    .kot{fill:#c2410c}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .img{fill:#374151;stroke:#9ca3af}.ecr{fill:#78350f;stroke:#fbbf24}
+      .vol{fill:#0c4a6e;stroke:#7dd3fc}.vue{fill:#1f2937;stroke:#9ca3af}
+      .ln{stroke:#9ca3af}.ferme{stroke:#fb923c}.kot{fill:#fb923c}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" class="b">La racine du conteneur (overlay)</text>
+  <rect x="20" y="40" width="360" height="44" rx="4" class="vue"/>
+  <text x="34" y="67" class="m">/  /etc  /usr  /tmp  /var/lib/postgresql …</text>
+
+  <rect x="20" y="112" width="360" height="40" rx="4" class="ecr"/>
+  <text x="34" y="131" class="b">couche d'écriture</text>
+  <text x="34" y="146" class="s">propre au conteneur ; perdue à son redémarrage</text>
+  <rect x="16" y="108" width="368" height="48" rx="6" class="ferme" fill="none" stroke-dasharray="6 4"/>
+  <text x="392" y="129" class="s kot">readOnlyRootFilesystem :</text><text x="392" y="145" class="s kot">fermée, plus rien ne s'y écrit</text>
+
+  <rect x="20" y="164" width="360" height="30" rx="4" class="img"/>
+  <text x="34" y="184" class="s">couche de l'image : la boutique, ou postgres</text>
+  <rect x="20" y="198" width="360" height="30" rx="4" class="img"/>
+  <text x="34" y="218" class="s">couche de l'image : bibliothèques</text>
+  <rect x="20" y="232" width="360" height="30" rx="4" class="img"/>
+  <text x="34" y="252" class="s">couche de l'image : système de base (alpine, distroless…)</text>
+  <text x="20" y="282" class="s">les couches de l'image : lecture seule, partagées par tous les conteneurs de cette image</text>
+  <line x1="200" y1="106" x2="200" y2="86" class="ln" marker-end="url(#f)"/>
+
+  <text x="600" y="24" class="b">Les volumes, montés par-dessus</text>
+  <rect x="600" y="40" width="240" height="52" rx="4" class="vol"/>
+  <text x="612" y="62" class="m">/tmp</text>
+  <text x="612" y="80" class="s">emptyDir : vit avec le pod</text>
+  <rect x="600" y="104" width="240" height="52" rx="4" class="vol"/>
+  <text x="612" y="126" class="m">/var/lib/postgresql</text>
+  <text x="612" y="144" class="s">réclamation : survit au pod</text>
+  <path d="M598,62 C500,62 460,58 384,58" class="ln" marker-end="url(#f)"/>
+  <path d="M598,118 C560,118 520,70 384,66" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="314" class="s">Un chemin monté cache ce que l'image avait à cet endroit ; il s'écrit même quand la racine est fermée.</text>
+</svg>

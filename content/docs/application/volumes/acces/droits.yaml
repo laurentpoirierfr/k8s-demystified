@@ -1,0 +1,61 @@
+# Lire un Secret monté, sous l'utilisateur 1000 : sans, puis avec fsGroup.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sans-groupe
+  namespace: boutique
+spec:
+  securityContext:
+    runAsUser: 1000               # pas root
+    runAsGroup: 1000              # ni le groupe root
+  containers:
+    - name: shell
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: secret
+          mountPath: /secret
+  volumes:
+    - name: secret
+      secret:
+        secretName: postgres
+        defaultMode: 0440         # lecture : propriétaire et groupe
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: avec-groupe
+  namespace: boutique
+spec:
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 2000                 # les volumes appartiennent au groupe 2000
+  containers:
+    - name: shell
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: secret
+          mountPath: /secret
+        - name: nfs
+          mountPath: /nfs
+  volumes:
+    - name: secret
+      secret:
+        secretName: postgres
+        defaultMode: 0440
+    - name: nfs
+      persistentVolumeClaim:
+        claimName: partage
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: partage
+  namespace: boutique
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Mi

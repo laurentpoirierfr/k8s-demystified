@@ -1,0 +1,22 @@
+# Un emptyDir en mémoire (tmpfs) : rapide, effacé avec le pod, et compté
+# dans la mémoire du conteneur qui l'écrit.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: memoire
+  namespace: boutique
+spec:
+  containers:
+    - name: shell
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      resources:
+        limits:
+          memory: 64Mi
+      volumeMounts:
+        - name: cache
+          mountPath: /cache
+  volumes:
+    - name: cache
+      emptyDir:
+        medium: Memory          # en mémoire, pas sur le disque du nœud

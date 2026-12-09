@@ -1,0 +1,22 @@
+# Deux réclamations NFS : ReadWriteOnce, et ReadWriteOncePod.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: une-fois
+  namespace: boutique
+spec:
+  accessModes: [ReadWriteOnce]      # un nœud à la fois… en principe
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: un-pod
+  namespace: boutique
+spec:
+  accessModes: [ReadWriteOncePod]   # un seul pod, vérifié par le planificateur
+  resources:
+    requests:
+      storage: 100Mi

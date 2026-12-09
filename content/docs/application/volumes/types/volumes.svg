@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Les volumes du pod, rangés par durée de vie et par lieu. La couche d'écriture du conteneur vit avec le conteneur. emptyDir sur le disque du nœud, ou en mémoire, vit avec le pod. configMap, secret, projected et downwardAPI viennent de l'API de Kubernetes et sont recopiés par le kubelet, en lecture seule. La réclamation (PVC) vit au-delà du pod, sur un stockage hors du nœud. hostPath est le disque du nœud lui-même : il survit au pod, mais seulement sur ce nœud, et donne accès aux fichiers du nœud</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .c{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .p{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .a{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.2}
+    .d{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .h{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .gr{stroke:#d1d5db;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .c{fill:#78350f;stroke:#fbbf24}.p{fill:#0c4a6e;stroke:#7dd3fc}
+      .a{fill:#3b0764;stroke:#c4b5fd}.d{fill:#14532d;stroke:#4ade80}
+      .h{fill:#7c2d12;stroke:#fb923c}.gr{stroke:#4b5563}
+    }
+  </style>
+  <text x="20" y="24" class="b">Volume</text>
+  <text x="250" y="24" class="b">Les données vivent…</text>
+  <text x="560" y="24" class="b">… et durent</text>
+
+  <rect x="20" y="40" width="210" height="40" rx="5" class="c"/>
+  <text x="32" y="65" class="s">couche d'écriture</text>
+  <text x="250" y="65" class="s">sur le disque du nœud</text>
+  <text x="560" y="65" class="s">le temps du conteneur</text>
+  <line x1="20" y1="90" x2="840" y2="90" class="gr"/>
+
+  <rect x="20" y="100" width="210" height="40" rx="5" class="p"/>
+  <text x="32" y="125" class="m">emptyDir</text>
+  <text x="250" y="117" class="s">sur le disque du nœud ;</text>
+  <text x="250" y="133" class="s">en mémoire avec medium: Memory (comptée)</text>
+  <text x="560" y="125" class="s">le temps du pod, redémarrages compris</text>
+  <line x1="20" y1="150" x2="840" y2="150" class="gr"/>
+
+  <rect x="20" y="160" width="210" height="40" rx="5" class="a"/>
+  <text x="32" y="177" class="m">configMap  secret</text>
+  <text x="32" y="193" class="m">projected  downwardAPI</text>
+  <text x="250" y="177" class="s">dans l'API de Kubernetes ;</text>
+  <text x="250" y="193" class="s">recopiées par le kubelet, en lecture seule</text>
+  <text x="560" y="185" class="s">tant que l'objet existe ; mises à jour (III.1)</text>
+  <line x1="20" y1="210" x2="840" y2="210" class="gr"/>
+
+  <rect x="20" y="220" width="210" height="40" rx="5" class="d"/>
+  <text x="32" y="245" class="m">persistentVolumeClaim</text>
+  <text x="250" y="245" class="s">hors du nœud (NFS, disque du cloud…)</text>
+  <text x="560" y="245" class="s">au-delà du pod, selon la classe (III.2)</text>
+  <line x1="20" y1="270" x2="840" y2="270" class="gr"/>
+
+  <rect x="20" y="280" width="210" height="40" rx="5" class="h"/>
+  <text x="32" y="305" class="m">hostPath</text>
+  <text x="250" y="297" class="s">sur le nœud, à un chemin choisi :</text>
+  <text x="250" y="313" class="s">les fichiers du nœud lui-même</text>
+  <text x="560" y="297" class="s">au-delà du pod, mais sur ce nœud seul ;</text>
+  <text x="560" y="313" class="s">réservé aux outils du cluster</text>
+</svg>

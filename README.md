@@ -65,6 +65,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.5.1 | [`content/docs/application/ressources/requests/demo.sh`](content/docs/application/ressources/requests/demo.sh) | labo complet : ce que les nœuds offrent et ont promis, pod Pending, 20 copies de 500m |
 | III.5.2 | [`content/docs/application/ressources/limits/demo.sh`](content/docs/application/ressources/limits/demo.sh) | labo complet : calcul sous trois limites de processeur, OOMKilled, classes de QoS |
 | III.5.3 | [`content/docs/application/ressources/hpa/demo.sh`](content/docs/application/ressources/hpa/demo.sh) | labo complet : HorizontalPodAutoscaler sous la charge de trois clients, puis sans |
+| III.6.1 | [`content/docs/application/volumes/fichiers/demo.sh`](content/docs/application/volumes/fichiers/demo.sh) | labo complet : couche d'écriture, readOnlyRootFilesystem, PostgreSQL et la boutique racine fermée |
+| III.6.2 | [`content/docs/application/volumes/types/demo.sh`](content/docs/application/volumes/types/demo.sh) | labo complet : emptyDir en mémoire et OOMKilled, volume projeté et downward API, hostPath |
+| III.6.3 | [`content/docs/application/volumes/acces/demo.sh`](content/docs/application/volumes/acces/demo.sh) | labo complet : runAsUser et fsGroup (Secret, NFS), ReadWriteOnce et ReadWriteOncePod |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

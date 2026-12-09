@@ -1,0 +1,49 @@
+# PostgreSQL, racine en lecture seule : ses données sont sur la réclamation,
+# mais il écrit aussi ailleurs. Deux emptyDir lui ouvrent ces dossiers.
+# kubectl apply -f ../../stockage/volume/postgres-pvc.yaml, puis ce fichier
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:18-alpine
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres"]
+          securityContext:
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: donnees
+              mountPath: /var/lib/postgresql
+            - name: socket          # le socket Unix et le fichier de verrou
+              mountPath: /run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: donnees
+          persistentVolumeClaim:
+            claimName: postgres
+        - name: socket
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
