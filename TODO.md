@@ -80,10 +80,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
-- [ ] **IV.2 Débugger un pod qui ne démarre pas** (`exploitation/debug/`) : CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled : lire les symptômes et trouver la cause.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **IV.3 Logs, métriques et observabilité** (`exploitation/observabilite/`) : journaux, Prometheus et Grafana : voir ce qui se passe avant que l'utilisateur ne le signale.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -148,6 +144,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **IV.2 Débugger un pod qui ne démarre pas** (`exploitation/debug/`, v0.19.0, labo complet)
+  - [x] IV.2.1 Les symptômes : six pods cassés, six STATUS ; le STATUS alterne (Error / CrashLoopBackOff, ErrImagePull / ImagePullBackOff) ; événements (`demo.sh`)
+  - [x] IV.2.2 Remonter à la cause : logs (--previous vide), OOMKilled 137, journal du conteneur d'init, CreateContainerError (CRI-O), Running 0/1 et adresses non prêtes (`demo.sh`)
+  - [x] IV.2.3 kubectl debug : conteneur éphémère (processus, /proc/1/root, variables), --copy-to, debug node (hostPID, /host, /var/log/pods) (`demo.sh`)
+  - [x] Schémas `etapes.svg`, `debug.svg` (clair et sombre)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.1 kubectl, les commandes indispensables** (`exploitation/kubectl/`, v0.18.0, labo complet)
   - [x] IV.1.1 Lire : get, -l, --field-selector, custom-columns-file, --sort-by, jsonpath, describe, events, explain ; piège du tableau découpé par awk ; <invalid> ago (horloges) (`demo.sh`)
   - [x] IV.1.2 Modifier : scale puis apply (écrasé en silence, diff l'annonce) ; apply --server-side, conflit, managedFields, --force-conflicts ; patch stratégique ou merge ; rollout undo (`demo.sh`)
