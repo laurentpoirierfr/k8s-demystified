@@ -80,10 +80,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
-- [ ] **IV.3 Logs, métriques et observabilité** (`exploitation/observabilite/`) : journaux, Prometheus et Grafana : voir ce qui se passe avant que l'utilisateur ne le signale.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **IV.4 Namespaces, RBAC et sécurité** (`exploitation/securite/`) : isoler les équipes, donner le droit juste, et les bonnes pratiques de sécurité.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -144,6 +140,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **IV.3 Logs, métriques et observabilité** (`exploitation/observabilite/`, v0.20.0, labo complet)
+  - [x] IV.3.1 Les journaux : Alloy, Loki, LogQL ; 30/6/4 par code ; pod supprimé retrouvé ; événements gardés (`demo.sh`)
+  - [x] IV.3.2 Les métriques : ServiceMonitor (Service étiqueté, port nommé http dans ressources/boutique.yaml), débit par code, p95, redémarrages (`demo.sh`)
+  - [x] IV.3.3 Alerter : PrometheusRule, PostgreSQL arrêté, pending à 31 s, firing à 88 s, résolue 30 s après le retour ; Alertmanager sans destinataire (`demo.sh`)
+  - [x] Schémas `chemins.svg`, `cycle.svg` (clair et sombre)
+  - [ ] À comprendre : les métriques de processeur de cAdvisor arrivent en retard (ou pas) pour des pods de moins de quelques minutes ; écartées de IV.3.2
+  - [ ] Plus tard : traces (Tempo, OpenTelemetry), tableaux de bord Grafana, destinataire Alertmanager réel
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.2 Débugger un pod qui ne démarre pas** (`exploitation/debug/`, v0.19.0, labo complet)
   - [x] IV.2.1 Les symptômes : six pods cassés, six STATUS ; le STATUS alterne (Error / CrashLoopBackOff, ErrImagePull / ImagePullBackOff) ; événements (`demo.sh`)
   - [x] IV.2.2 Remonter à la cause : logs (--previous vide), OOMKilled 137, journal du conteneur d'init, CreateContainerError (CRI-O), Running 0/1 et adresses non prêtes (`demo.sh`)

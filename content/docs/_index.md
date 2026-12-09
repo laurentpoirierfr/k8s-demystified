@@ -38,7 +38,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 - **IV.1** [kubectl, les commandes indispensables](exploitation/kubectl/)
 - **IV.2** [Débugger un pod qui ne démarre pas](exploitation/debug/)
-- **IV.3** Logs, métriques et observabilité
+- **IV.3** [Logs, métriques et observabilité](exploitation/observabilite/)
 - **IV.4** Namespaces, RBAC et sécurité
 
 **[Partie V — Industrialiser](industrialisation/)**
