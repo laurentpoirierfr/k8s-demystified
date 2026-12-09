@@ -36,7 +36,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 **[Partie IV — Exploiter au quotidien](exploitation/)**
 
-- **IV.1** kubectl, les commandes indispensables
+- **IV.1** [kubectl, les commandes indispensables](exploitation/kubectl/)
 - **IV.2** Débugger un pod qui ne démarre pas
 - **IV.3** Logs, métriques et observabilité
 - **IV.4** Namespaces, RBAC et sécurité
