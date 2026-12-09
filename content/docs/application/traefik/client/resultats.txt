@@ -1,0 +1,23 @@
+Traefik v3.8.0, adresse 192.168.56.201
+le poste : 192.168.56.1 ; Traefik tourne sur node01 (192.168.56.11)
+
+== 1. externalTrafficPolicy: Cluster
+MetalLB annonce 192.168.56.201 depuis : node02
+curl http://vitrine.lab.internal/ : la vitrine reçoit
+  RemoteAddr: 10.244.196.169:59232
+  X-Forwarded-For: 192.168.56.12
+  X-Real-Ip: 192.168.56.12
+curl http://vitrine.lab.internal/prive : 403
+
+== 2. externalTrafficPolicy: Local
+le Service : Local, healthCheckNodePort 30533
+MetalLB annonce 192.168.56.201 depuis : node01
+curl http://vitrine.lab.internal/ : la vitrine reçoit
+  RemoteAddr: 10.244.196.169:59232
+  X-Forwarded-For: 192.168.56.1
+  X-Real-Ip: 192.168.56.1
+curl http://vitrine.lab.internal/prive : 200
+chaque nœud répond-il à la sonde de santé du Service ?
+  controlplane : 503
+  node01 : 200
+  node02 : 503

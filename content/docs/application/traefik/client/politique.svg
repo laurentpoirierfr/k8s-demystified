@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Le trajet d'une requête du poste, 192.168.56.1, vers l'adresse 192.168.56.201 de Traefik. En haut, externalTrafficPolicy: Cluster : MetalLB annonce l'adresse depuis node02, où Traefik ne tourne pas ; kube-proxy y traduit l'adresse source en celle de node02 et passe la requête à Traefik sur node01. Traefik voit 192.168.56.12 : la liste blanche refuse le poste, 403. En bas, externalTrafficPolicy: Local : MetalLB annonce l'adresse depuis node01, le seul nœud où tourne Traefik ; aucune traduction, Traefik voit 192.168.56.1, et /prive répond 200</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .po{fill:#f3f4f6;stroke:#6b7280;stroke-width:1.2}
+    .nd{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .tr{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .nat{fill:#c2410c}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .po{fill:#374151;stroke:#9ca3af}.nd{fill:#1f2937;stroke:#9ca3af}
+      .tr{fill:#0c4a6e;stroke:#7dd3fc}.ko{fill:#7c2d12;stroke:#fb923c}
+      .ok{fill:#14532d;stroke:#4ade80}.ln{stroke:#9ca3af}.nat{fill:#fb923c}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <text x="20" y="24" class="b">externalTrafficPolicy: Cluster (le défaut)</text>
+  <rect x="20" y="40" width="130" height="56" rx="5" class="po"/>
+  <text x="32" y="63" class="b">le poste</text><text x="32" y="83" class="s">192.168.56.1</text>
+  <rect x="210" y="40" width="200" height="56" rx="5" class="nd"/>
+  <text x="222" y="63" class="b">node02 (.12)</text><text x="222" y="83" class="s">annonce .201 ; pas de Traefik</text>
+  <rect x="470" y="40" width="170" height="56" rx="5" class="tr"/>
+  <text x="482" y="63" class="b">node01 : Traefik</text><text x="482" y="83" class="s">voit 192.168.56.12</text>
+  <rect x="690" y="40" width="150" height="56" rx="5" class="ko"/>
+  <text x="702" y="63" class="b">/prive : 403</text><text x="702" y="83" class="s">le poste est refusé</text>
+  <line x1="150" y1="68" x2="208" y2="68" class="ln" marker-end="url(#f)"/>
+  <line x1="410" y1="68" x2="468" y2="68" class="ln" marker-end="url(#f)"/>
+  <line x1="640" y1="68" x2="688" y2="68" class="ln" marker-end="url(#f)"/>
+  <text x="414" y="116" class="s nat">kube-proxy traduit la source</text>
+  <text x="414" y="132" class="s nat">(.1 devient .12)</text>
+
+  <text x="20" y="176" class="b">externalTrafficPolicy: Local</text>
+  <rect x="20" y="192" width="130" height="56" rx="5" class="po"/>
+  <text x="32" y="215" class="b">le poste</text><text x="32" y="235" class="s">192.168.56.1</text>
+  <rect x="210" y="192" width="430" height="56" rx="5" class="tr"/>
+  <text x="222" y="215" class="b">node01 (.11) : annonce .201, et Traefik</text>
+  <text x="222" y="235" class="s">sans traduction : Traefik voit 192.168.56.1</text>
+  <rect x="690" y="192" width="150" height="56" rx="5" class="ok"/>
+  <text x="702" y="215" class="b">/prive : 200</text><text x="702" y="235" class="s">le poste est reconnu</text>
+  <line x1="150" y1="220" x2="208" y2="220" class="ln" marker-end="url(#f)"/>
+  <line x1="640" y1="220" x2="688" y2="220" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="272" class="s">En Local, MetalLB n'annonce l'adresse que depuis un nœud où tourne Traefik. Un nœud sans Traefik répond 503 à la sonde</text>
+  <text x="20" y="290" class="s">de santé du Service : c'est elle qu'interroge le répartiteur d'un fournisseur de cloud pour choisir ses nœuds.</text>
+</svg>

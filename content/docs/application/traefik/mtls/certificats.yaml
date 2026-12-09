@@ -1,0 +1,30 @@
+# Deux certificats signés par l'autorité du labo : celui du serveur
+# (vitrine.lab.internal), et celui d'un client, la caisse d'un magasin.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: vitrine-tls
+  namespace: boutique
+spec:
+  secretName: vitrine-tls
+  dnsNames: [vitrine.lab.internal]
+  issuerRef:
+    kind: ClusterIssuer
+    name: lab-ca-issuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: caisse-lyon
+  namespace: boutique
+spec:
+  secretName: caisse-lyon         # sa clé ne doit jamais quitter la caisse
+  commonName: caisse-lyon         # l'identité du client
+  subject:
+    organizations: [Boutique]
+    organizationalUnits: [magasins]
+  duration: 720h                  # 30 jours
+  usages: [client auth]           # un certificat de client, pas de serveur
+  issuerRef:
+    kind: ClusterIssuer
+    name: lab-ca-issuer

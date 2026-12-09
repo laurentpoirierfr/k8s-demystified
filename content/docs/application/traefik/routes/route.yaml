@@ -1,0 +1,29 @@
+# Les routes de la boutique, en IngressRoute : l'objet propre à Traefik.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  entryPoints: [web]              # le port 80 de Traefik
+  routes:
+    - match: Host(`boutique.lab.internal`) && PathPrefix(`/metrics`)
+      middlewares:                # appliqués dans l'ordre
+        - name: entetes
+        - name: garde
+      services:
+        - name: boutique
+          port: 80
+    - match: Host(`boutique.lab.internal`) && PathPrefix(`/calcul`)
+      middlewares:
+        - name: entetes
+        - name: frein
+      services:
+        - name: boutique
+          port: 80
+    - match: Host(`boutique.lab.internal`)
+      middlewares:
+        - name: entetes
+      services:
+        - name: boutique
+          port: 80

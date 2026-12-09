@@ -1,0 +1,34 @@
+Traefik v3.8.0, adresse 192.168.56.201
+
+== 1. Les en-têtes de sécurité, sur toutes les routes
+curl -I http://boutique.lab.internal/ :
+  HTTP/1.1 200 OK
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-Servi-Par: traefik
+
+== 2. Un mot de passe sur /metrics
+sans mot de passe : 401
+mauvais mot de passe : 401
+avec le bon :
+  boutique_commandes_total 0
+  boutique_requete_duree_secondes_bucket{route="GET /{$}",le="0.005"} 1
+et la page d'accueil, toujours ouverte : 200
+
+== 3. Un frein sur /calcul : 2 par seconde, 5 d'avance
+vague 1, 20 requêtes d'un coup : 5 × 200, 15 × 429
+  (3 s de pause)
+vague 2, 20 requêtes d'un coup : 5 × 200, 15 × 429
+la page d'accueil, pendant ce temps : 200
+un refus vu du client :
+  HTTP/1.1 429 Too Many Requests
+  Retry-After: 1
+
+== 4. Ce que Traefik a compris : son API
+les routeurs de l'espace de noms boutique, dans l'ordre où Traefik les essaie :
+  Host(…) && PathPrefix(`/metrics`)
+    priorité 55 ; middlewares : entetes, garde
+  Host(…) && PathPrefix(`/calcul`)
+    priorité 54 ; middlewares : entetes, frein
+  Host(…)
+    priorité 29 ; middlewares : entetes

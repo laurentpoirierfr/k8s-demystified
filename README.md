@@ -68,6 +68,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | III.6.1 | [`content/docs/application/volumes/fichiers/demo.sh`](content/docs/application/volumes/fichiers/demo.sh) | labo complet : couche d'écriture, readOnlyRootFilesystem, PostgreSQL et la boutique racine fermée |
 | III.6.2 | [`content/docs/application/volumes/types/demo.sh`](content/docs/application/volumes/types/demo.sh) | labo complet : emptyDir en mémoire et OOMKilled, volume projeté et downward API, hostPath |
 | III.6.3 | [`content/docs/application/volumes/acces/demo.sh`](content/docs/application/volumes/acces/demo.sh) | labo complet : runAsUser et fsGroup (Secret, NFS), ReadWriteOnce et ReadWriteOncePod |
+| III.7.1 | [`content/docs/application/traefik/routes/demo.sh`](content/docs/application/traefik/routes/demo.sh) | labo complet : IngressRoute, en-têtes, basicAuth, rateLimit (429), API de Traefik |
+| III.7.2 | [`content/docs/application/traefik/client/demo.sh`](content/docs/application/traefik/client/demo.sh) | labo complet : externalTrafficPolicy Cluster puis Local, X-Forwarded-For, ipAllowList |
+| III.7.3 | [`content/docs/application/traefik/mtls/demo.sh`](content/docs/application/traefik/mtls/demo.sh) | labo complet : TLS mutuel, certificat client de cert-manager, refus sans certificat ou d'une autre autorité |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
