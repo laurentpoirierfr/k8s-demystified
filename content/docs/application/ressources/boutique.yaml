@@ -76,11 +76,14 @@ kind: Service
 metadata:
   name: boutique
   namespace: boutique
+  labels:
+    app: boutique                 # un ServiceMonitor choisit par étiquette
 spec:
   selector:
     app: boutique
   ports:
-    - port: 80
+    - name: http                  # nommé : un ServiceMonitor le cite (IV.3)
+      port: 80
       targetPort: 8080
 ---
 apiVersion: v1

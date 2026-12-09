@@ -77,6 +77,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | IV.2.1 | [`content/docs/exploitation/debug/symptomes/demo.sh`](content/docs/exploitation/debug/symptomes/demo.sh) | labo complet : six pods cassés (image, plantage, processeur, Secret, mémoire, init), leurs STATUS et événements |
 | IV.2.2 | [`content/docs/exploitation/debug/cause/demo.sh`](content/docs/exploitation/debug/cause/demo.sh) | labo complet : logs, dernier arrêt, conteneur d'init, CreateContainerError, boutique Running mais jamais prête |
 | IV.2.3 | [`content/docs/exploitation/debug/dedans/demo.sh`](content/docs/exploitation/debug/dedans/demo.sh) | labo complet : kubectl debug, conteneur éphémère dans la boutique distroless, copie de pod, nœud |
+| IV.3.1 | [`content/docs/exploitation/observabilite/journaux/demo.sh`](content/docs/exploitation/observabilite/journaux/demo.sh) | labo complet : Loki et LogQL, requêtes par code, journal d'un pod supprimé, événements gardés |
+| IV.3.2 | [`content/docs/exploitation/observabilite/metriques/demo.sh`](content/docs/exploitation/observabilite/metriques/demo.sh) | labo complet : ServiceMonitor, PromQL (débit par code, latence p95), kube-state-metrics |
+| IV.3.3 | [`content/docs/exploitation/observabilite/alertes/demo.sh`](content/docs/exploitation/observabilite/alertes/demo.sh) | labo complet : PrometheusRule, PostgreSQL arrêté, alerte pending puis firing, Alertmanager |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
