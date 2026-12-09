@@ -1,0 +1,14 @@
+# Le tableau de bord et l'API de Traefik, sur son port interne (8080) :
+# rien sur le port 80 ni 443. On y accède par kubectl port-forward.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: tableau-de-bord
+  namespace: traefik
+spec:
+  entryPoints: [traefik]          # le port 8080, jamais exposé par le Service
+  routes:
+    - match: PathPrefix(`/api`) || PathPrefix(`/dashboard`)
+      services:
+        - name: api@internal      # un service interne de Traefik
+          kind: TraefikService

@@ -1,0 +1,25 @@
+Traefik v3.8.0, adresse 192.168.56.201
+
+== 1. Les certificats, émis par cert-manager
+  le serveur, vitrine-tls :
+    DNS:vitrine.lab.internal
+    issuer=CN=k8s-lab-ca
+    notAfter=Mar  9 17:42:17 2027 GMT
+  le client, caisse-lyon :
+    subject=O=Boutique, OU=magasins, CN=caisse-lyon
+    issuer=CN=k8s-lab-ca
+    notAfter=Jan  8 17:42:18 2027 GMT
+    usage : TLS Web Client Authentication
+
+== 2. Un client sans certificat
+  curl échoue (code 56) : tlsv13 alert certificate required
+
+== 3. Un client avec le certificat d'une autre autorité
+  même nom (CN=caisse-lyon), mais signé par lui-même :
+  curl échoue (code 56) : tlsv1 alert unknown ca
+
+== 4. La caisse de Lyon, avec son certificat
+  code : 200
+  la vitrine reçoit, de Traefik :
+    Subject=O=Boutique,OU=magasins,CN=caisse-lyon ; échéance 2027-01-08
+    Subject=CN=k8s-lab-ca ; échéance 2036-12-02

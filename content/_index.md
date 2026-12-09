@@ -67,7 +67,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **III.4** [Health checks : liveness, readiness, startup](docs/application/sondes/) : sondes liveness, readiness et startup : redémarrer ce qui est bloqué, n'envoyer du trafic qu'à ce qui est prêt.
 - **III.5** [Requests, limits et autoscaling](docs/application/ressources/) : réserver le processeur et la mémoire, et ajouter des pods quand la charge monte (HPA).
 - **III.6** [Volumes et systèmes de fichiers en détail](docs/application/volumes/) : ce que voit un conteneur de ses fichiers, d'où ils viennent, et qui peut les écrire.
-- **III.7** Traefik en détail : routes, middlewares, certificats, TLS mutuel.
+- **III.7** [Traefik en détail](docs/application/traefik/) : routes, middlewares, certificats, TLS mutuel.
 
 ### [Partie IV — Exploiter au quotidien](docs/exploitation/)
 

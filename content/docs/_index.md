@@ -32,7 +32,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **III.4** [Health checks : liveness, readiness, startup](application/sondes/)
 - **III.5** [Requests, limits et autoscaling](application/ressources/)
 - **III.6** [Volumes et systèmes de fichiers en détail](application/volumes/)
-- **III.7** Traefik en détail
+- **III.7** [Traefik en détail](application/traefik/)
 
 **[Partie IV — Exploiter au quotidien](exploitation/)**
 

@@ -1,0 +1,42 @@
+# Trois middlewares : des en-têtes de sécurité, un mot de passe, un frein.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: entetes
+  namespace: boutique
+spec:
+  headers:
+    frameDeny: true               # X-Frame-Options: DENY
+    contentTypeNosniff: true      # X-Content-Type-Options: nosniff
+    customResponseHeaders:
+      X-Servi-Par: traefik
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: exploitation
+  namespace: boutique
+type: kubernetes.io/basic-auth
+stringData:
+  username: exploitation
+  password: grain-de-cafe-42      # à sortir de git : chapitre V.5
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: garde
+  namespace: boutique
+spec:
+  basicAuth:
+    secret: exploitation          # nom et mot de passe, dans un Secret
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: frein
+  namespace: boutique
+spec:
+  rateLimit:
+    average: 2                    # 2 requêtes par seconde en moyenne…
+    period: 1s
+    burst: 5                      # … et 5 d'avance au plus

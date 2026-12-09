@@ -78,13 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.7 Traefik en détail** (`application/traefik/`) : routes (`IngressRoute`), middlewares (redirection, en-têtes, limitation de débit, authentification), TLS et certificats (Let's Encrypt, cert-manager), tableau de bord, et Gateway API.
-  - [ ] mTLS : Traefik exige un certificat client (`TLSOption` `clientAuth`, autorité du labo signée par cert-manager) ; client refusé sans certificat, accepté avec ; en-tête `X-Forwarded-Tls-Client-Cert` transmis à la boutique ; différence avec le mTLS entre services d'Istio (IV.5)
-  - [ ] `externalTrafficPolicy: Local` (promis au III.3.1), avec la limitation de débit
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
-
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
 - [ ] **IV.1 kubectl, les commandes indispensables** (`exploitation/kubectl/`) : lire, filtrer, modifier et suivre les ressources du cluster.
@@ -159,6 +152,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.7 Traefik en détail** (`application/traefik/`, v0.17.0, labo complet)
+  - [x] III.7.1 Routes et middlewares : IngressRoute, headers, basicAuth (401), rateLimit (5 × 200, 15 × 429), priorités, API par port-forward (`demo.sh`)
+  - [x] III.7.2 L'adresse du client : externalTrafficPolicy Cluster (Traefik voit un nœud, 403) puis Local (le poste, 200) ; annonce MetalLB ; Traefik remis comme au III.3 (`demo.sh`)
+  - [x] III.7.3 mTLS : TLSOption clientAuth, certificat client de cert-manager ; certificate required, unknown ca, CN transmis à la vitrine ; comparaison avec Istio (`demo.sh`)
+  - [x] Schémas `routes.svg`, `politique.svg`, `mtls.svg` (clair et sombre)
+  - [ ] Non traités, pour plus tard : Let's Encrypt (le labo n'a pas de nom public), journaux d'accès, IngressRouteTCP
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.6 Volumes et systèmes de fichiers en détail** (`application/volumes/`, v0.16.0, labo complet)
   - [x] III.6.1 Les fichiers d'un conteneur : overlay, couche d'écriture perdue au redémarrage ; readOnlyRootFilesystem ; PostgreSQL réparé par deux emptyDir (`demo.sh`)
   - [x] III.6.2 Les volumes du pod : emptyDir en mémoire OOMKilled et données gardées ; projected, downward API, jeton ; hostPath et admin.conf (`demo.sh`)
