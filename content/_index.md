@@ -74,7 +74,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 *Les réflexes pour diagnostiquer, surveiller et sécuriser un cluster.*
 
 - **IV.1** [kubectl, les commandes indispensables](docs/exploitation/kubectl/) : lire, filtrer, modifier et suivre les ressources du cluster.
-- **IV.2** Débugger un pod qui ne démarre pas : CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled : lire les symptômes et trouver la cause.
+- **IV.2** [Débugger un pod qui ne démarre pas](docs/exploitation/debug/) : CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled : lire les symptômes et trouver la cause.
 - **IV.3** Logs, métriques et observabilité : journaux, Prometheus et Grafana : voir ce qui se passe avant que l'utilisateur ne le signale.
 - **IV.4** Namespaces, RBAC et sécurité : isoler les équipes, donner le droit juste, et les bonnes pratiques de sécurité.
 
