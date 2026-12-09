@@ -1,0 +1,31 @@
+
+== 1. La couche d'écriture
+  la racine du conteneur :
+    overlay / overlay
+  écrire /etc/note, puis le relire :
+    écrit à 17:18:43
+  le conteneur s'arrête (SIGTERM au processus 1), le kubelet le relance
+  même pod, redémarrages : 1 ; /etc/note :
+    cat: can't open '/etc/note': No such file or directory
+
+== 2. readOnlyRootFilesystem
+  écrire /etc/note :
+    sh: can't create /etc/note: Read-only file system
+  écrire /tmp/note (un emptyDir) :
+    ok : -rw-r--r--
+  les montages, et leur mode (ro : lecture seule, rw : lecture et écriture) :
+    /tmp rw
+    / ro
+
+== 3. PostgreSQL, racine en lecture seule
+  pas prêt, 3 redémarrages
+  son journal :
+    chmod: /run/postgresql: Read-only file system
+    FATAL:  could not create lock file
+    "/run/postgresql/.s.PGSQL.5432.lock": Read-only file system
+  avec deux emptyDir, /run/postgresql et /tmp :
+  postgres-5765b78cc5-hd98r : prêt true, 0 redémarrage
+
+== 4. La boutique, racine en lecture seule
+  boutique-7cc7c575b5-m45mm : prêt true, 0 redémarrage
+  boutique-7cc7c575b5-q22vd : prêt true, 0 redémarrage

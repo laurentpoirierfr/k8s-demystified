@@ -78,17 +78,9 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **III.6 Volumes et systèmes de fichiers en détail** (`application/volumes/`) : ce que voit un conteneur de ses fichiers, et d'où ils viennent.
-  - [ ] Couches de l'image et couche d'écriture ; `readOnlyRootFilesystem`
-  - [ ] Types de volumes : `emptyDir` (disque ou `medium: Memory`), `hostPath`, `configMap`, `secret`, `projected`, `downwardAPI`, PVC, éphémères génériques
-  - [ ] Montage : `mountPath`, `subPath` (et ses pièges : pas de mise à jour), `readOnly`, propagation
-  - [ ] Droits : `runAsUser`, `fsGroup`, `fsGroupChangePolicy`, propriétaire des fichiers d'un volume
-  - [ ] Modes d'accès (`ReadWriteOnce`, `ReadOnlyMany`, `ReadWriteMany`, `ReadWriteOncePod`), `volumeMode` Filesystem ou Block
-  - [ ] Pilotes CSI, StorageClass, provisionnement dynamique, extension de volume, instantanés
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **III.7 Traefik en détail** (`application/traefik/`) : routes (`IngressRoute`), middlewares (redirection, en-têtes, limitation de débit, authentification), TLS et certificats (Let's Encrypt, cert-manager), tableau de bord, et Gateway API.
+  - [ ] mTLS : Traefik exige un certificat client (`TLSOption` `clientAuth`, autorité du labo signée par cert-manager) ; client refusé sans certificat, accepté avec ; en-tête `X-Forwarded-Tls-Client-Cert` transmis à la boutique ; différence avec le mTLS entre services d'Istio (IV.5)
+  - [ ] `externalTrafficPolicy: Local` (promis au III.3.1), avec la limitation de débit
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -167,6 +159,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **III.6 Volumes et systèmes de fichiers en détail** (`application/volumes/`, v0.16.0, labo complet)
+  - [x] III.6.1 Les fichiers d'un conteneur : overlay, couche d'écriture perdue au redémarrage ; readOnlyRootFilesystem ; PostgreSQL réparé par deux emptyDir (`demo.sh`)
+  - [x] III.6.2 Les volumes du pod : emptyDir en mémoire OOMKilled et données gardées ; projected, downward API, jeton ; hostPath et admin.conf (`demo.sh`)
+  - [x] III.6.3 Droits et modes d'accès : fsGroup (Secret oui, NFS non) ; RWO non imposé sur NFS ; RWOP Pending (`demo.sh`)
+  - [x] Schémas `couches.svg`, `volumes.svg`, `modes.svg` (clair et sombre)
+  - [ ] Non traités, pour plus tard : volumes éphémères génériques, `volumeMode: Block`, extension de volume, instantanés CSI (le labo n'a pas de pilote CSI)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **III.5 Requests, limits et autoscaling** (`application/ressources/`, v0.15.0, labo complet)
   - [x] Boutique 0.4.0 : `GET /calcul` et `POST /memoire` (`PANNES_SIMULEES=oui`), image publiée
   - [x] III.5.1 Réserver : allocatable et requests des nœuds, pod Pending (Insufficient cpu), 20 copies de 500m : 5 placées (`demo.sh`)

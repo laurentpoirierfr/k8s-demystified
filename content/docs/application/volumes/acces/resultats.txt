@@ -1,0 +1,27 @@
+
+== 1. Lire un Secret monté, sous l'utilisateur 1000
+  sans-groupe : uid=1000(1000) gid=1000(1000) groups=1000(1000)
+    -r--r----- propriétaire 0 groupe 0
+    cat: can't open '/secret/password': Permission denied
+  avec-groupe : uid=1000(1000) gid=1000(1000) groups=1000(1000),2000
+    -r--r----- propriétaire 0 groupe 2000
+    lecture : ok
+  le volume NFS, avec fsGroup 2000 :
+    drwxrwxrwx propriétaire 0 groupe 0
+    fichier créé : -rw-r--r-- propriétaire 1000 groupe 1000
+
+== 2. ReadWriteOnce, deux pods sur deux nœuds
+  POD   NOEUD    ETAT
+  a     node01   Running
+  b     node02   Running
+  b lit ce que a a écrit : écrit par a
+
+== 3. ReadWriteOncePod, deux pods
+  POD   NOEUD    ETAT
+  c     node01   Running
+  d     <none>   Pending
+    FailedScheduling: 0/3 nodes are available: 1 node(s) unavailable due to
+    PersistentVolumeClaim with ReadWriteOncePod access mode already in-use by
+    another pod, 2 node(s) didn't match Pod's node affinity/selector.
+    preemption: 0/3 nodes are available: 1 No preemption victims found for
+    incoming pod, 2 Preemption is not helpful for scheduling.

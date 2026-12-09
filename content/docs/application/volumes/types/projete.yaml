@@ -1,0 +1,61 @@
+# Un seul dossier, quatre sources : un Secret, une ConfigMap, des
+# informations sur le pod lui-même (downwardAPI), et un jeton d'identité.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vitrine
+  namespace: boutique
+data:
+  bandeau.txt: Soldes d'hiver, -20 % sur les moulins
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: projete
+  namespace: boutique
+  labels:
+    app: projete
+    equipe: catalogue
+spec:
+  containers:
+    - name: shell
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      resources:
+        requests:
+          cpu: 50m
+        limits:
+          memory: 32Mi
+      env:
+        - name: NOEUD               # la downward API, en variable
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+      volumeMounts:
+        - name: tout
+          mountPath: /etc/boutique
+          readOnly: true
+  volumes:
+    - name: tout
+      projected:
+        sources:
+          - secret:
+              name: postgres
+          - configMap:
+              name: vitrine
+          - downwardAPI:            # la downward API, en fichiers
+              items:
+                - path: pod
+                  fieldRef:
+                    fieldPath: metadata.name
+                - path: etiquettes
+                  fieldRef:
+                    fieldPath: metadata.labels
+                - path: limite-memoire
+                  resourceFieldRef:
+                    containerName: shell
+                    resource: limits.memory
+                    divisor: 1Mi
+          - serviceAccountToken:    # un jeton pour parler à l'API, ou à Vault
+              path: jeton
+              expirationSeconds: 3600

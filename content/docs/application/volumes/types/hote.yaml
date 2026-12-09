@@ -1,0 +1,23 @@
+# hostPath : un dossier du nœud lui-même, monté dans le pod. Ici, /etc du
+# nœud, en lecture seule. À ne pas faire dans une application.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hote
+  namespace: boutique
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: controlplane   # le nœud du control plane
+  containers:
+    - name: shell
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: etc-du-noeud
+          mountPath: /noeud/etc
+          readOnly: true
+  volumes:
+    - name: etc-du-noeud
+      hostPath:
+        path: /etc
+        type: Directory

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Les quatre modes d'accès d'une réclamation, et qui les fait respecter. ReadWriteOnce : lecture et écriture par un seul nœud, mais tous les pods de ce nœud ; il n'est imposé que par les pilotes qui attachent un disque à un nœud ; sur NFS, deux pods sur deux nœuds ont écrit sans erreur. ReadWriteOncePod : un seul pod, vérifié par le planificateur ; le second pod reste Pending. ReadOnlyMany : lecture par plusieurs nœuds. ReadWriteMany : lecture et écriture par plusieurs nœuds, ce que NFS sait faire</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .att{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .gr{stroke:#d1d5db;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.ok{fill:#14532d;stroke:#4ade80}
+      .ko{fill:#7c2d12;stroke:#fb923c}.att{fill:#78350f;stroke:#fbbf24}
+      .gr{stroke:#4b5563}
+    }
+  </style>
+  <text x="20" y="24" class="b">Mode</text>
+  <text x="230" y="24" class="b">Promet</text>
+  <text x="480" y="24" class="b">Qui le fait respecter, et ce qu'a vu le labo (NFS)</text>
+
+  <rect x="20" y="40" width="190" height="44" rx="5" class="att"/>
+  <text x="32" y="60" class="m">ReadWriteOnce</text><text x="32" y="76" class="s">RWO</text>
+  <text x="230" y="58" class="s">lecture et écriture par un nœud,</text>
+  <text x="230" y="74" class="s">tous les pods de ce nœud</text>
+  <text x="480" y="58" class="s">le pilote, s'il attache un disque au nœud ;</text>
+  <text x="480" y="74" class="s">NFS ne le fait pas : 2 pods, 2 nœuds, 2 écritures</text>
+  <line x1="20" y1="96" x2="840" y2="96" class="gr"/>
+
+  <rect x="20" y="108" width="190" height="44" rx="5" class="ok"/>
+  <text x="32" y="128" class="m">ReadWriteOncePod</text><text x="32" y="144" class="s">RWOP</text>
+  <text x="230" y="126" class="s">lecture et écriture par un seul pod</text>
+  <text x="480" y="126" class="s">le planificateur : le second pod reste Pending,</text>
+  <text x="480" y="142" class="s">vérifié ici, sur NFS</text>
+  <line x1="20" y1="164" x2="840" y2="164" class="gr"/>
+
+  <rect x="20" y="176" width="190" height="44" rx="5" class="box"/>
+  <text x="32" y="196" class="m">ReadOnlyMany</text><text x="32" y="212" class="s">ROX</text>
+  <text x="230" y="194" class="s">lecture par plusieurs nœuds</text>
+  <text x="480" y="194" class="s">le pilote ; readOnly: true dans le pod,</text>
+  <text x="480" y="210" class="s">pour que l'écriture échoue vraiment</text>
+  <line x1="20" y1="232" x2="840" y2="232" class="gr"/>
+
+  <rect x="20" y="244" width="190" height="44" rx="5" class="box"/>
+  <text x="32" y="264" class="m">ReadWriteMany</text><text x="32" y="280" class="s">RWX</text>
+  <text x="230" y="262" class="s">lecture et écriture par plusieurs</text>
+  <text x="230" y="278" class="s">nœuds à la fois</text>
+  <text x="480" y="262" class="s">le stockage doit le permettre : NFS, CephFS…</text>
+  <text x="480" y="278" class="s">pas un disque bloc du cloud</text>
+</svg>
