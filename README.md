@@ -80,6 +80,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | IV.3.1 | [`content/docs/exploitation/observabilite/journaux/demo.sh`](content/docs/exploitation/observabilite/journaux/demo.sh) | labo complet : Loki et LogQL, requêtes par code, journal d'un pod supprimé, événements gardés |
 | IV.3.2 | [`content/docs/exploitation/observabilite/metriques/demo.sh`](content/docs/exploitation/observabilite/metriques/demo.sh) | labo complet : ServiceMonitor, PromQL (débit par code, latence p95), kube-state-metrics |
 | IV.3.3 | [`content/docs/exploitation/observabilite/alertes/demo.sh`](content/docs/exploitation/observabilite/alertes/demo.sh) | labo complet : PrometheusRule, PostgreSQL arrêté, alerte pending puis firing, Alertmanager |
+| IV.4.1 | [`content/docs/exploitation/securite/espaces/demo.sh`](content/docs/exploitation/securite/espaces/demo.sh) | labo complet : ResourceQuota et LimitRange, 8 copies sous un quota de 4, réseau non isolé |
+| IV.4.2 | [`content/docs/exploitation/securite/droits/demo.sh`](content/docs/exploitation/securite/droits/demo.sh) | labo complet : Role et RoleBinding, auth can-i, jeton de l'équipe, jeton default d'un pod |
+| IV.4.3 | [`content/docs/exploitation/securite/durcir/demo.sh`](content/docs/exploitation/securite/durcir/demo.sh) | labo complet : Pod Security restricted, boutique et PostgreSQL durcis, NetworkPolicy |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire
