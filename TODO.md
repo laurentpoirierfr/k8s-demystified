@@ -80,11 +80,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
-- [ ] **IV.5 Service mesh avec Istio** (`exploitation/istio/`) : ce qu'apporte un maillage de services : chiffrement mTLS entre pods, routage fin (canari, miroir, nouvelles tentatives, délais), observabilité du trafic ; mode sidecar ou ambiant ; ce qu'il coûte.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
-
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
 - [ ] **V.1 Helm et Kustomize** (`industrialisation/helm-kustomize/`) : paqueter l'application et décliner ses manifestes par environnement.
@@ -135,6 +130,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **IV.5 Service mesh avec Istio** (`exploitation/istio/`, v0.22.0, labo complet)
+  - [x] IV.5.1 Le sidecar et le mTLS : 2/2, istio-init, identité SPIFFE (sa/caisse), PERMISSIVE puis STRICT (témoin rejeté) (`demo.sh`)
+  - [x] IV.5.2 Le routage : canari 90/10 (175/25), copie bloquée 9/30 perdues, délai et nouvelles tentatives 30/30 en 0,34 s ; ROUND_ROBIN pour la démonstration (`demo.sh`)
+  - [x] IV.5.3 Coût : +2 ms de médiane par saut, 4 proxys = 185 Mi contre 48 Mi d'applications ; compteurs lus par pilot-agent ; mode ambiant présenté (`demo.sh`, `compte.py`)
+  - [x] Schémas `sidecar.svg`, `routage.svg` (clair et sombre)
+  - [ ] Labo : Prometheus, dans le maillage, lit les statistiques de son propre proxy sur chaque cible istio-proxies (port 15090) ; à corriger dans le labo (excludeOutboundPorts 15090). Vérifier si c'est aussi la cause du retard des métriques cAdvisor (IV.3.2)
+  - [ ] Plus tard : AuthorizationPolicy, miroir, mode ambiant dans un labo
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.4 Namespaces, RBAC et sécurité** (`exploitation/securite/`, v0.21.0, labo complet)
   - [x] IV.4.1 Un espace de noms par équipe : ResourceQuota, LimitRange (défauts, max), 4 copies sur 8, réseau non isolé (`demo.sh`)
   - [x] IV.4.2 RBAC : Role, RoleBinding, auth can-i, jeton de l'équipe (refus détaillés), jeton default d'un pod (403) (`demo.sh`)

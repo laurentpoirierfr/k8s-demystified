@@ -83,6 +83,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | IV.4.1 | [`content/docs/exploitation/securite/espaces/demo.sh`](content/docs/exploitation/securite/espaces/demo.sh) | labo complet : ResourceQuota et LimitRange, 8 copies sous un quota de 4, réseau non isolé |
 | IV.4.2 | [`content/docs/exploitation/securite/droits/demo.sh`](content/docs/exploitation/securite/droits/demo.sh) | labo complet : Role et RoleBinding, auth can-i, jeton de l'équipe, jeton default d'un pod |
 | IV.4.3 | [`content/docs/exploitation/securite/durcir/demo.sh`](content/docs/exploitation/securite/durcir/demo.sh) | labo complet : Pod Security restricted, boutique et PostgreSQL durcis, NetworkPolicy |
+| IV.5.1 | [`content/docs/exploitation/istio/sidecar/demo.sh`](content/docs/exploitation/istio/sidecar/demo.sh) | labo complet : injection du sidecar, identité SPIFFE reçue par la vitrine, PeerAuthentication STRICT |
+| IV.5.2 | [`content/docs/exploitation/istio/routage/demo.sh`](content/docs/exploitation/istio/routage/demo.sh) | labo complet : canari 90/10 entre services, copie bloquée, délai et nouvelles tentatives |
+| IV.5.3 | [`content/docs/exploitation/istio/cout/demo.sh`](content/docs/exploitation/istio/cout/demo.sh) | labo complet : latence avec et sans maillage, mémoire des proxys, compteurs lus dans les proxys |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

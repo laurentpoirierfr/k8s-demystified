@@ -77,6 +77,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **IV.2** [Débugger un pod qui ne démarre pas](docs/exploitation/debug/) : CrashLoopBackOff, ImagePullBackOff, Pending, OOMKilled : lire les symptômes et trouver la cause.
 - **IV.3** [Logs, métriques et observabilité](docs/exploitation/observabilite/) : journaux, Prometheus et Grafana : voir ce qui se passe avant que l'utilisateur ne le signale.
 - **IV.4** [Namespaces, RBAC et sécurité](docs/exploitation/securite/) : isoler les équipes, donner le droit juste, et les bonnes pratiques de sécurité.
+- **IV.5** [Service mesh avec Istio](docs/exploitation/istio/) : chiffrer, router et observer les appels entre services, et ce que coûte un maillage.
 
 ### [Partie V — Industrialiser](docs/industrialisation/)
 
