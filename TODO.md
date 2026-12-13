@@ -80,11 +80,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
-- [ ] **IV.4 Namespaces, RBAC et sécurité** (`exploitation/securite/`) : isoler les équipes, donner le droit juste, et les bonnes pratiques de sécurité.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
-
 - [ ] **IV.5 Service mesh avec Istio** (`exploitation/istio/`) : ce qu'apporte un maillage de services : chiffrement mTLS entre pods, routage fin (canari, miroir, nouvelles tentatives, délais), observabilité du trafic ; mode sidecar ou ambiant ; ce qu'il coûte.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -140,6 +135,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **IV.4 Namespaces, RBAC et sécurité** (`exploitation/securite/`, v0.21.0, labo complet)
+  - [x] IV.4.1 Un espace de noms par équipe : ResourceQuota, LimitRange (défauts, max), 4 copies sur 8, réseau non isolé (`demo.sh`)
+  - [x] IV.4.2 RBAC : Role, RoleBinding, auth can-i, jeton de l'équipe (refus détaillés), jeton default d'un pod (403) (`demo.sh`)
+  - [x] IV.4.3 Durcir : Pod Security restricted, utilisateur numérique 65532 (distroless), PostgreSQL en 70, NetworkPolicy « tout refuser puis ouvrir » (`demo.sh`)
+  - [x] Schémas `rbac.svg`, `reseau.svg` (clair et sombre)
+  - [ ] Plus tard : identité des humains (OIDC, Keycloak du labo), Kyverno, audit du serveur d'API
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.3 Logs, métriques et observabilité** (`exploitation/observabilite/`, v0.20.0, labo complet)
   - [x] IV.3.1 Les journaux : Alloy, Loki, LogQL ; 30/6/4 par code ; pod supprimé retrouvé ; événements gardés (`demo.sh`)
   - [x] IV.3.2 Les métriques : ServiceMonitor (Service étiqueté, port nommé http dans ressources/boutique.yaml), débit par code, p95, redémarrages (`demo.sh`)
