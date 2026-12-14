@@ -1,0 +1,28 @@
+
+== 1. Le dépôt de déploiement, dans Gitea
+  labadmin/boutique-deploiement, privé : True, branche main
+$ git log --oneline
+  b188e47 Recette de la boutique : la base et sa déclinaison
+$ find . -name '*.yaml'
+  base/boutique.yaml
+  base/kustomization.yaml
+  base/postgres.yaml
+  overlays/recette/espace.yaml
+  overlays/recette/kustomization.yaml
+
+== 2. L'Application Argo CD
+  boutique-recette : Synced, Healthy, révision b188e47 ; 35 s après sa création
+  boutique   1     ghcr.io/laurentpoirierfr/boutique:0.4.0
+  postgres   1     docker.io/library/postgres:18-alpine
+
+== 3. Un commit change la recette ; Argo CD est prévenu
+$ git show --stat HEAD
+  09b97b3 Recette : deux copies, journal en WARN
+  overlays/recette/kustomization.yaml | 5 ++++-
+  1 file changed, 4 insertions(+), 1 deletion(-)
+  boutique-recette : Synced, Healthy, révision 09b97b3 ; 6 s après le push
+  boutique : 2 copies prêtes, LOG_LEVEL=WARN
+
+== 4. Un autre commit, sans prévenir Argo CD
+  boutique-recette : Synced, Healthy, révision 032b8f1 ; 413 s après le push
+  relecture périodique du dépôt : 180s, la valeur par défaut

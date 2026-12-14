@@ -92,6 +92,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | V.2.1 | [`content/docs/industrialisation/helmfile/fichier/demo.sh`](content/docs/industrialisation/helmfile/fichier/demo.sh) | labo complet : helmfile de la boutique et de sa vitrine, apply deux fois, ordre des needs |
 | V.2.2 | [`content/docs/industrialisation/helmfile/diff/demo.sh`](content/docs/industrialisation/helmfile/diff/demo.sh) | labo complet : helmfile diff, code de sortie, dérive à la main et three-way-merge |
 | V.2.3 | [`content/docs/industrialisation/helmfile/environnements/demo.sh`](content/docs/industrialisation/helmfile/environnements/demo.sh) | labo complet : recette et production dans un fichier, destroy |
+| V.3.1 | [`content/docs/industrialisation/gitops/chaine/demo.sh`](content/docs/industrialisation/gitops/chaine/demo.sh) | GitHub et GHCR : exécutions du workflow de la boutique, étapes de la 0.4.0, image multi-architecture |
+| V.3.2 | [`content/docs/industrialisation/gitops/argocd/demo.sh`](content/docs/industrialisation/gitops/argocd/demo.sh) | labo complet : dépôt Gitea, Application Argo CD, commit suivi avec et sans webhook |
+| V.3.3 | [`content/docs/industrialisation/gitops/derive/demo.sh`](content/docs/industrialisation/gitops/derive/demo.sh) | labo complet : dérive avec et sans selfHeal, git revert, prune |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

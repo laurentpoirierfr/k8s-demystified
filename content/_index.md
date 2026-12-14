@@ -85,7 +85,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 - **V.1** [Helm et Kustomize](docs/industrialisation/helm-kustomize/) : paqueter l'application et décliner ses manifestes par environnement.
 - **V.2** [Helmfile](docs/industrialisation/helmfile/) : décrire dans un seul fichier tous les charts d'un environnement, leurs valeurs et leur ordre.
-- **V.3** CI/CD et GitOps : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
+- **V.3** [CI/CD et GitOps](docs/industrialisation/gitops/) : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
 - **V.4** Cloud managé ou on-premise ? : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
 
 ### [Annexes](docs/annexes/)

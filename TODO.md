@@ -82,10 +82,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **V.3 CI/CD et GitOps** (`industrialisation/gitops/`) : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **V.4 Cloud managé ou on-premise ?** (`industrialisation/cloud/`) : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -128,6 +124,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **V.3 CI/CD et GitOps** (`industrialisation/gitops/`, v0.25.0, labo complet)
+  - [x] V.3.1 De git à l'image : exécutions réelles du workflow boutique, étapes de la 0.4.0 (tests 34 s, images 272 s), liste de manifestes amd64/arm64, latest (`demo.sh`)
+  - [x] V.3.2 Argo CD : dépôt privé dans le Gitea du labo (VM storage), Application, synchronisation 35 s, commit suivi en 6 s (refresh, comme un webhook), 183 à 413 s sans (`demo.sh`, `commun.sh`)
+  - [x] V.3.3 Dérive : OutOfSync sans selfHeal, corrigée en 1 à 3 s avec ; image cassée et git revert ; prune de la vitrine (`demo.sh`)
+  - [x] Schémas `chaine.svg`, `boucle.svg` (clair et sombre)
+  - [ ] Plus tard : Gitea Actions (l'exécuteur act-runner tourne déjà dans l'espace de noms cicd du labo) pour une CI entièrement locale ; webhook Gitea vers Argo CD ; ApplicationSet par environnement ; Argo CD Image Updater
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.2 Helmfile** (`industrialisation/helmfile/`, v0.24.0, labo complet)
   - [x] V.2.1 Un environnement en un fichier : boutique (chart V.1) et vitrine (podinfo 7.0.0, OCI), needs, apply puis apply sans effet (`demo.sh`)
   - [x] V.2.2 Voir avant de changer : diff et code de sortie 2 ; dérive à la main invisible au diff, vue en --three-way-merge, non corrigée par apply (`demo.sh`)
