@@ -1,0 +1,15 @@
+# Un patch : plus de mémoire pour la boutique, en production.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+spec:
+  template:
+    spec:
+      containers:
+        - name: boutique
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 256Mi

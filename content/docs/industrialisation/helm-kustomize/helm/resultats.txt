@@ -1,0 +1,62 @@
+
+== 1. Ce que le chart produit (helm template)
+$ helm lint boutique -f values-recette.yaml
+==> Linting boutique
+[INFO] Chart.yaml: icon is recommended
+
+$ helm template boutique boutique -f values-recette.yaml | grep '^kind:' \
+    | sort | uniq -c
+      1 kind: ConfigMap
+      2 kind: Deployment
+      1 kind: PersistentVolumeClaim
+      1 kind: Secret
+      2 kind: Service
+$ helm template boutique boutique -f values-production.yaml | grep -E \
+    'replicas:|image: ghcr|memory'
+  replicas: 3
+          image: ghcr.io/laurentpoirierfr/boutique:0.4.0
+              memory: 256Mi
+              memory: 128Mi
+  replicas: 1
+
+== 2. La recette, installée
+$ helm install boutique boutique -n boutique-recette --create-namespace \
+    -f values-recette.yaml --wait --timeout 5m
+NAME: boutique
+LAST DEPLOYED: Mon Dec 14 16:58:21 2026
+NAMESPACE: boutique-recette
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+$ helm list -n boutique-recette -o json   (colonnes choisies)
+  NAME      REVISION  CHART           APP VERSION
+  boutique  1         boutique-0.1.0  0.4.0
+  LOG_LEVEL : DEBUG
+  boutique-567f7f9694-whl2c   2026-12-14T15:58:19Z
+
+== 3. Une valeur change, puis on revient
+$ helm upgrade boutique boutique -n boutique-recette -f \
+    values-recette.yaml --set logLevel=WARN --wait | head -1
+Release "boutique" has been upgraded. Happy Helming!
+  LOG_LEVEL : WARN
+  boutique-567f7f9694-whl2c   2026-12-14T15:58:19Z
+  boutique-cf67d7bdb-kmfxg    2026-12-14T15:58:56Z
+$ helm rollback boutique 1 -n boutique-recette --wait
+Rollback was a success! Happy Helming!
+  LOG_LEVEL : DEBUG
+$ helm history boutique -n boutique-recette -o json   (colonnes choisies)
+  REVISION  STATUS      DESCRIPTION
+  1         superseded  Install complete
+  2         superseded  Upgrade complete
+  3         deployed    Rollback to 1
+
+== 4. Où Helm range ses releases
+$ kubectl -n boutique-recette get secrets -l owner=helm
+NAME                             TYPE                 DATA   AGE
+sh.helm.release.v1.boutique.v1   helm.sh/release.v1   1      49s
+sh.helm.release.v1.boutique.v2   helm.sh/release.v1   1      12s
+sh.helm.release.v1.boutique.v3   helm.sh/release.v1   1      10s
+$ kubectl -n boutique-recette get secret sh.helm.release.v1.boutique.v3 \
+    -o jsonpath='{.data.release}' | base64 -d | base64 -d | gunzip | wc -c
+12092

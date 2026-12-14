@@ -86,6 +86,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | IV.5.1 | [`content/docs/exploitation/istio/sidecar/demo.sh`](content/docs/exploitation/istio/sidecar/demo.sh) | labo complet : injection du sidecar, identité SPIFFE reçue par la vitrine, PeerAuthentication STRICT |
 | IV.5.2 | [`content/docs/exploitation/istio/routage/demo.sh`](content/docs/exploitation/istio/routage/demo.sh) | labo complet : canari 90/10 entre services, copie bloquée, délai et nouvelles tentatives |
 | IV.5.3 | [`content/docs/exploitation/istio/cout/demo.sh`](content/docs/exploitation/istio/cout/demo.sh) | labo complet : latence avec et sans maillage, mémoire des proxys, compteurs lus dans les proxys |
+| V.1.1 | [`content/docs/industrialisation/helm-kustomize/kustomize/demo.sh`](content/docs/industrialisation/helm-kustomize/kustomize/demo.sh) | labo complet : base et déclinaisons Kustomize, ConfigMap générée qui relance le pod |
+| V.1.2 | [`content/docs/industrialisation/helm-kustomize/helm/demo.sh`](content/docs/industrialisation/helm-kustomize/helm/demo.sh) | labo complet : chart de la boutique, install, upgrade, rollback, révisions dans des Secrets |
+| V.1.3 | [`content/docs/industrialisation/helm-kustomize/versions/demo.sh`](content/docs/industrialisation/helm-kustomize/versions/demo.sh) | labo complet : version et appVersion, tag forcé, helm package, la charte Traefik |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

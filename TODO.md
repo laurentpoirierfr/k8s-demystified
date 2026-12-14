@@ -82,19 +82,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **V.1 Helm et Kustomize** (`industrialisation/helm-kustomize/`) : paqueter l'application et décliner ses manifestes par environnement.
-  - [ ] Sujet à traiter : `version` et `appVersion` du `Chart.yaml`. `version`
-    (SemVer, obligatoire) versionne le paquet ; `appVersion` (texte libre,
-    facultatif) ne commande rien en soi, mais sert de tag d'image par défaut
-    (`.Chart.AppVersion` dans le gabarit de `helm create`), d'étiquette
-    `app.kubernetes.io/version` et de colonne dans `helm list` et Argo CD.
-    Démontrer quand elle ment (tag forcé dans les valeurs), et trancher :
-    une version unique, `helm package --version --app-version` en CI.
-    Exemple réel relevé en III.3 : la charte Traefik 43.1.0 annonce
-    `appVersion: v3.8.0` le jour où Traefik publie la v3.8.1.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **V.2 Helmfile** (`industrialisation/helmfile/`) : décrire dans un seul fichier tous les charts d'un environnement, leurs valeurs et leur ordre.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -127,9 +114,31 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [x] C.3 Choisir son labo : minikube, kind, k3d, k8s-provisioner, cloud ; quel labo pour quelle partie
   - [x] Relecture, puis fusion dans `develop`
 - [ ] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`) : ce qui surprend tout le monde la première fois.
+- [ ] **E Kubernetes, une API avant tout : rusternetes** (`annexes/rusternetes/`) : <https://calfonso.github.io/rusternetes/>,
+      une réimplémentation de Kubernetes en Rust (Apache-2.0) : API server (Axum, RBAC, webhooks), planificateur,
+      gestionnaire de contrôleurs (« 31 control loops »), kubelet (API Docker), kube-proxy (iptables), kubectl ;
+      stockage etcd ou SQLite (Rhino, compatible etcd) ; cluster par Compose, ou un seul binaire
+      (`./rusternetes --data-dir ./cluster.db`). Relevé le 2026-12-14 sur la page du projet : « K8S v1.37.2 ·
+      462/462 PASS », chiffres annoncés par le projet, non vérifiés.
+  - [ ] Ce qu'il démontre pour le livre : Kubernetes est une **API** et un contrat (les tests de conformité de la
+        CNCF), pas un programme ; tout ce qui parle cette API se pilote avec le même kubectl et les mêmes
+        manifestes. À relier au chapitre II.1 (architecture) et au modèle déclaratif (II.2).
+  - [ ] Démonstration envisagée : la boutique (manifestes du III.5) appliquée telle quelle sur rusternetes ;
+        ce qui marche, ce qui manque (sondes, NetworkPolicy, CSI…) ; vérifier soi-même la conformité annoncée
+        (docs/CONFORMANCE.md du dépôt, rapport sonobuoy s'il existe)
+  - [ ] Code tiers : le construire et le lancer dans une VM du labo, jamais sur le poste ; figer la version
+        (étiquette ou commit) dans `versions.env`
+  - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 
 ## Fait
 
+- [x] **V.1 Helm et Kustomize** (`industrialisation/helm-kustomize/`, v0.23.0, labo complet)
+  - [x] V.1.1 Kustomize : base, déclinaisons recette et production, configMapGenerator (le pod repart, l'ancienne ConfigMap reste) (`demo.sh`)
+  - [x] V.1.2 Helm : chart de la boutique (`helm/boutique`), checksum/config, install, upgrade, rollback (révision 3), Secrets sh.helm.release (`demo.sh`)
+  - [x] V.1.3 version et appVersion : tag forcé, helm list ment (0.4.0 annoncé, 0.3.0 en service) ; helm package --app-version ; la charte Traefik 43.1.0 / v3.8.0 ; Helm ou Kustomize (`demo.sh`)
+  - [x] Schémas `kustomize.svg`, `helm.svg` (clair et sombre)
+  - [x] Archives : notes Helm reprises (chart, release, dépôt, upgrade, rollback) ; le dépôt stable et mysql des archives ne sont pas repris
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.5 Service mesh avec Istio** (`exploitation/istio/`, v0.22.0, labo complet)
   - [x] IV.5.1 Le sidecar et le mTLS : 2/2, istio-init, identité SPIFFE (sa/caisse), PERMISSIVE puis STRICT (témoin rejeté) (`demo.sh`)
   - [x] IV.5.2 Le routage : canari 90/10 (175/25), copie bloquée 9/30 perdues, délai et nouvelles tentatives 30/30 en 0,34 s ; ROUND_ROBIN pour la démonstration (`demo.sh`)

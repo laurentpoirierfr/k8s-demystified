@@ -1,0 +1,19 @@
+# La base : ce qui est commun à tous les environnements.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - boutique.yaml
+  - postgres.yaml
+configMapGenerator:             # une ConfigMap, nommée d'après son contenu
+  - name: boutique-config
+    literals:
+      - PGHOST=postgres
+      - PGUSER=postgres
+      - LOG_LEVEL=INFO
+secretGenerator:
+  - name: postgres
+    literals:
+      - password=moulin-a-cafe-1923   # à sortir de git : chapitre V.5
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: boutique

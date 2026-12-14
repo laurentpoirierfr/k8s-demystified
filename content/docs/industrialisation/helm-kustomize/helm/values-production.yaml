@@ -1,0 +1,10 @@
+# La production : trois copies, plus de mémoire.
+replicas: 3
+resources:
+  requests:
+    cpu: 200m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+postgres:
+  stockage: 5Gi
