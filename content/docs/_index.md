@@ -46,7 +46,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 - **V.1** [Helm et Kustomize](industrialisation/helm-kustomize/)
 - **V.2** [Helmfile](industrialisation/helmfile/)
-- **V.3** CI/CD et GitOps
+- **V.3** [CI/CD et GitOps](industrialisation/gitops/)
 - **V.4** Cloud managé ou on-premise ?
 
 **[Annexes](annexes/)**

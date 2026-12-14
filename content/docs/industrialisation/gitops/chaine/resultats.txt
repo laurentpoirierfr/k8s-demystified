@@ -1,0 +1,31 @@
+
+== 1. Les dernières exécutions du workflow boutique
+  RÉFÉRENCE         QUOI     RÉSULTAT  LE          DURÉE
+  main              branche  success   2026-12-08  7 min 46 s
+  boutique-v0.4.0   tag      success   2026-12-08  5 min 39 s
+  develop           branche  success   2026-12-08  4 min 50 s
+  main              branche  success   2026-12-07  5 min 50 s
+  boutique-v0.3.0   tag      success   2026-12-07  5 min 20 s
+  develop           branche  success   2026-12-07  7 min 19 s
+  boutique-v0.2.0   tag      success   2026-12-05  5 min 27 s
+  main              branche  success   2026-11-30  6 min 48 s
+
+== 2. La publication de la 0.4.0, étape par étape
+  tâche test   success, 34 s
+    Run actions/checkout@v4                             1 s
+    Run actions/setup-go@v5                             3 s
+    Format                                              0 s
+    Run go vet ./...                                    3 s
+    Run go test -race -count=1 ./...                   23 s
+  tâche image  success, 300 s
+    Run actions/checkout@v4                             1 s
+    Version et nom de l'image                           0 s
+    Run docker/setup-buildx-action@v3                   7 s
+    Run docker/login-action@v3                          1 s
+    Run docker/build-push-action@v6                   272 s
+
+== 3. L'image publiée
+  boutique:0.4.0, une liste de manifestes (v1+json) :
+    linux/amd64  sha256:c03dd12fdc66…
+    linux/arm64  sha256:58ef37518419…
+  latest : la même liste, au même moment (le dernier tag publié)

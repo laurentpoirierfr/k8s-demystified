@@ -1,0 +1,24 @@
+boutique-recette : Synced, Healthy, révision 679b1f6
+
+== 1. La boutique passe à 3 copies, à la main (selfHeal: false)
+  copies demandées : 3 ; boutique-recette : OutOfSync, Healthy, révision 679b1f6
+  hors de git : Deployment boutique
+
+== 2. Le même, avec selfHeal
+  selfHeal activé : copies ramenées à 1 en 2 s
+  à la main, encore : corrigée en 2 s ; Synced, Healthy, révision 679b1f6
+
+== 3. Un commit casse la boutique ; git revert
+  après « Recette : boutique 9.9.9 » : Synced, Progressing, révision 70ffd0f
+  boutique-67c4b859f9-f5t7l ImagePullBackOff
+  boutique-74fb64cdb6-m9hxt Running
+$ git revert HEAD ; git push
+  après « Revert "Recette : boutique 9.9.9" » :
+    Synced, Healthy, révision cc38297 ; 3 s
+  cc38297 Revert "Recette : boutique 9.9.9"
+  70ffd0f Recette : boutique 9.9.9
+  679b1f6 Recette de la boutique : la base et sa déclinaison
+
+== 4. Une vitrine ajoutée, puis retirée
+  après « Recette : une vitrine » : boutique postgres vitrine
+  après « Recette : plus de vitrine » : boutique postgres

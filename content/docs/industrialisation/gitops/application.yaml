@@ -1,0 +1,21 @@
+# L'Application Argo CD de la recette : ce dépôt, ce chemin, ce cluster.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique-recette
+  namespace: argocd
+  finalizers:                     # supprimer l'Application supprime ses objets
+    - resources-finalizer.argocd.argoproj.io/background
+spec:
+  project: default
+  source:
+    repoURL: https://gitea.lab.internal:3000/labadmin/boutique-deploiement.git
+    targetRevision: main          # la branche suivie
+    path: overlays/recette        # une déclinaison Kustomize (chapitre V.1)
+  destination:
+    server: https://kubernetes.default.svc   # le cluster où tourne Argo CD
+    namespace: boutique-recette
+  syncPolicy:
+    automated:                    # appliquer chaque commit, sans attendre
+      prune: true                 # supprimer ce qui n'est plus dans git
+      selfHeal: false             # corriger la dérive : page V.3.3

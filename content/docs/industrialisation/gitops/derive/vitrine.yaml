@@ -1,0 +1,19 @@
+# Une vitrine, ajoutée à la recette par un commit (page V.3.3).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vitrine
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vitrine
+  template:
+    metadata:
+      labels:
+        app: vitrine
+    spec:
+      containers:
+        - name: vitrine
+          image: docker.io/traefik/whoami:v1.12.0
+          args: ["--port", "8080"]
