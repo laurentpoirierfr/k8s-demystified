@@ -1,0 +1,31 @@
+
+== 1. Le bandeau change dans le fichier
+$ helmfile -e recette diff --detailed-exitcode
+  boutique-recette, vitrine-podinfo, Deployment (apps) has changed:
+  -             value: "Recette : rien n'est à vendre ici"
+  +             value: "Recette : la caisse est ouverte"
+  code de sortie : 2
+
+== 2. helmfile apply
+$ helmfile -e recette apply
+  Comparing release=boutique
+  Comparing release=vitrine
+  Upgrading release=vitrine
+$ helmfile -e recette diff --detailed-exitcode
+  (aucune différence)
+  code de sortie : 0
+
+== 3. La vitrine passe à 3 copies, à la main
+  copies de la vitrine : 3
+$ helmfile -e recette diff --detailed-exitcode
+  (aucune différence)
+  code de sortie : 0
+$ helmfile -e recette diff --detailed-exitcode --diff-args --three-way-merge
+  boutique-recette, vitrine-podinfo, Deployment (apps) has changed:
+  -   replicas: 3
+  +   replicas: 1
+  code de sortie : 2
+$ helmfile -e recette apply --diff-args --three-way-merge
+  Upgrading release=vitrine
+  copies de la vitrine : 3
+  révision de la vitrine : 3

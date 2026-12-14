@@ -1,0 +1,4 @@
+# Les valeurs propres à la production.
+vitrine:
+  copies: 2
+  bandeau: "Soldes d'hiver, -20 % sur les moulins"
