@@ -89,6 +89,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | V.1.1 | [`content/docs/industrialisation/helm-kustomize/kustomize/demo.sh`](content/docs/industrialisation/helm-kustomize/kustomize/demo.sh) | labo complet : base et déclinaisons Kustomize, ConfigMap générée qui relance le pod |
 | V.1.2 | [`content/docs/industrialisation/helm-kustomize/helm/demo.sh`](content/docs/industrialisation/helm-kustomize/helm/demo.sh) | labo complet : chart de la boutique, install, upgrade, rollback, révisions dans des Secrets |
 | V.1.3 | [`content/docs/industrialisation/helm-kustomize/versions/demo.sh`](content/docs/industrialisation/helm-kustomize/versions/demo.sh) | labo complet : version et appVersion, tag forcé, helm package, la charte Traefik |
+| V.2.1 | [`content/docs/industrialisation/helmfile/fichier/demo.sh`](content/docs/industrialisation/helmfile/fichier/demo.sh) | labo complet : helmfile de la boutique et de sa vitrine, apply deux fois, ordre des needs |
+| V.2.2 | [`content/docs/industrialisation/helmfile/diff/demo.sh`](content/docs/industrialisation/helmfile/diff/demo.sh) | labo complet : helmfile diff, code de sortie, dérive à la main et three-way-merge |
+| V.2.3 | [`content/docs/industrialisation/helmfile/environnements/demo.sh`](content/docs/industrialisation/helmfile/environnements/demo.sh) | labo complet : recette et production dans un fichier, destroy |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

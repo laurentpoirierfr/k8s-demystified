@@ -1,0 +1,40 @@
+
+== 1. Ce qui distingue les deux environnements
+$ diff <(helmfile -e recette template) <(helmfile -e production template)
+  (×1) <   LOG_LEVEL: "DEBUG"
+  (×1) <               memory: 128Mi
+  (×1) <               memory: 64Mi
+  (×2) <   namespace: "boutique-recette"
+  (×1) <   PANNES_SIMULEES: "oui"
+  (×2) <   replicas: 1
+  (×1) <       storage: 1Gi
+  (×1) <             value: "Recette : rien n'est à vendre ici"
+  (×1) >   LOG_LEVEL: "INFO"
+  (×1) >               memory: 128Mi
+  (×1) >               memory: 256Mi
+  (×2) >   namespace: "boutique-production"
+  (×1) >   replicas: 2
+  (×1) >   replicas: 3
+  (×1) >       storage: 5Gi
+  (×1) >             value: "Soldes d'hiver, -20 % sur les moulins"
+
+== 2. Les deux, installés
+$ helmfile -e recette apply   (40 s)
+$ helmfile -e production apply   (47 s)
+  boutique-production  boutique  boutique-0.1.0  révision 1
+  boutique-production  vitrine   podinfo-7.0.0   révision 1
+  boutique-recette     boutique  boutique-0.1.0  révision 1
+  boutique-recette     vitrine   podinfo-7.0.0   révision 1
+  boutique-recette, copies prêtes : boutique 1, vitrine 1
+  boutique-production, copies prêtes : boutique 3, vitrine 2
+
+== 3. helmfile -e production destroy
+  Deleting vitrine
+  release "vitrine" uninstalled
+  Deleting boutique
+  release "boutique" uninstalled
+  boutique-recette     boutique  boutique-0.1.0  révision 1
+  boutique-recette     vitrine   podinfo-7.0.0   révision 1
+  l'espace de noms boutique-production : Active
+  ce qu'il contient encore (hors objets posés par Kubernetes et Istio) :
+    (rien)

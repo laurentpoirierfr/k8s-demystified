@@ -1,0 +1,30 @@
+# Tout l'environnement de la boutique, en un fichier : la boutique (le chart
+# du chapitre V.1) et sa vitrine (podinfo, un chart tiers), leurs versions,
+# leurs valeurs et leur ordre.
+#   helmfile -e recette apply
+environments:
+  recette:
+    values: [environnements/recette.yaml]
+  production:
+    values: [environnements/production.yaml]
+---
+helmDefaults:
+  wait: true                      # attendre que chaque release soit prête
+  timeout: 300
+releases:
+  - name: boutique
+    namespace: boutique-{{ .Environment.Name }}
+    createNamespace: true
+    chart: ../helm-kustomize/helm/boutique
+    values:
+      - ../helm-kustomize/helm/values-{{ .Environment.Name }}.yaml
+  - name: vitrine
+    namespace: boutique-{{ .Environment.Name }}
+    chart: oci://ghcr.io/stefanprodan/charts/podinfo
+    version: 7.0.0                # un chart tiers : toujours une version figée
+    needs:                        # installée après la boutique
+      - boutique-{{ .Environment.Name }}/boutique
+    values:
+      - replicaCount: {{ .Values.vitrine.copies }}
+        ui:
+          message: {{ .Values.vitrine.bandeau | quote }}

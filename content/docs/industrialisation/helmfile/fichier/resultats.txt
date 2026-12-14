@@ -1,0 +1,36 @@
+
+== 1. Ce qu'il déclare, et ce qu'il produit
+$ helmfile -e recette list --output json   (colonnes choisies)
+  boutique  boutique-recette  ../helm-kustomize/helm/boutique            (local)
+  vitrine   boutique-recette  oci://ghcr.io/stefanprodan/charts/podinfo  7.0.0
+$ helmfile -e recette template --skip-tests 2>/dev/null | grep '^kind:' | \
+    sort | uniq -c
+      1 kind: ConfigMap
+      3 kind: Deployment
+      1 kind: PersistentVolumeClaim
+      1 kind: Secret
+      3 kind: Service
+
+== 2. helmfile apply, une première fois
+$ helmfile -e recette apply
+  Comparing release=boutique
+  Comparing release=vitrine
+  Upgrading release=boutique
+  Upgrading release=vitrine
+  NAME       VERSION  DURATION
+  boutique   0.1.0    24s
+  vitrine    7.0.0    12s
+  (37 s)
+
+== 3. helmfile apply, une seconde fois, sans rien changer
+$ helmfile -e recette apply
+  Comparing release=boutique
+  Comparing release=vitrine
+  (0 s)
+
+== 4. Dans le cluster
+$ helm list -n boutique-recette -o json   (colonnes choisies)
+  boutique  révision 1   boutique-0.1.0   deployed
+  vitrine   révision 1   podinfo-7.0.0    deployed
+la vitrine affiche : Recette : rien n'est à vendre ici
+la boutique répond : version 0.4.0

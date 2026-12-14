@@ -82,10 +82,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **V.2 Helmfile** (`industrialisation/helmfile/`) : décrire dans un seul fichier tous les charts d'un environnement, leurs valeurs et leur ordre.
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
 - [ ] **V.3 CI/CD et GitOps** (`industrialisation/gitops/`) : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
@@ -132,6 +128,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ## Fait
 
+- [x] **V.2 Helmfile** (`industrialisation/helmfile/`, v0.24.0, labo complet)
+  - [x] V.2.1 Un environnement en un fichier : boutique (chart V.1) et vitrine (podinfo 7.0.0, OCI), needs, apply puis apply sans effet (`demo.sh`)
+  - [x] V.2.2 Voir avant de changer : diff et code de sortie 2 ; dérive à la main invisible au diff, vue en --three-way-merge, non corrigée par apply (`demo.sh`)
+  - [x] V.2.3 Plusieurs environnements : recette et production, destroy dans l'ordre inverse, espace de noms laissé vide (`demo.sh`)
+  - [x] Schémas `helmfile.svg`, `derive.svg` (clair et sombre)
+  - [x] Archives : `archives/helm/helmfile/helmfile.yaml` repris (dépôt Nexus local non repris)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.1 Helm et Kustomize** (`industrialisation/helm-kustomize/`, v0.23.0, labo complet)
   - [x] V.1.1 Kustomize : base, déclinaisons recette et production, configMapGenerator (le pod repart, l'ancienne ConfigMap reste) (`demo.sh`)
   - [x] V.1.2 Helm : chart de la boutique (`helm/boutique`), checksum/config, install, upgrade, rollback (révision 3), Secrets sh.helm.release (`demo.sh`)
