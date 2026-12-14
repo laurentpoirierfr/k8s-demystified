@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "boutique.etiquettes" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: boutique
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        {{- include "boutique.etiquettes" . | nindent 8 }}
+      annotations:
+        # la configuration change : son empreinte aussi, les pods repartent
+        {{- $fichier := print $.Template.BasePath "/configmap.yaml" }}
+        {{- $config := include $fichier . }}
+        checksum/config: {{ $config | sha256sum }}
+    spec:
+      containers:
+        - name: boutique
+          image: {{ include "boutique.image" . }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-postgres
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            periodSeconds: 5
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    {{- include "boutique.etiquettes" . | nindent 4 }}
+spec:
+  selector:
+    app.kubernetes.io/name: boutique
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

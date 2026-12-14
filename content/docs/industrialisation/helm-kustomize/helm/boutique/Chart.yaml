@@ -1,0 +1,7 @@
+# Le chart de la boutique.
+apiVersion: v2
+name: boutique
+description: L'API de la boutique en ligne, et sa base PostgreSQL.
+type: application
+version: 0.1.0          # la version du chart : le paquet (SemVer, obligatoire)
+appVersion: "0.4.0"     # la version de l'application installée, en principe

@@ -1,0 +1,43 @@
+
+== 1. Le chart, installé tel quel
+$ helm show chart ../helm/boutique | grep -E '^(name|version|appVersion)'
+appVersion: 0.4.0
+name: boutique
+version: 0.1.0
+$ helm install boutique ../helm/boutique -n boutique-versions --wait \
+    --timeout 5m | head -1
+NAME: boutique
+  helm list            : chart boutique-0.1.0, APP VERSION 0.4.0
+  étiquette du pod     : app.kubernetes.io/version=0.4.0
+  image en service     : boutique:0.4.0
+  la boutique répond   : version 0.4.0
+
+== 2. Un tag forcé dans les valeurs
+$ helm upgrade boutique ../helm/boutique -n boutique-versions --set \
+    image.tag=0.3.0 --wait | head -1
+Release "boutique" has been upgraded. Happy Helming!
+  helm list            : chart boutique-0.1.0, APP VERSION 0.4.0
+  étiquette du pod     : app.kubernetes.io/version=0.4.0
+  image en service     : boutique:0.3.0
+  la boutique répond   : version 0.3.0
+
+== 3. Une version et une appVersion choisies (helm package)
+$ helm package ../helm/boutique --version 0.2.0 --app-version 0.3.0 -d \
+    $tmp
+Successfully packaged chart and saved it to: $tmp/boutique-0.2.0.tgz
+$ helm show chart $tmp/boutique-0.2.0.tgz | grep -E \
+    '^(version|appVersion)'
+appVersion: 0.3.0
+version: 0.2.0
+$ helm upgrade boutique $tmp/boutique-0.2.0.tgz -n boutique-versions \
+    --wait | head -1
+Release "boutique" has been upgraded. Happy Helming!
+  helm list            : chart boutique-0.2.0, APP VERSION 0.3.0
+  étiquette du pod     : app.kubernetes.io/version=0.3.0
+  image en service     : boutique:0.3.0
+  la boutique répond   : version 0.3.0
+
+== 4. La charte de Traefik, installée au chapitre III.3
+$ helm list -n traefik -o json   (colonnes choisies)
+  chart traefik-43.1.0, APP VERSION v3.8.0
+  image en service : docker.io/traefik:v3.8.0

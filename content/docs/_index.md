@@ -44,7 +44,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 
 **[Partie V — Industrialiser](industrialisation/)**
 
-- **V.1** Helm et Kustomize
+- **V.1** [Helm et Kustomize](industrialisation/helm-kustomize/)
 - **V.2** Helmfile
 - **V.3** CI/CD et GitOps
 - **V.4** Cloud managé ou on-premise ?

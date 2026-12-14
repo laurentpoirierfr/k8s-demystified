@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels:
+    {{- include "boutique.etiquettes" . | nindent 4 }}
+data:
+  PGHOST: {{ .Release.Name }}-postgres
+  PGUSER: postgres
+  LOG_LEVEL: {{ .Values.logLevel | quote }}
+  {{- if .Values.pannesSimulees }}
+  PANNES_SIMULEES: "oui"
+  {{- end }}

@@ -1,0 +1,18 @@
+# La production : trois copies, plus de mémoire, une image figée.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: boutique-production
+resources:
+  - ../../base
+  - espace.yaml
+replicas:
+  - name: boutique
+    count: 3
+images:
+  - name: ghcr.io/laurentpoirierfr/boutique
+    newTag: 0.3.0               # la version livrée ; la recette essaie la 0.4.0
+patches:
+  - path: memoire.yaml
+labels:
+  - pairs:
+      environnement: production

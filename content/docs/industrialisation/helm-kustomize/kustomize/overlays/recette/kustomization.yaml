@@ -1,0 +1,16 @@
+# La recette : une copie, le journal détaillé, les pannes simulées.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: boutique-recette     # tout va dans cet espace de noms
+resources:
+  - ../../base
+  - espace.yaml
+configMapGenerator:
+  - name: boutique-config
+    behavior: merge             # s'ajoute à celle de la base
+    literals:
+      - LOG_LEVEL=DEBUG
+      - PANNES_SIMULEES=oui
+labels:
+  - pairs:
+      environnement: recette

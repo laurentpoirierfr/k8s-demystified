@@ -1,0 +1,17 @@
+# Les valeurs par défaut ; chaque environnement en remplace une partie
+# (-f values-recette.yaml, --set …).
+replicas: 1
+image:
+  repository: ghcr.io/laurentpoirierfr/boutique
+  tag: ""                 # vide : l'appVersion du chart
+logLevel: INFO
+pannesSimulees: false
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+postgres:
+  password: moulin-a-cafe-1923    # à sortir de git : chapitre V.5
+  stockage: 1Gi

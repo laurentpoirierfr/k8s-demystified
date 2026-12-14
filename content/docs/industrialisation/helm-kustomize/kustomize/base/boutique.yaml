@@ -1,0 +1,51 @@
+# La boutique, sans espace de noms ni nombre de copies définitifs : les
+# déclinaisons (overlays/) les fixent.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: boutique
+  template:
+    metadata:
+      labels:
+        app: boutique
+    spec:
+      containers:
+        - name: boutique
+          image: ghcr.io/laurentpoirierfr/boutique:0.4.0
+          envFrom:
+            - configMapRef:
+                name: boutique-config   # généré : son nom prendra un suffixe
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique
+spec:
+  selector:
+    app: boutique
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

@@ -1,0 +1,57 @@
+
+== 1. Ce que produit chaque déclinaison
+$ kubectl kustomize overlays/recette | grep '^kind:' | sort | uniq -c
+      1 kind: ConfigMap
+      2 kind: Deployment
+      1 kind: Namespace
+      1 kind: PersistentVolumeClaim
+      1 kind: Secret
+      2 kind: Service
+ce qui distingue la production de la recette :
+  <     environnement: recette
+  <         image: ghcr.io/laurentpoirierfr/boutique:0.4.0
+  <   LOG_LEVEL: DEBUG
+  <             memory: 128Mi
+  <             memory: 64Mi
+  <             name: boutique-config-74m22g4g74
+  <   name: boutique-config-74m22g4g74
+  <   namespace: boutique-recette
+  <   PANNES_SIMULEES: oui
+  <   replicas: 1
+  >     environnement: production
+  >         image: ghcr.io/laurentpoirierfr/boutique:0.3.0
+  >   LOG_LEVEL: INFO
+  >             memory: 128Mi
+  >             memory: 256Mi
+  >             name: boutique-config-745m8b9k74
+  >   name: boutique-config-745m8b9k74
+  >   namespace: boutique-production
+  >   replicas: 3
+
+== 2. La recette, appliquée
+$ kubectl apply -k overlays/recette
+namespace/boutique-recette created
+configmap/boutique-config-74m22g4g74 created
+secret/postgres-mf8h95bctc created
+service/boutique created
+service/postgres created
+persistentvolumeclaim/postgres created
+deployment.apps/boutique created
+deployment.apps/postgres created
+$ kubectl -n boutique-recette get configmaps -l \
+    app.kubernetes.io/part-of=boutique
+NAME                         DATA   AGE
+boutique-config-74m22g4g74   4      33s
+  boutique-74fb64cdb6-2jhjr   boutique-config-74m22g4g74
+
+== 3. LOG_LEVEL passe à WARN dans la recette
+$ kubectl apply -k $tmp/k/overlays/recette | grep -E \
+    'configmap|deployment.apps/boutique'
+configmap/boutique-config-b59f6ttgbt created
+deployment.apps/boutique configured
+$ kubectl -n boutique-recette get configmaps -l \
+    app.kubernetes.io/part-of=boutique
+NAME                         DATA   AGE
+boutique-config-74m22g4g74   4      42s
+boutique-config-b59f6ttgbt   4      8s
+  boutique-676bf5bfd4-4f2f5   boutique-config-b59f6ttgbt
