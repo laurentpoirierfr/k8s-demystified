@@ -44,7 +44,8 @@ un cluster, et les objets de base qui font tourner la boutique.
   [II.2](../../../fondations/declaratif/)
 - **CRD (CustomResourceDefinition)** : un nouveau type d'objet ajouté à
   l'API de Kubernetes ; avec le contrôleur qui le fait vivre, c'est un
-  **opérateur**. [II.1](../../../fondations/architecture/)
+  **opérateur**. [II.1](../../../fondations/architecture/) ; en écrire un
+  en Go : [Go Demystified, chapitre V.16](https://laurentpoirierfr.github.io/golang-demystified/docs/approfondissements/kubernetes/)
 - **etcd** : la base clé-valeur où le serveur d'API garde tout l'état du
   cluster. [II.1](../../../fondations/architecture/)
 - **Gestionnaire de contrôleurs** (`kube-controller-manager`) : le
