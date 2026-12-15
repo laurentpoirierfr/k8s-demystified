@@ -12,6 +12,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/trace"
+
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promauto"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
@@ -78,7 +82,15 @@ func (a *API) Routes() http.Handler {
 		mux.HandleFunc("GET /calcul", a.calcul)
 		mux.HandleFunc("POST /memoire", a.memoire)
 	}
-	return a.bloquable(mux)
+	// une trace par requête, sauf pour les sondes et les métriques
+	return otelhttp.NewHandler(a.bloquable(mux), "boutique",
+		otelhttp.WithFilter(func(r *http.Request) bool {
+			switch r.URL.Path {
+			case "/healthz", "/readyz", "/metrics":
+				return false
+			}
+			return true
+		}))
 }
 
 // panne simule un interblocage : à partir de maintenant, plus aucune requête
@@ -105,12 +117,20 @@ func (a *API) bloquable(h http.Handler) http.Handler {
 func (a *API) route(mux *http.ServeMux, motif string, h http.HandlerFunc) {
 	mux.HandleFunc(motif, func(w http.ResponseWriter, r *http.Request) {
 		debut := time.Now()
+		span := trace.SpanFromContext(r.Context())
+		span.SetName(motif) // « POST /commandes » plutôt que « boutique »
+		span.SetAttributes(attribute.String("http.route", motif))
 		rw := &codeWriter{ResponseWriter: w, code: http.StatusOK}
 		h(rw, r)
 		a.reqs.WithLabelValues(motif, strconv.Itoa(rw.code)).Inc()
 		a.duree.WithLabelValues(motif).Observe(time.Since(debut).Seconds())
-		a.log.Info("requête", "methode", r.Method, "chemin", r.URL.Path,
-			"code", rw.code, "duree_ms", time.Since(debut).Milliseconds())
+		attrs := []any{"methode", r.Method, "chemin", r.URL.Path,
+			"code", rw.code, "duree_ms", time.Since(debut).Milliseconds()}
+		if sc := span.SpanContext(); sc.IsValid() {
+			// le lien entre ce journal et sa trace (chapitre IV.6)
+			attrs = append(attrs, "trace_id", sc.TraceID().String())
+		}
+		a.log.Info("requête", attrs...)
 	})
 }
 

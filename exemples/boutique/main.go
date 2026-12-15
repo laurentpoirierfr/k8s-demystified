@@ -3,7 +3,7 @@
 // Une API HTTP (catalogue et commandes) adossée à PostgreSQL, écrite pour être
 // déployée sur Kubernetes : configuration par variables d'environnement,
 // journal JSON sur la sortie standard, sondes /healthz et /readyz, métriques
-// Prometheus sur /metrics, et arrêt propre sur SIGTERM.
+// Prometheus sur /metrics, traces OpenTelemetry, et arrêt propre sur SIGTERM.
 package main
 
 import (
@@ -40,6 +40,15 @@ func run(log *slog.Logger) error {
 	defer store.Close()
 
 	pod, _ := os.Hostname() // dans Kubernetes : le nom du pod
+	fermeTraces, err := traces(ctx, version, pod)
+	if err != nil {
+		return err
+	}
+	defer func() {
+		fin, annule := context.WithTimeout(context.Background(), 5*time.Second)
+		defer annule()
+		_ = fermeTraces(fin) // envoie les derniers spans avant de quitter
+	}()
 	etat := &Etat{PannesSimulees: env("PANNES_SIMULEES", "") == "oui"}
 	api := NewAPI(store, etat, version, pod, log)
 	srv := &http.Server{

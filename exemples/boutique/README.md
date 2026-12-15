@@ -27,6 +27,9 @@ chapitre s'appuie sur l'un de ses comportements.
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARN`, `ERROR` ; journal JSON sur la sortie standard | IV.3 |
 | `DELAI_ARRET` | `5s` | après SIGTERM, temps pendant lequel l'API se dit « pas prête » avant de s'arrêter | II.4 |
 | `DEMARRAGE_LENT` | `0` | démarrage lent simulé | III.4 sonde startup |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | traces OpenTelemetry en OTLP sur HTTP (`http://otel-collector.monitoring:4318`) ; sans elle, pas de traces | IV.6 |
+| `OTEL_TRACES_SAMPLER`, `OTEL_TRACES_SAMPLER_ARG` | `parentbased_always_on` | échantillonnage des traces (`parentbased_traceidratio`, `0.1`) | IV.6 |
+| `OTEL_SERVICE_NAME` | `boutique` | nom du service dans les traces | IV.6 |
 | `PANNES_SIMULEES` | — | `oui` ouvre `POST /panne`, `GET /calcul` et `POST /memoire` ; jamais en production | III.4, III.5 |
 
 ## Comportements utiles au livre
