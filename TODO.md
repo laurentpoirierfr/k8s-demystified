@@ -87,26 +87,19 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 
-- [ ] **V.6 Helmfile dans Argo CD : le plugin** (`industrialisation/argocd-helmfile/`) : faire lire un helmfile à Argo CD, pour
-      réunir la V.2 (un environnement en un fichier) et la V.3 (le GitOps, avec selfHeal et prune).
-  - [ ] Le mécanisme : un Config Management Plugin (CMP), conteneur ajouté à côté de `argocd-repo-server`
-        (sidecar, entrée `argocd-cmp-server`, utilisateur 999), configuré par un `plugin.yaml` qui lance
-        `helmfile template` ; l'ancienne déclaration dans `argocd-cm` est dépréciée depuis Argo CD 2.6.
-        Doc : <https://argo-cd.readthedocs.io/en/release-3.5/operator-manual/config-management-plugins/>
-  - [ ] Plugins tout faits, à comparer (et à figer par version) : lucj/argocd-helmfile-plugin
-        (<https://github.com/lucj/argocd-helmfile-plugin>), chatwork/argocd-helmfile (image Docker Hub),
-        code-tool/argocd-helmfile-plugin (accepte `helmfile.yaml.gotmpl` et `helmfile.d`),
-        crumbhole/argocd-lovely-plugin (enchaîne Helm, Kustomize et Helmfile) ; ou un plugin écrit soi-même
-        (exemple d'Akuity : <https://akuity.io/blog/config-management-plugins>)
-  - [ ] L'installation du plugin est décrite en annexe F ; le chapitre s'en sert sans la répéter
-  - [ ] Démonstration envisagée : le helmfile de la V.2 (boutique et vitrine) dans le dépôt Gitea de la V.3,
-        une Application qui désigne le plugin, le choix de l'environnement (`helmfile -e`), puis la dérive
-        corrigée par selfHeal, ce que helmfile seul ne faisait pas (V.2.2)
-  - [ ] Ce qu'on perd : Argo CD n'installe plus des releases Helm (pas de `helm list`, pas de `helm rollback`),
-        il applique le rendu de `helmfile template` ; les hooks Helm et `needs` deviennent des vagues de
-        synchronisation (`sync-wave`) ; les charts OCI et les dépôts privés demandent des identifiants au plugin
-  - [ ] Sécurité : un plugin exécute du code dans le repo-server, avec ses droits ; ne l'installer que de source sûre
-        (la doc d'Argo CD le rappelle), image figée par empreinte ; à monter dans le labo, pas sur le poste
+- [ ] **V.7 Flux CD, l'autre GitOps** (`industrialisation/flux/`) : demandé le 2026-12-15. <https://fluxcd.io/flux/>
+      Le même dépôt Gitea que V.3 et V.6, déployé par Flux au lieu d'Argo CD, pour comparer deux façons de faire du GitOps.
+  - [ ] Les contrôleurs de Flux : source-controller (GitRepository, OCIRepository, HelmRepository), kustomize-controller
+        (Kustomization), helm-controller (HelmRelease : de vraies releases Helm, avec `helm list` et rollback, ce que
+        perd le plugin de la V.6), notification-controller (webhooks, alertes), image-automation (mise à jour des tags)
+  - [ ] Installation dans le labo : `flux install` ou `flux bootstrap` vers Gitea (Flux écrit ses propres manifestes
+        dans le dépôt), versions figées dans `versions.env` ; pas de CLI flux sur le poste aujourd'hui, ni Flux
+        dans le cluster ; à faire cohabiter avec Argo CD sans qu'ils gèrent les mêmes objets
+  - [ ] Démonstration envisagée : la boutique par une Kustomization (la recette du V.1), puis par une HelmRelease
+        (le chart du V.1 et podinfo, `dependsOn` à la place des `needs` de Helmfile) ; dérive corrigée ; suspendre et
+        reprendre (`flux suspend`)
+  - [ ] Argo CD ou Flux : interface web et SSO contre CLI et CRD seules ; Application contre Kustomization et
+        HelmRelease ; multi-cluster ; qui choisit quoi
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -140,21 +133,21 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Code tiers : le construire et le lancer dans une VM du labo, jamais sur le poste ; figer la version
         (étiquette ou commit) dans `versions.env`
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
-- [ ] **F Installer le plugin Helmfile d'Argo CD** (`annexes/argocd-helmfile/`) : demandé le 2026-12-15, pour la V.6.
-  - [ ] Choisir le plugin (voir V.6 : lucj, chatwork, code-tool, lovely, ou le sien), vérifier qu'il est maintenu,
-        figer son image par empreinte dans `versions.env`, et la version de Helmfile qu'il embarque (1.8.3 au V.2)
-  - [ ] Les étapes : la ConfigMap du `plugin.yaml` (découverte par `helmfile.yaml.gotmpl`, `generate` =
-        `helmfile template`), le sidecar du `argocd-repo-server` (entrée `argocd-cmp-server`, utilisateur 999,
-        volumes `var-files`, `plugins`, `cmp-tmp`), et, dans le labo, l'appliquer par un script rejouable
-        (`labo/argocd-helmfile.sh` ou `make labo-complet-argocd-helmfile`), avec sa désinstallation
-  - [ ] Ce que demande Helmfile dans le repo-server : Helm et le greffon helm-diff, l'accès aux registres OCI
-        (podinfo, Traefik) et aux charts locaux du dépôt, le choix de l'environnement (variable du plugin)
-  - [ ] Vérifier : `kubectl -n argocd logs deploy/argocd-repo-server -c helmfile`, une Application de test qui
-        désigne le plugin (`spec.source.plugin.name`), son rendu, puis sa suppression
-  - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
-
 ## Fait
 
+- [x] **V.6 Helmfile dans Argo CD** (`industrialisation/argocd-helmfile/`, labo complet, plugin de l'annexe F)
+  - [x] V.6.1 Un plugin pour lire un helmfile : conteneur annexe, dépôt Gitea (helmfile V.2, chart V.1), Application de type Plugin synchronisée en 36 à 135 s, helm list vide (`demo.sh`, `commun.sh`)
+  - [x] V.6.2 Un dépôt, deux environnements : recette et production par une variable du plugin, commit sur la recette seule, dérive défaite en 1 s par selfHeal (`demo.sh`)
+  - [x] V.6.3 Ce que l'on perd : needs perdu (créées à la même seconde), helmfile cassé (ComparisonError, rien appliqué), git revert ; tableau plugin, Application Helm, Flux (`demo.sh`)
+  - [x] Schéma `plugin.svg` (clair et sombre)
+  - [ ] Plus tard : vagues de synchronisation par strategicMergePatches ; ApplicationSet par environnement
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **F Installer le plugin Helmfile d'Argo CD** (`annexes/argocd-helmfile/`, labo complet)
+  - [x] Plugin écrit pour le livre sur l'image officielle ghcr.io/helmfile/helmfile:v1.8.3, figée par empreinte (`versions.env`) ; plugins tout faits écartés (lovely, lucj, chatwork, code-tool) : code tiers à relire
+  - [x] F.1 Installer : ConfigMap `plugin.yaml`, patch du repo-server (utilisateur 999, /tmp à soi), `labo/argocd-helmfile.sh`, `make labo-complet-plugin-helmfile` (`demo.sh`)
+  - [x] F.2 Vérifier, dépanner, retirer : mauvais nom de plugin, journal du conteneur, plugin retiré sous une Application (rien supprimé), rétabli en 4 à 6 s (`demo.sh`)
+  - [ ] Plus tard : le patch est effacé par une réinstallation d'Argo CD ; le proposer à k8s-provisioner (valeurs repoServer.extraContainers)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.5 Secrets externes avec External Secrets Operator** (`industrialisation/external-secrets/`, labo complet, ESO 2.15.0 par `eso.sh`)
   - [x] V.5.1 Le secret hors de git : mot de passe en clair dans 14 fichiers, Vault (KV v2, rôle et politique boutique), SecretStore et ExternalSecret, Secret créé en 1 s, boutique prête sans Secret dans ses manifestes (`demo.sh`, `vault.sh`)
   - [x] V.5.2 La rotation : Secret suivi en 9 s, pods en place inchangés, nouvelle copie refusée par PostgreSQL, ALTER USER puis redémarrage (`demo.sh`)

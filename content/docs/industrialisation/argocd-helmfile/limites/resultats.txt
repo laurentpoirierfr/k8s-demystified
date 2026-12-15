@@ -1,0 +1,26 @@
+boutique-recette : Synced, Healthy, révision bc28993
+
+== 1. needs : la vitrine attendait la boutique
+  9 objets suivis par l’Application, sans annotation sync-wave :
+  une seule vague, appliquée d’un coup
+  boutique         créé à 07:42:52
+  vitrine-podinfo  créé à 07:42:52
+  boutique prête à 07:44:57
+
+== 2. Un commit casse le helmfile
+  boutique-recette : Unknown, Healthy, révision main
+  ComparisonError : … map has no entry for key "copie"
+  boutique 1/1
+  boutique-postgres 1/1
+  vitrine-podinfo 1/1
+
+== 3. Revenir en arrière : git revert
+  historique des synchronisations (helm rollback n'a rien à défaire) :
+  #0  révision bc28993  07:42:52
+$ git log --oneline
+  9569756 Revert "Vitrine : une faute de frappe"
+  0c8a855 Vitrine : une faute de frappe
+  bc28993 Boutique : le helmfile et son chart
+  boutique-recette : Synced, Healthy, révision 9569756
+  le commit cassé (0c8a855) n'a jamais été appliqué :
+  #0  révision bc28993  07:42:52

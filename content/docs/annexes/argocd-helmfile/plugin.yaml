@@ -1,0 +1,23 @@
+# Le plugin helmfile d'Argo CD : ce que lance le repo-server pour transformer
+# un dossier du dépôt en manifestes. Monté dans son conteneur annexe
+# (repo-server-patch.yaml), au chemin où argocd-cmp-server le cherche.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cmp-helmfile
+  namespace: argocd
+data:
+  plugin.yaml: |
+    apiVersion: argoproj.io/v1alpha1
+    kind: ConfigManagementPlugin
+    metadata:
+      name: helmfile
+    spec:
+      discover:                   # un dossier avec ce fichier est pour moi
+        fileName: helmfile.yaml.gotmpl
+      generate:                   # les manifestes, sur la sortie standard
+        command: [sh, -c]
+        args:                     # ENVIRONNEMENT : donné par l'Application
+          - >-
+            helmfile --environment "${ARGOCD_ENV_ENVIRONNEMENT:-recette}"
+            template --quiet --skip-tests --include-crds

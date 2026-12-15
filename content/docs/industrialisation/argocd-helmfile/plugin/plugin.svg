@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Le chemin d'un helmfile dans Argo CD. Le dépôt Gitea contient le helmfile et le chart. Le pod argocd-repo-server a deux conteneurs : argocd-repo-server, qui récupère le dépôt, et le conteneur annexe helmfile, lancé par argocd-cmp-server, qui reçoit le dossier par un socket et lance helmfile template avec l'environnement donné par l'Application. Les manifestes rendus reviennent au repo-server, puis à l'application-controller, qui les compare au cluster et les applique : des objets, sans release Helm</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.5px}
+    .s{font-size:12px;fill:#4b5563}
+    .gi{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ar{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .pl{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.2}
+    .k8{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .po{fill:none;stroke:#374151;stroke-width:1.3;stroke-dasharray:6 4}
+    .ln{fill:none;stroke:#374151;stroke-width:1.3}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .gi{fill:#78350f;stroke:#fbbf24}.ar{fill:#0c4a6e;stroke:#7dd3fc}
+      .pl{fill:#3b0764;stroke:#c4b5fd}.k8{fill:#14532d;stroke:#4ade80}
+      .po{stroke:#9ca3af}.ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+  <rect x="14" y="40" width="170" height="116" rx="6" class="gi"/>
+  <text x="26" y="62" class="b">Gitea</text>
+  <text x="26" y="84" class="m">helmfile/</text>
+  <text x="26" y="102" class="m">  helmfile.yaml.gotmpl</text>
+  <text x="26" y="120" class="m">helm-kustomize/helm/</text>
+  <text x="26" y="142" class="s">le chart de la V.1</text>
+
+  <rect x="226" y="16" width="300" height="270" rx="10" class="po"/>
+  <text x="238" y="36" class="s">pod argocd-repo-server</text>
+  <rect x="244" y="50" width="264" height="74" rx="6" class="ar"/>
+  <text x="256" y="72" class="b">argocd-repo-server</text>
+  <text x="256" y="92" class="s">récupère le dépôt ; transmet le</text>
+  <text x="256" y="110" class="s">dossier au plugin, par un socket</text>
+  <rect x="244" y="164" width="264" height="104" rx="6" class="pl"/>
+  <text x="256" y="186" class="b">helmfile (conteneur annexe)</text>
+  <text x="256" y="206" class="s">argocd-cmp-server, utilisateur 999</text>
+  <text x="256" y="226" class="m">helmfile -e $ENVIRONNEMENT</text>
+  <text x="256" y="244" class="m">  template</text>
+  <text x="256" y="262" class="s">image officielle, figée</text>
+  <line x1="330" y1="124" x2="330" y2="162" class="ln" marker-end="url(#f)"/>
+  <text x="338" y="148" class="s">dossier</text>
+  <line x1="420" y1="162" x2="420" y2="126" class="ln" marker-end="url(#f)"/>
+  <text x="428" y="148" class="s">manifestes</text>
+
+  <rect x="570" y="50" width="160" height="74" rx="6" class="ar"/>
+  <text x="582" y="72" class="b">application-</text>
+  <text x="582" y="90" class="b">controller</text>
+  <text x="582" y="110" class="s">compare et applique</text>
+  <rect x="570" y="164" width="276" height="104" rx="6" class="k8"/>
+  <text x="582" y="186" class="b">boutique-recette</text>
+  <text x="582" y="206" class="s">boutique, PostgreSQL, vitrine :</text>
+  <text x="582" y="224" class="s">des objets Kubernetes,</text>
+  <text x="582" y="242" class="s">aucune release Helm</text>
+  <text x="582" y="260" class="s">(helm list : vide)</text>
+
+  <line x1="184" y1="88" x2="242" y2="88" class="ln" marker-end="url(#f)"/>
+  <line x1="508" y1="87" x2="568" y2="87" class="ln" marker-end="url(#f)"/>
+  <line x1="650" y1="124" x2="650" y2="162" class="ln" marker-end="url(#f)"/>
+  <text x="658" y="148" class="s">kubectl apply, selfHeal</text>
+</svg>

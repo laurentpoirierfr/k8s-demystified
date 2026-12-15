@@ -1,0 +1,27 @@
+
+== 1. Deux Applications sur le même helmfile
+  <   name: boutique-recette
+  >   name: boutique-production
+  <           value: recette
+  >           value: production
+  <     namespace: boutique-recette
+  >     namespace: boutique-production
+  synchronisées et saines 135 s après leur création
+  recette : boutique 1, boutique-postgres 1, vitrine-podinfo 1
+  production : boutique 3, boutique-postgres 1, vitrine-podinfo 2
+
+== 2. Un commit ne change que la recette
+$ git show --stat HEAD
+  bd04ae5 Recette : deux copies de la vitrine
+  helmfile/environnements/recette.yaml | 2 +-
+  1 file changed, 1 insertion(+), 1 deletion(-)
+  les deux Applications sur bd04ae5, 15 s après le push
+  recette : boutique 1, boutique-postgres 1, vitrine-podinfo 2
+  production : boutique 3, boutique-postgres 1, vitrine-podinfo 2
+  recette : dernière synchronisation sur bd04ae5
+  production : dernière synchronisation sur 22462c3
+
+== 3. Une dérive à la main, dans la recette
+$ kubectl -n boutique-recette scale deployment vitrine-podinfo --replicas=5
+  remise à 2 copies par selfHeal, 1 s plus tard
+  dernière opération : automatique, successfully synced (all tasks run)

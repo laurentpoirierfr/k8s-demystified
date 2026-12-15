@@ -88,6 +88,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **V.3** [CI/CD et GitOps](docs/industrialisation/gitops/) : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
 - **V.4** Cloud managé ou on-premise ? : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
 - **V.5** [Secrets externes avec External Secrets Operator](docs/industrialisation/external-secrets/) : garder les mots de passe dans Vault, hors de git, et les recopier en Secrets.
+- **V.6** [Helmfile dans Argo CD](docs/industrialisation/argocd-helmfile/) : faire lire un helmfile à Argo CD par un plugin, et ce que l'on y perd.
 
 ### [Annexes](docs/annexes/)
 
@@ -95,6 +96,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **B** Aide-mémoire kubectl : les commandes du quotidien sur une page.
 - **C** [Monter un labo local](docs/annexes/labo-local/) : le labo léger (minikube) des parties I et II, le labo complet (k8s-provisioner) des parties III à V.
 - **D** Les pièges classiques et les idées reçues : ce qui surprend tout le monde la première fois.
+- **F** [Installer le plugin Helmfile d'Argo CD](docs/annexes/argocd-helmfile/) : le conteneur annexe du repo-server, le vérifier, le dépanner (chapitre V.6).
 
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une
 partie l'ouvre, et les liens en bas de page mènent au chapitre précédent ou
