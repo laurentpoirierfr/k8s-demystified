@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/exaring/otelpgx"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -53,6 +54,8 @@ func NewPGStore(ctx context.Context, url string) (*PGStore, error) {
 	if err != nil {
 		return nil, fmt.Errorf("configuration PostgreSQL : %w", err)
 	}
+	// un span par requête SQL, rattaché à la requête HTTP qui l'a causée
+	cfg.ConnConfig.Tracer = otelpgx.NewTracer(otelpgx.WithTrimSQLInSpanName())
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, err

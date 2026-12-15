@@ -78,6 +78,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
+- [ ] **Reloader** (<https://github.com/stakater/Reloader>) : redémarrer les pods quand leur ConfigMap
+      ou leur Secret change. Prolonge III.1 (variable et subPath jamais mis à jour, nom à empreinte
+      Kustomize) et V.5 (un Secret renouvelé par ESO ou Vault) : annotation `reloader.stakater.com/auto`,
+      redémarrage progressif mesuré, comparaison avec le nom à empreinte. Page en plus de III.1,
+      ou annexe ; à décider. Installation par Helm dans le labo complet (version à figer dans `versions.env`)
+
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
@@ -177,6 +183,20 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [x] Schémas `kustomize.svg`, `helm.svg` (clair et sombre)
   - [x] Archives : notes Helm reprises (chart, release, dépôt, upgrade, rollback) ; le dépôt stable et mysql des archives ne sont pas repris
   - [x] Relecture, puis fusion dans `develop`
+- [x] **IV.6 Les traces : OpenTelemetry et Tempo** (`exploitation/traces/`, v0.34.0, labo complet)
+  - [x] Boutique 0.5.0 : SDK OpenTelemetry (`telemetrie.go`, variables `OTEL_*`), otelhttp (sans sondes ni /metrics),
+        otelpgx, trace_id dans le journal ; image publiée au tag `boutique-v0.5.0`
+  - [x] IV.6.1 Une requête de bout en bout : set image + set env, commande, du trace_id du journal à l'arbre dans Tempo
+        (`demo.sh`, `traces.py`, schéma `chemin.svg`)
+  - [x] IV.6.2 Trouver la requête lente : TraceQL (durée, code, structure `>>`), commande bloquée par LOCK TABLE
+        (le temps dans l'UPDATE), calcul (un span seul : le temps dans le code) (`demo.sh`)
+  - [x] IV.6.3 Échantillonner, propager : 200 → 200 traces, 10 % → ~20, journal 200 trace_id ; traceparent 01/00
+        suivi (10/0), racine absente (`demo.sh`)
+  - [ ] Plus tard : tail sampling dans le collecteur (garder erreurs et lenteurs) ; lien Loki → Tempo dans Grafana
+        (derived field sur trace_id) ; métriques exemplaires
+  - [ ] Labo : les horloges des VM retardent d'environ 2 min sur le poste (vu le 15 décembre 2026) ; les démonstrations
+        filtrent sur l'heure du cluster (création de l'espace de noms). Vérifier chrony / NTP dans k8s-provisioner
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.5 Service mesh avec Istio** (`exploitation/istio/`, v0.22.0, labo complet)
   - [x] IV.5.1 Le sidecar et le mTLS : 2/2, istio-init, identité SPIFFE (sa/caisse), PERMISSIVE puis STRICT (témoin rejeté) (`demo.sh`)
   - [x] IV.5.2 Le routage : canari 90/10 (175/25), copie bloquée 9/30 perdues, délai et nouvelles tentatives 30/30 en 0,34 s ; ROUND_ROBIN pour la démonstration (`demo.sh`)
@@ -198,7 +218,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [x] IV.3.3 Alerter : PrometheusRule, PostgreSQL arrêté, pending à 31 s, firing à 88 s, résolue 30 s après le retour ; Alertmanager sans destinataire (`demo.sh`)
   - [x] Schémas `chemins.svg`, `cycle.svg` (clair et sombre)
   - [ ] À comprendre : les métriques de processeur de cAdvisor arrivent en retard (ou pas) pour des pods de moins de quelques minutes ; écartées de IV.3.2
-  - [ ] Plus tard : traces (Tempo, OpenTelemetry), tableaux de bord Grafana, destinataire Alertmanager réel
+  - [ ] Plus tard : tableaux de bord Grafana, destinataire Alertmanager réel (les traces : chapitre IV.6)
   - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.2 Débugger un pod qui ne démarre pas** (`exploitation/debug/`, v0.19.0, labo complet)
   - [x] IV.2.1 Les symptômes : six pods cassés, six STATUS ; le STATUS alterne (Error / CrashLoopBackOff, ErrImagePull / ImagePullBackOff) ; événements (`demo.sh`)
