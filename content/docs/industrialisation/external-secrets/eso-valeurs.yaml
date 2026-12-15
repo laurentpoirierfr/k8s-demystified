@@ -1,0 +1,6 @@
+# External Secrets Operator dans le labo complet (chapitre V.5), par sa
+# charte Helm. ./eso.sh l'installe ou le met à jour.
+installCRDs: true                 # ExternalSecret, SecretStore…
+replicaCount: 1
+serviceMonitor:
+  enabled: true                   # ses métriques, lues par Prometheus (IV.3)

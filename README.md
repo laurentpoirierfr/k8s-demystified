@@ -95,6 +95,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | V.3.1 | [`content/docs/industrialisation/gitops/chaine/demo.sh`](content/docs/industrialisation/gitops/chaine/demo.sh) | GitHub et GHCR : exécutions du workflow de la boutique, étapes de la 0.4.0, image multi-architecture |
 | V.3.2 | [`content/docs/industrialisation/gitops/argocd/demo.sh`](content/docs/industrialisation/gitops/argocd/demo.sh) | labo complet : dépôt Gitea, Application Argo CD, commit suivi avec et sans webhook |
 | V.3.3 | [`content/docs/industrialisation/gitops/derive/demo.sh`](content/docs/industrialisation/gitops/derive/demo.sh) | labo complet : dérive avec et sans selfHeal, git revert, prune |
+| V.5.1 | [`content/docs/industrialisation/external-secrets/coffre/demo.sh`](content/docs/industrialisation/external-secrets/coffre/demo.sh) | labo complet : ESO installé, mot de passe dans Vault, SecretStore et ExternalSecret, boutique sans Secret dans git |
+| V.5.2 | [`content/docs/industrialisation/external-secrets/rotation/demo.sh`](content/docs/industrialisation/external-secrets/rotation/demo.sh) | labo complet : rotation dans Vault, Secret suivi, pods à redémarrer, mot de passe changé dans PostgreSQL |
+| V.5.3 | [`content/docs/industrialisation/external-secrets/acces/demo.sh`](content/docs/industrialisation/external-secrets/acces/demo.sh) | labo complet : autre espace de noms refusé par Vault, le même secret par ESO et par Vault Secrets Operator |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

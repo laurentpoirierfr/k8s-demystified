@@ -1,0 +1,33 @@
+External Secrets Operator v2.15.0
+
+== 1. Où est le mot de passe aujourd'hui ?
+$ git -C . grep -l moulin-a-cafe-1923 -- content | wc -l
+14
+  (des fichiers suivis par git, sur GitHub, lisibles par tous)
+
+== 2. Le mot de passe, dans Vault
+  politique boutique-lecture et rôle boutique créés dans Vault
+  secret/boutique/postgres, version 1
+  versions : 1, la plus récente créée le 2026-12-15T06:54:58
+
+== 3. ESO le recopie en Secret Kubernetes
+  Secret postgres créé 1 s après l'ExternalSecret
+$ kubectl -n boutique get secretstore
+NAME    AGE   STATUS   CAPABILITIES   READY
+vault   1s    Valid    ReadWrite      True
+$ kubectl -n boutique get externalsecret
+NAME       STORETYPE     STORE   REFRESH INTERVAL   STATUS         READY   LAST
+SYNC
+postgres   SecretStore   vault   15s                SecretSynced   True    0s
+$ kubectl -n boutique get secret postgres -o \
+    jsonpath='{.metadata.ownerReferences[0].kind}/{.metadata.ownerReferences[0 \
+    ].name} ; clés : {.data}' | sed -E \
+    's/"password":"[^"]*"/"password":(masqué)/'
+ExternalSecret/postgres ; clés : {"password":(masqué)}
+
+== 4. La boutique et PostgreSQL, sans Secret dans leurs manifestes
+  /readyz : {"statut":"prêt"}
+  /produits : 200
+$ grep -c moulin-a-cafe-1923 ../secretstore.yaml ../externalsecret.yaml
+../secretstore.yaml:0
+../externalsecret.yaml:0

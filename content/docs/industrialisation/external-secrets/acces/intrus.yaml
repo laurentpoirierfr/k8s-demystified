@@ -1,0 +1,29 @@
+# L'équipe catalogue essaie de lire le secret de la boutique : même compte de
+# service, même rôle Vault, mais un autre espace de noms.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boutique-secrets
+  namespace: catalogue
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: vault
+  namespace: catalogue
+spec:
+  provider:
+    vault:
+      server: https://192.168.56.20:8200
+      path: secret
+      version: v2
+      caProvider:
+        type: Secret
+        name: vault-ca
+        key: ca.crt
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: boutique
+          serviceAccountRef:
+            name: boutique-secrets

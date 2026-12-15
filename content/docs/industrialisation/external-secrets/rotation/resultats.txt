@@ -1,0 +1,23 @@
+la boutique : {"statut":"prêt"} ; empreinte du Secret : 5be00c9cace0
+
+== 1. Le mot de passe change dans Vault
+  secret/boutique/postgres, version 2
+  Secret postgres mis à jour 9 s plus tard ; empreinte : db801101c376
+
+== 2. Et la boutique ?
+  sans redémarrer : {"statut":"prêt"}
+  après rollout restart (30 s) :
+    boutique-7b9f5768c5-4kw7m 1/1 Running
+    boutique-7b9f5768c5-4zv8r 1/1 Running
+    boutique-8cd6f4957-6f7v2 0/1 Running
+  le journal de boutique-8cd6f4957-6f7v2 :
+    failed to connect to `user=postgres database=`: 10.105.149.209:5432
+    (postgres): tls error: server refused TLS connection
+    10.105.149.209:5432 (postgres): failed SASL auth: FATAL: password
+    authentication failed for user "postgres" (SQLSTATE 28P01)
+
+== 3. Le mot de passe changé aussi dans PostgreSQL
+  ALTER USER postgres PASSWORD …, par psql
+  après un nouveau rollout restart : {"statut":"prêt"}
+    boutique-bcfdbd449-68f9r 1/1 Running
+    boutique-bcfdbd449-fkvpf 1/1 Running

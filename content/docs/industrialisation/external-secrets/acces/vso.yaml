@@ -1,0 +1,28 @@
+# Le même secret, lu par Vault Secrets Operator (VSO), déjà installé dans le
+# labo : son identité auprès de Vault, puis le secret à recopier.
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  method: kubernetes              # la connexion : celle par défaut de VSO
+  mount: kubernetes
+  kubernetes:
+    role: boutique                # le même rôle Vault qu'ESO
+    serviceAccount: boutique-secrets
+---
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultStaticSecret
+metadata:
+  name: postgres-vso
+  namespace: boutique
+spec:
+  vaultAuthRef: boutique
+  mount: secret
+  type: kv-v2
+  path: boutique/postgres
+  refreshAfter: 15s
+  destination:
+    name: postgres-vso            # un second Secret, pour comparer
+    create: true
