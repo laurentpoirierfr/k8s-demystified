@@ -1,0 +1,29 @@
+
+== 1. Une faute dans le sélecteur
+$ kubectl exec -n pieges client -- wget -qO- -T 3 vitrine
+vitrine
+  adresses derrière vitrine-faute : []
+$ kubectl exec -n pieges client -- wget -qO- -T 3 vitrine-faute
+wget: can't connect to remote host (10.103.97.167): Connection refused
+command terminated with exit code 1
+
+== 2. Le mauvais targetPort
+  adresses derrière vitrine-port : [10.244.196.172 10.244.49.72 ]
+$ kubectl exec -n pieges client -- wget -qO- -T 3 vitrine-port
+wget: can't connect to remote host (10.107.79.121): Connection refused
+command terminated with exit code 1
+
+== 3. Un pod sans contrôleur
+$ kubectl delete pod client -n pieges
+pod "client" deleted from pieges namespace
+$ kubectl delete pod vitrine-6846457d59-mkw2s -n pieges
+pod "vitrine-6846457d59-mkw2s" deleted from pieges namespace
+$ kubectl get pods -n pieges
+NAME                       READY   STATUS    RESTARTS   AGE
+vitrine-6846457d59-h7hxk   1/1     Running   0          31s
+vitrine-6846457d59-z6dvr   1/1     Running   0          68s
+  client n'est pas revenu ; la vitrine a de nouveau 2 copies
+
+== 4. Un PID 1 qui ignore SIGTERM
+  kubectl delete pod sourd : 32 s
+  kubectl delete pod poli : 1 s

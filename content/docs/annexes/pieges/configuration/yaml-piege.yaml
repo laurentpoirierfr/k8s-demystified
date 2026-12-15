@@ -1,0 +1,9 @@
+# Annexe D.1 : deux valeurs que YAML ne lit pas comme on croit.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: options
+  namespace: pieges
+data:
+  PAIEMENT_3DS: yes               # un booléen pour YAML, pas le texte « yes »
+  VERSION_API: 1.10               # un nombre : 1.1

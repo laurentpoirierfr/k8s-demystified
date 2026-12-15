@@ -1,0 +1,23 @@
+# Annexe D.3 : deux pods à arrêter. Le premier ignore SIGTERM, le second
+# le traite.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sourd
+  namespace: pieges
+spec:
+  containers:
+    - name: c
+      image: docker.io/library/busybox:1.37
+      command: ["sh", "-c", "sleep infinity & wait"]   # sh en PID 1, sans trap
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: poli
+  namespace: pieges
+spec:
+  containers:
+    - name: c
+      image: docker.io/library/busybox:1.37
+      command: ["sh", "-c", "trap 'exit 0' TERM; sleep infinity & wait"]
