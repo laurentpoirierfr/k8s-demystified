@@ -1,0 +1,8 @@
+# Les réglages de Reloader dans le labo (annexe G) : ceux par défaut, écrits
+# pour qu'on les voie.
+reloader:
+  watchGlobally: true         # tous les espaces de noms
+  autoReloadAll: false        # seulement les objets annotés
+  reloadStrategy: default     # une variable d'environnement par ConfigMap ou Secret suivi
+  reloadOnCreate: false       # rien au démarrage de Reloader
+  logFormat: json

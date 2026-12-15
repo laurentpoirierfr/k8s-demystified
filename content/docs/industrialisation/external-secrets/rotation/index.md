@@ -88,7 +88,8 @@ qui gère lui-même la base.
 
 > [!NOTE]
 > Pour qu'un pod suive un Secret sans redémarrage manuel, il faut un
-> déclencheur : ESO n'en a pas ; un outil comme Reloader redémarre les
+> déclencheur : ESO n'en a pas ; un outil comme
+> [Reloader](../../../annexes/reloader/) (annexe G) redémarre les
 > Deployments dont un Secret change ; Vault Secrets Operator le fait lui-même
 > (`rolloutRestartTargets`). Lire le secret dans un fichier monté, plutôt
 > qu'une variable, permet à l'application de le relire sans redémarrer

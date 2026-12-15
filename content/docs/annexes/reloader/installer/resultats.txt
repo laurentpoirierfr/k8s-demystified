@@ -1,0 +1,38 @@
+
+== 1. Installer Reloader
+$ ../reloader.sh
+Reloader v1.4.25
+$ kubectl -n reloader get deploy
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+reloader-reloader   1/1     1            1           8m20s
+
+== 2. Sans Reloader
+  DELAI_ARRET vu par la vitrine : 5s ; révision de la boutique : 1
+$ kubectl -n boutique patch configmap boutique-config --type=merge -p \
+    '{"data":{"DELAI_ARRET":"10s"}}'
+configmap/boutique-config patched
+  60 s plus tard : DELAI_ARRET vu par la vitrine : 5s ; révision : 1
+  boutique-75c9f87fc8-crmjh 1/1 Running 67s
+  boutique-75c9f87fc8-w2l9p 1/1 Running 67s
+
+== 3. Avec l'annotation de Reloader
+$ kubectl -n boutique annotate deploy boutique vitrine \
+    reloader.stakater.com/auto=true
+deployment.apps/boutique annotated
+deployment.apps/vitrine annotated
+  DELAI_ARRET passe à 20s dans le ConfigMap
+  nouvelle révision de la boutique au bout de 2 s
+  les deux Deployments à jour au bout de 5 s
+  DELAI_ARRET vu par la vitrine : 20s ; révision de la boutique : 2
+  boutique-59bbbd48d7-8cnjd 1/1 Running 9s
+  boutique-59bbbd48d7-kr8fx 1/1 Running 11s
+ce que Reloader a ajouté au Deployment :
+$ kubectl -n boutique get deploy boutique -o yaml | grep -A1 STAKATER
+        - name: STAKATER_BOUTIQUE_CONFIG_CONFIGMAP
+          value: f73fc7c27a2db1b566337d37005825c77f4995cc
+le journal de Reloader :
+  Changes detected in 'boutique-config' of type 'CONFIGMAP' in namespace
+    'boutique'; updated 'boutique' of type 'Deployment' in namespace
+    'boutique'
+  Changes detected in 'boutique-config' of type 'CONFIGMAP' in namespace
+    'boutique'; updated 'vitrine' of type 'Deployment' in namespace 'boutique'

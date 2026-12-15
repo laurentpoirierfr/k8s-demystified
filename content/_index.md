@@ -100,6 +100,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **D** [Les pièges classiques et les idées reçues](docs/annexes/pieges/) : ce qui surprend tout le monde la première fois.
 - **E** [Kubernetes, une API avant tout : rusternetes](docs/annexes/rusternetes/) : une réimplémentation de Kubernetes en Rust, dans sa propre VM ; la boutique telle quelle, la console, les écarts.
 - **F** [Installer le plugin Helmfile d'Argo CD](docs/annexes/argocd-helmfile/) : le conteneur annexe du repo-server, le vérifier, le dépanner (chapitre V.6).
+- **G** [Redémarrer quand la configuration change : Reloader](docs/annexes/reloader/) : un ConfigMap ou un Secret modifié, et les pods qui l'utilisent redémarrent d'eux-mêmes (chapitres III.1 et V.5).
 
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une
 partie l'ouvre, et les liens en bas de page mènent au chapitre précédent ou

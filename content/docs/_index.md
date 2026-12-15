@@ -61,3 +61,4 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **D** [Les pièges classiques et les idées reçues](annexes/pieges/)
 - **E** [Kubernetes, une API avant tout : rusternetes](annexes/rusternetes/)
 - **F** [Installer le plugin Helmfile d'Argo CD](annexes/argocd-helmfile/)
+- **G** [Redémarrer quand la configuration change : Reloader](annexes/reloader/)

@@ -1,0 +1,32 @@
+
+== 1. La boutique suit le Secret postgres
+$ kubectl -n boutique annotate deploy boutique \
+    secret.reloader.stakater.com/reload=postgres
+deployment.apps/boutique annotated
+  révision 1 ; empreinte du Secret : 47c45713f412
+
+== 2. Le mot de passe change dans Vault
+  secret/boutique/postgres, version 2
+  Secret postgres mis à jour par ESO 2 s plus tard
+  révision 2 de la boutique 2 s plus tard
+  90 s de requêtes pendant ce temps :
+  733 × 200
+  boutique-78746f8cd7-k6xz4 0/1 Running 83s
+  boutique-7b9f5768c5-9bt7p 1/1 Running 2m7s
+  boutique-7b9f5768c5-q5bd7 1/1 Running 2m7s
+$ kubectl -n boutique get deploy boutique
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+boutique   2/2     1            2           2m7s
+  le journal de boutique-78746f8cd7-k6xz4 :
+    failed to connect to `user=postgres database=`: 10.111.169.95:5432
+    (postgres): tls error: server refused TLS connection 10.111.169.95:5432
+    (postgres): failed SASL auth: FATAL: password authentication failed for
+    user "postgres" (SQLSTATE 28P01)
+
+== 3. Le mot de passe changé aussi dans PostgreSQL
+  ALTER USER postgres PASSWORD …, par psql
+  mise à jour terminée 16 s plus tard
+  60 s de requêtes pendant ce temps :
+  514 × 200
+  boutique-78746f8cd7-k6xz4 1/1 Running 2m23s
+  boutique-78746f8cd7-rmfxr 1/1 Running 48s
