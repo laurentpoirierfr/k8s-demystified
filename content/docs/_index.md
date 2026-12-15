@@ -41,6 +41,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **IV.3** [Logs, métriques et observabilité](exploitation/observabilite/)
 - **IV.4** [Namespaces, RBAC et sécurité](exploitation/securite/)
 - **IV.5** [Service mesh avec Istio](exploitation/istio/)
+- **IV.6** [Les traces : OpenTelemetry et Tempo](exploitation/traces/)
 
 **[Partie V — Industrialiser](industrialisation/)**
 
