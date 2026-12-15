@@ -1,0 +1,61 @@
+
+== 1. Ce qui tourne
+$ kubectl get deploy,svc -n boutique
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/boutique   2/2     2            2           51s
+deployment.apps/postgres   1/1     1            1           51s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/boutique   ClusterIP   10.111.107.1   <none>        80/TCP     51s
+service/postgres   ClusterIP   10.107.37.13   <none>        5432/TCP   51s
+$ kubectl get pods -n boutique -l app=boutique -o \
+    custom-columns=NOM:.metadata.name,ÉTAT:.status.phase,NŒUD:.spec.nodeName
+NOM                         ÉTAT      NŒUD
+boutique-7b9f5768c5-58sp7   Running   node01
+boutique-7b9f5768c5-w46sf   Running   controlplane
+
+== 2. Le détail d'un objet
+$ kubectl describe deploy boutique -n boutique | sed -n \
+    '/^Replicas/,/^Pod Template/p'
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0
+unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+$ kubectl get deploy boutique -n boutique -o \
+    jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+ghcr.io/laurentpoirierfr/boutique:0.4.0
+
+== 3. Les journaux
+$ kubectl logs -l app=boutique -n boutique --prefix --tail=1 | grep -o \
+    '^\[[^]]*\]\|"msg":"[^"]*"' | paste -d ' ' - -
+[pod/boutique-7b9f5768c5-w46sf/boutique] "msg":"requête"
+[pod/boutique-7b9f5768c5-58sp7/boutique] "msg":"prêt"
+$ kubectl logs -l app=boutique -n boutique --since=5m | grep -c \
+    '"code":200'
+4
+
+== 4. Les événements, la consommation
+$ kubectl get events -n boutique --sort-by=.lastTimestamp -o \
+    custom-columns=RAISON:.reason,OBJET:.involvedObject.name | tail -4
+Unhealthy               postgres-7bf89944bd-rzgwp
+Unhealthy               postgres-7bf89944bd-rzgwp
+Unhealthy               boutique-7b9f5768c5-w46sf
+Unhealthy               boutique-7b9f5768c5-58sp7
+$ kubectl top pods -n boutique --sort-by=memory
+NAME                        CPU(cores)   MEMORY(bytes)
+postgres-7bf89944bd-rzgwp   25m          29Mi
+boutique-7b9f5768c5-58sp7   1m           6Mi
+boutique-7b9f5768c5-w46sf   1m           6Mi
+client                      0m           0Mi
+
+== 5. La documentation, sans quitter le terminal
+$ kubectl explain deploy.spec.replicas | grep -v '^$'
+GROUP:      apps
+KIND:       Deployment
+VERSION:    v1
+FIELD: replicas <integer>
+DESCRIPTION:
+    Number of desired pods. This is a pointer to distinguish between explicit
+    zero and not specified. Defaults to 1.

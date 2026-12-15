@@ -1,0 +1,49 @@
+
+== 1. Entrer dans un pod
+$ kubectl exec -n boutique client -- curl -s boutique/produits/1
+{"id":1,"nom":"Moulin à café","prix_centimes":4990,"stock":3}
+$ kubectl exec -n boutique deploy/postgres -- psql -U postgres -tAc \
+    'select version()' | cut -c1-60
+PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Al
+la boutique est distroless : pas de shell
+$ kubectl exec -n boutique boutique-7b9f5768c5-fbcj8 -- sh -c true
+executable file `sh` not found in $PATH: No such file or directory
+command terminated with exit code 255
+
+== 2. Copier un fichier
+$ kubectl cp boutique/client:/etc/resolv.conf resolv.conf && cat \
+    resolv.conf
+tar: removing leading '/' from member names
+search boutique.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.96.0.10
+options ndots:5
+
+== 3. Joindre un Service depuis le poste
+$ kubectl port-forward -n boutique svc/boutique 18080:80 &
+Forwarding from 127.0.0.1:18080 -> 8080
+$ curl -s -o /dev/null -w '%{http_code}\n' localhost:18080/readyz
+200
+
+== 4. Dépanner : un conteneur éphémère, un pod jetable
+$ kubectl debug -n boutique boutique-7b9f5768c5-fbcj8 \
+    --image=docker.io/library/busybox:1.37 --target=boutique \
+    --container=enquete --quiet -- ps
+$ kubectl logs -n boutique boutique-7b9f5768c5-fbcj8 -c enquete
+PID   USER     TIME  COMMAND
+    1 65532     0:00 /boutique
+   11 root      0:00 ps
+$ kubectl run -n boutique jetable --rm -i --restart=Never --quiet \
+    --image=docker.io/library/busybox:1.37 -- sh -c 'sleep 3; wget -qO- \
+    boutique/produits/2'
+{"id":2,"nom":"Théière en fonte","prix_centimes":3500,"stock":10}
+
+== 5. Où suis-je, et qu'ai-je le droit de faire ?
+$ kubectl config get-contexts -o name
+kubernetes-admin@kubernetes
+$ kubectl config current-context
+kubernetes-admin@kubernetes
+$ kubectl auth can-i delete pods -n boutique
+yes
+$ kubectl auth can-i delete pods -n boutique \
+    --as=system:serviceaccount:boutique:default
+no

@@ -82,7 +82,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`) : les commandes du quotidien sur une page.
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
   - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)
   - [x] C.2 Le labo complet : k8s-provisioner (monté et vérifié, v0.9.1 : 34 min, 19 Go, 77 pods)
@@ -114,6 +113,10 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 ## Fait
 
+- [x] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`, v0.31.0, labo complet)
+  - [x] B.1 Lire, B.2 Agir, B.3 Entrer, joindre, dépanner : un tableau « Pour… / Commande » par page
+  - [x] Chaque page : les commandes lancées sur la boutique du III.5 (`demo.sh`), sorties citées
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **A Glossaire** (`annexes/glossaire/`, v0.30.0, labo complet)
   - [x] A.1 Le cluster et ses objets (parties I et II), A.2 Faire tourner l'application (III et IV), A.3 Industrialiser (V) : une phrase par terme, lien vers le chapitre
   - [x] Chaque page : ses objets lus dans le labo par `objets.sh` (kubectl api-resources : nom court, API, espace de noms) ; 268 types dont 195 par des CRD

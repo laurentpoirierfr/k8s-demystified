@@ -110,6 +110,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | A.1 | [`content/docs/annexes/glossaire/cluster/demo.sh`](content/docs/annexes/glossaire/cluster/demo.sh) | labo complet : objets du cluster (nom court, API, espace de noms), 268 types dont 195 par des CRD |
 | A.2 | [`content/docs/annexes/glossaire/application/demo.sh`](content/docs/annexes/glossaire/application/demo.sh) | labo complet : objets de configuration, stockage, exposition, dimensionnement, sécurité |
 | A.3 | [`content/docs/annexes/glossaire/industrialiser/demo.sh`](content/docs/annexes/glossaire/industrialiser/demo.sh) | labo complet : objets d'Argo CD, de Flux et des secrets externes |
+| B.1 | [`content/docs/annexes/aide-memoire-kubectl/lire/demo.sh`](content/docs/annexes/aide-memoire-kubectl/lire/demo.sh) | labo complet : get, custom-columns, describe, jsonpath, logs -l --prefix, events, top, explain |
+| B.2 | [`content/docs/annexes/aide-memoire-kubectl/agir/demo.sh`](content/docs/annexes/aide-memoire-kubectl/agir/demo.sh) | labo complet : diff, apply, scale, set env, label, annotate, patch, rollout history, undo, restart, delete |
+| B.3 | [`content/docs/annexes/aide-memoire-kubectl/entrer/demo.sh`](content/docs/annexes/aide-memoire-kubectl/entrer/demo.sh) | labo complet : exec, cp, port-forward, debug (conteneur éphémère), run --rm, contextes, auth can-i |
 | F.1 | [`content/docs/annexes/argocd-helmfile/installer/demo.sh`](content/docs/annexes/argocd-helmfile/installer/demo.sh) | labo complet : installation du plugin helmfile dans le repo-server d'Argo CD |
 | F.2 | [`content/docs/annexes/argocd-helmfile/verifier/demo.sh`](content/docs/annexes/argocd-helmfile/verifier/demo.sh) | labo complet : mauvais nom de plugin, journal du plugin, plugin retiré puis remis |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
