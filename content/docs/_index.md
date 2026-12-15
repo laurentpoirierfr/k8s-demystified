@@ -49,6 +49,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **V.3** [CI/CD et GitOps](industrialisation/gitops/)
 - **V.4** Cloud managé ou on-premise ?
 - **V.5** [Secrets externes avec External Secrets Operator](industrialisation/external-secrets/)
+- **V.6** [Helmfile dans Argo CD](industrialisation/argocd-helmfile/)
 
 **[Annexes](annexes/)**
 
@@ -56,3 +57,4 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **B** Aide-mémoire kubectl
 - **C** [Monter un labo local](annexes/labo-local/)
 - **D** Les pièges classiques et les idées reçues
+- **F** [Installer le plugin Helmfile d'Argo CD](annexes/argocd-helmfile/)

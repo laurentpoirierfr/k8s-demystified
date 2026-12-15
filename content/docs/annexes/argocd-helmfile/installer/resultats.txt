@@ -1,0 +1,29 @@
+
+== 1. Le repo-server, avant
+  argocd-repo-server quay.io/argoproj/argocd:v3.6.2
+
+== 2. L'installation
+$ labo/argocd-helmfile.sh installe
+  plugin helmfile installé : helmfile argocd-repo-server
+  helmfile ghcr.io/helmfile/helmfile:v1.8.3@sha256:4b48dff92783…
+  argocd-repo-server quay.io/argoproj/argocd:v3.6.2
+
+== 3. Le conteneur helmfile
+  utilisateur : uid=999(999) gid=0(root) groups=0(root)
+  helmfile v1.8.3 ; helm v4.3.1+gc0d08d0
+  $ cat /home/argocd/cmp-server/config/plugin.yaml
+    apiVersion: argoproj.io/v1alpha1
+    kind: ConfigManagementPlugin
+    metadata:
+      name: helmfile
+    spec:
+      discover:                   # un dossier avec ce fichier est pour moi
+        fileName: helmfile.yaml.gotmpl
+      generate:                   # les manifestes, sur la sortie standard
+        command: [sh, -c]
+        args:                     # ENVIRONNEMENT : donné par l'Application
+          - >-
+            helmfile --environment "${ARGOCD_ENV_ENVIRONNEMENT:-recette}"
+            template --quiet --skip-tests --include-crds
+  $ ls /home/argocd/cmp-server/plugins
+    helmfile.sock

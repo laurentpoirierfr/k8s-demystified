@@ -1,0 +1,30 @@
+# L'Application Argo CD de la production, rendue par le plugin helmfile : ce
+# dépôt, ce dossier, cet environnement.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: boutique-production
+  namespace: argocd
+  labels: {livre: v6}
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io/background
+spec:
+  project: default
+  source:
+    repoURL: https://gitea.lab.internal:3000/labadmin/boutique-helmfile.git
+    targetRevision: main
+    path: helmfile                # le dossier du helmfile.yaml.gotmpl
+    plugin:
+      name: helmfile              # le plugin de l'annexe F
+      env:
+        - name: ENVIRONNEMENT     # lu par le plugin : ARGOCD_ENV_ENVIRONNEMENT
+          value: production
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: boutique-production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true              # ce que helmfile seul ne faisait pas (V.2.2)
+    syncOptions:
+      - CreateNamespace=true      # createNamespace du helmfile n'est pas rendu

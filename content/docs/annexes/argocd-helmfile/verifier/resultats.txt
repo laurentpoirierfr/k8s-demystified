@@ -1,0 +1,23 @@
+
+== 1. Un nom de plugin qui n'existe pas
+  spec.source.plugin.name : helmfil
+  boutique-recette : , , révision 
+    could not find cmp-server plugin with name "helmfil"
+    dial unix …/plugins/helmfil.sock: connect: no such file or directory
+
+== 2. Le bon nom, et le journal du plugin
+  boutique-recette : Synced, Healthy, révision def1bc1
+    Generating manifests with deadline 59.764159043s from now
+    sh -c "helmfile --environment "${ARGOCD_ENV_ENVIRONNEMENT:-recette}" temp…
+    Plugin command successful
+
+== 3. Le plugin retiré, puis remis
+  plugin helmfile retiré : argocd-repo-server
+  boutique-recette, relue : Synced, Healthy, révision def1bc1
+    could not find cmp-server plugin with name "helmfile"
+    dial unix …/plugins/helmfile.sock: connect: no such file or directory
+  toujours là : boutique 1/1
+  toujours là : boutique-postgres 1/1
+  toujours là : vitrine-podinfo 1/1
+  plugin helmfile installé : helmfile argocd-repo-server
+  5 s après la réinstallation : Synced, Healthy, révision def1bc1

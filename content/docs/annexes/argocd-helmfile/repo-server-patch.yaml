@@ -1,0 +1,36 @@
+# Le conteneur annexe du plugin, ajouté au Deployment argocd-repo-server :
+# l'image de Helmfile, lancée par argocd-cmp-server (copié par le conteneur
+# d'initialisation copyutil d'Argo CD dans le volume var-files).
+spec:
+  template:
+    spec:
+      containers:
+        - name: helmfile
+          image: HELMFILE_IMAGE           # remplacé par versions.env
+          command: [/var/run/argocd/argocd-cmp-server]
+          env:                            # Helm écrit sous /tmp, pas /helm
+            - {name: HOME, value: /tmp}
+            - {name: HELM_CACHE_HOME, value: /tmp/helm/cache}
+            - {name: HELM_CONFIG_HOME, value: /tmp/helm/config}
+            - {name: HELM_DATA_HOME, value: /tmp/helm/data}
+          securityContext:                # l'utilisateur d'Argo CD
+            runAsNonRoot: true
+            runAsUser: 999
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: var-files, mountPath: /var/run/argocd}
+            - {name: plugins, mountPath: /home/argocd/cmp-server/plugins}
+            - name: cmp-helmfile
+              mountPath: /home/argocd/cmp-server/config/plugin.yaml
+              subPath: plugin.yaml
+            - {name: cmp-tmp, mountPath: /tmp}
+      volumes:
+        - name: cmp-helmfile
+          configMap: {name: argocd-cmp-helmfile}
+        - name: cmp-tmp
+          emptyDir: {}

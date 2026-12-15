@@ -13,3 +13,4 @@ Déployer de façon reproductible, en production.
 - **V.3** [CI/CD et GitOps](gitops/) : de la construction de l'image par GitHub Actions au déploiement par Argo CD, en GitOps.
 - **V.4** Cloud managé ou on-premise ? : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
 - **V.5** [Secrets externes avec External Secrets Operator](external-secrets/) : garder les mots de passe dans Vault, hors de git, et les recopier en Secrets.
+- **V.6** [Helmfile dans Argo CD](argocd-helmfile/) : faire lire un helmfile à Argo CD par un plugin, et ce que l'on y perd.
