@@ -78,12 +78,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie III — Faire tourner une vraie application (`content/docs/application/`)
 
-- [ ] **Reloader** (<https://github.com/stakater/Reloader>) : redémarrer les pods quand leur ConfigMap
-      ou leur Secret change. Prolonge III.1 (variable et subPath jamais mis à jour, nom à empreinte
-      Kustomize) et V.5 (un Secret renouvelé par ESO ou Vault) : annotation `reloader.stakater.com/auto`,
-      redémarrage progressif mesuré, comparaison avec le nom à empreinte. Page en plus de III.1,
-      ou annexe ; à décider. Installation par Helm dans le labo complet (version à figer dans `versions.env`)
-
 ### Partie IV — Exploiter au quotidien (`content/docs/exploitation/`)
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
@@ -160,7 +154,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [x] V.5.2 La rotation : Secret suivi en 9 s, pods en place inchangés, nouvelle copie refusée par PostgreSQL, ALTER USER puis redémarrage (`demo.sh`)
   - [x] V.5.3 Qui lit quoi, et quel outil : autre espace de noms refusé (`namespace not authorized`), ESO et Vault Secrets Operator côte à côte ; cas d'usage ESO, VSO, injecteur, CSI, Sealed Secrets et SOPS (`demo.sh`)
   - [x] Schéma `coffre.svg` (clair et sombre)
-  - [ ] Plus tard : retirer les mots de passe en clair des chapitres précédents (ils restent pour que chaque chapitre se lise seul) ; secrets dynamiques de Vault (`VaultDynamicSecret`, moteur database) ; Reloader
+  - [ ] Plus tard : retirer les mots de passe en clair des chapitres précédents (ils restent pour que chaque chapitre se lise seul) ; secrets dynamiques de Vault (`VaultDynamicSecret`, moteur database) ; Reloader (fait : annexe G)
   - [x] Relecture, puis fusion dans `develop`
 - [x] **V.3 CI/CD et GitOps** (`industrialisation/gitops/`, v0.25.0, labo complet)
   - [x] V.3.1 De git à l'image : exécutions réelles du workflow boutique, étapes de la 0.4.0 (tests 34 s, images 272 s), liste de manifestes amd64/arm64, latest (`demo.sh`)
@@ -182,6 +176,16 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [x] V.1.3 version et appVersion : tag forcé, helm list ment (0.4.0 annoncé, 0.3.0 en service) ; helm package --app-version ; la charte Traefik 43.1.0 / v3.8.0 ; Helm ou Kustomize (`demo.sh`)
   - [x] Schémas `kustomize.svg`, `helm.svg` (clair et sombre)
   - [x] Archives : notes Helm reprises (chart, release, dépôt, upgrade, rollback) ; le dépôt stable et mysql des archives ne sont pas repris
+  - [x] Relecture, puis fusion dans `develop`
+- [x] **G Redémarrer quand la configuration change : Reloader** (`annexes/reloader/`, v0.35.0, labo complet)
+  - [x] Installation : charte Helm stakater/reloader 2.2.21 (Reloader v1.4.25, `RELOADER_CHART_VERSION`),
+        `reloader.sh`, `reloader-valeurs.yaml`
+  - [x] G.1 Installer, s'abonner : sans Reloader rien ne bouge (60 s) ; annotation auto, révision en 2 s, à jour en 5 s,
+        variable STAKATER_…_CONFIGMAP, journal (`demo.sh`, schéma `cycle.svg`)
+  - [x] G.2 Choisir ce qui redémarre : auto ignore un ConfigMap non utilisé, reload par nom ; 324 × 200 pendant un
+        redémarrage ; PGHOST faux : copie jamais prête, 339 × 200, retour à la bonne valeur = ancien ReplicaSet (révision 4) (`demo.sh`)
+  - [x] G.3 Un secret tourné : Vault → ESO → Reloader en 2 s ; copie refusée par PostgreSQL ; ALTER USER, fini en 16 s ;
+        1 247 requêtes en 200 ; tableau des autres façons (fichier, Kustomize, Helm checksum, VSO) (`demo.sh`)
   - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.6 Les traces : OpenTelemetry et Tempo** (`exploitation/traces/`, v0.34.0, labo complet)
   - [x] Boutique 0.5.0 : SDK OpenTelemetry (`telemetrie.go`, variables `OTEL_*`), otelhttp (sans sondes ni /metrics),

@@ -121,9 +121,12 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | D.3 | [`content/docs/annexes/pieges/reseau/demo.sh`](content/docs/annexes/pieges/reseau/demo.sh) | labo complet : sélecteur fautif, mauvais targetPort, pod sans contrôleur, PID 1 sourd à SIGTERM (32 s contre 1 s) |
 | E.1 | [`content/docs/annexes/rusternetes/api/demo.sh`](content/docs/annexes/rusternetes/api/demo.sh) | VM rusternetes : deux serveurs d'API, la boutique telle quelle, sonde, ReplicaSet, rollout undo |
 | E.2 | [`content/docs/annexes/rusternetes/console/demo.sh`](content/docs/annexes/rusternetes/console/demo.sh) | VM rusternetes : la boutique en marche, huit captures de la console (Chrome sans interface) |
-| E.3 | [`content/docs/annexes/rusternetes/ecarts/demo.sh`](content/docs/annexes/rusternetes/ecarts/demo.sh) | VM rusternetes : colonnes de kubectl, authentification coupée, NetworkPolicy, journaux précédents |
+| E.3 | [`content/docs/annexes/rusternetes/ecarts/demo.sh`](content/docs/annexes/rusternetes/ecarts/demo.sh) | VM rusternetes : colonnes de kubectl, authentification coupée, NetworkPolicy, liveness sans redémarrage, noms de conteneurs |
 | F.1 | [`content/docs/annexes/argocd-helmfile/installer/demo.sh`](content/docs/annexes/argocd-helmfile/installer/demo.sh) | labo complet : installation du plugin helmfile dans le repo-server d'Argo CD |
 | F.2 | [`content/docs/annexes/argocd-helmfile/verifier/demo.sh`](content/docs/annexes/argocd-helmfile/verifier/demo.sh) | labo complet : mauvais nom de plugin, journal du plugin, plugin retiré puis remis |
+| G.1 | [`content/docs/annexes/reloader/installer/demo.sh`](content/docs/annexes/reloader/installer/demo.sh) | labo complet : Reloader installé, ConfigMap changé sans puis avec l'annotation auto |
+| G.2 | [`content/docs/annexes/reloader/cibler/demo.sh`](content/docs/annexes/reloader/cibler/demo.sh) | labo complet : auto et reload, requêtes pendant un redémarrage, configuration fausse |
+| G.3 | [`content/docs/annexes/reloader/rotation/demo.sh`](content/docs/annexes/reloader/rotation/demo.sh) | labo complet : mot de passe tourné dans Vault, ESO, Reloader, puis PostgreSQL |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
 
 ## Construire

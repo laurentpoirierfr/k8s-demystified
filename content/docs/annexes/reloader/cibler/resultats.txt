@@ -1,0 +1,38 @@
+
+== 1. auto : ce que le pod utilise
+  boutique : reloader.stakater.com/auto=true ; révision 1
+$ kubectl -n boutique patch configmap promotions --type=merge -p \
+    '{"data":{"code":"NOEL20"}}'
+configmap/promotions patched
+  20 s plus tard : révision de la boutique 1
+
+== 2. reload : un ConfigMap nommé
+$ kubectl -n boutique annotate deploy vitrine \
+    configmap.reloader.stakater.com/reload=promotions
+deployment.apps/vitrine annotated
+$ kubectl -n boutique patch configmap promotions --type=merge -p \
+    '{"data":{"code":"NOEL30"}}'
+configmap/promotions patched
+  vitrine : révision 2 ; boutique : révision 1
+  Changes detected in 'promotions' of type 'CONFIGMAP' in namespace
+    'boutique'; updated 'vitrine' of type 'Deployment' in namespace 'boutique'
+
+== 3. Pendant un redémarrage
+  40 s de requêtes ; DELAI_ARRET change au bout de 5 s
+  324 × 200
+  boutique : révision 2
+
+== 4. Une configuration fausse
+  PGHOST passe à « introuvable » dans le ConfigMap
+  Reloader : révision 3 ; 40 s de requêtes
+  339 × 200
+  boutique-54f64b9478-lsz7f 1/1 Running 73s
+  boutique-54f64b9478-xfgb2 1/1 Running 75s
+  boutique-6dd6fdf859-b7txp 0/1 Running 40s
+$ kubectl -n boutique get deploy boutique
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+boutique   2/2     1            2           2m1s
+  PGHOST revient à « postgres »
+  révision 4 :
+  boutique-54f64b9478-lsz7f 1/1 Running 80s
+  boutique-54f64b9478-xfgb2 1/1 Running 82s
