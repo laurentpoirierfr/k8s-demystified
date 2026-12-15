@@ -82,6 +82,18 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
+- [ ] **V.8 Écrire un opérateur pour la boutique** (`industrialisation/operateur/`, labo complet)
+  - [ ] Le côté Kubernetes : CustomResourceDefinition `Boutique` (image, copies, base, configuration), boucle de
+        réconciliation (crée Deployment, Service, ConfigMap ; ownerReferences ; status et conditions), RBAC de
+        l'opérateur, finalizer, ce que fait `kubectl get boutiques`
+  - [ ] Démonstration : l'opérateur dans le labo complet ; modifier `spec.copies`, supprimer le Deployment à la main
+        (recréé), supprimer la Boutique (tout part) ; comparer avec Helm (V.1) et les opérateurs déjà vus (ESO, VSO,
+        cert-manager, Prometheus)
+  - [ ] Le code Go (controller-runtime, Kubebuilder, envtest) n'est pas répété : renvoi au livre Go Demystified,
+        chapitre V.16 « Kubernetes : écrire un opérateur »
+        (<https://laurentpoirierfr.github.io/golang-demystified/docs/approfondissements/kubernetes/>)
+  - [ ] Lien aussi depuis le glossaire (entrée « opérateur », annexe A.1) et depuis l'introduction de la Partie V
+
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
   - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)
   - [x] C.2 Le labo complet : k8s-provisioner (monté et vérifié, v0.9.1 : 34 min, 19 Go, 77 pods)
@@ -196,10 +208,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
         (le temps dans l'UPDATE), calcul (un span seul : le temps dans le code) (`demo.sh`)
   - [x] IV.6.3 Échantillonner, propager : 200 → 200 traces, 10 % → ~20, journal 200 trace_id ; traceparent 01/00
         suivi (10/0), racine absente (`demo.sh`)
-  - [ ] Plus tard : tail sampling dans le collecteur (garder erreurs et lenteurs) ; lien Loki → Tempo dans Grafana
-        (derived field sur trace_id) ; métriques exemplaires
-  - [ ] Labo : les horloges des VM retardent d'environ 2 min sur le poste (vu le 15 décembre 2026) ; les démonstrations
-        filtrent sur l'heure du cluster (création de l'espace de noms). Vérifier chrony / NTP dans k8s-provisioner
+  - [x] Lien Loki → Tempo dans Grafana : champ dérivé `"trace_id":"(\w+)"` (`grafana.sh`), captures connectées
+        par Chrome sans interface et CDP (`capture.py`, sans bibliothèque tierce) ; Grafana OOMKilled à 512 Mi → 1 Gi
+  - [x] Tail sampling dans le collecteur (`tail-sampling.yaml`, IV.6.3 section 4) : erreurs et lenteurs toutes gardées,
+        ~10 % du reste ; configuration d'origine remise
+  - [ ] Plus tard : métriques exemplaires (exemplars), deux étages de collecteurs (loadbalancing)
+  - [x] Labo : les horloges des VM retardaient d'environ 2 min (VBoxService ne remet l'heure qu'au-delà de 20 min
+        d'écart) : seuil à 1 s, `labo/labo-complet.sh horloges` (`make labo-complet-horloges`, appelé par `demarre`),
+        Vagrantfile de rusternetes ; annexe C.2 (v0.36.0)
   - [x] Relecture, puis fusion dans `develop`
 - [x] **IV.5 Service mesh avec Istio** (`exploitation/istio/`, v0.22.0, labo complet)
   - [x] IV.5.1 Le sidecar et le mTLS : 2/2, istio-init, identité SPIFFE (sa/caisse), PERMISSIVE puis STRICT (témoin rejeté) (`demo.sh`)

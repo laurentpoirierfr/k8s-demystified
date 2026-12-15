@@ -12,6 +12,7 @@
 #   labo/labo-complet.sh arrete     arrête les VM (vagrant halt)
 #   labo/labo-complet.sh supprime   supprime les VM (vagrant destroy)
 #   labo/labo-complet.sh redimensionne  applique la mémoire du livre à controlplane (vagrant reload)
+#   labo/labo-complet.sh horloges   remet les VM à l'heure du poste, et règle leur synchronisation
 #
 # Prérequis : VirtualBox 7+, Vagrant 2.4+, Go 1.27+, kubectl ; 23 Go de
 # mémoire et 10 processeurs pour les quatre VM. La configuration de l'hôte
@@ -66,6 +67,29 @@ redimensionne() {
 	KUBECONFIG=$KUBECONFIG_LABO kubectl wait --for=condition=Ready node/controlplane --timeout=600s
 }
 
+# Les VM règlent leur heure par les additions de VirtualBox (VBoxService),
+# qui écartent systemd-timesyncd. Par défaut, VBoxService ne remet l'horloge
+# d'un coup qu'au-delà de 20 minutes d'écart, et rattrape lentement en deçà :
+# après une mise en veille du poste, les VM ont gardé deux minutes de retard
+# pendant des heures (constaté au chapitre IV.6). Seuil à une seconde, et
+# remise à l'heure au réveil d'une VM.
+VMS="Storage Master Node01 Node02"
+horloges() {
+	local vm m v
+	for vm in $VMS; do
+		VBoxManage guestproperty set "$vm" "/VirtualBox/GuestAdd/VBoxService/--timesync-set-threshold" 1000
+		VBoxManage guestproperty set "$vm" "/VirtualBox/GuestAdd/VBoxService/--timesync-set-on-restore" 1
+	done
+	for m in storage controlplane node01 node02; do
+		(cd "$depot/vagrant" && GOWORK=off vagrant ssh "$m" -c 'sudo systemctl restart vboxadd-service' 2>/dev/null)
+	done
+	sleep 10
+	for m in storage controlplane node01 node02; do
+		v=$(cd "$depot/vagrant" && GOWORK=off vagrant ssh "$m" -c 'date -u +%s' 2>/dev/null | tr -d '\r')
+		echo "$m : écart avec le poste $(($(date -u +%s) - v)) s"
+	done
+}
+
 demarre() {
 	prerequis
 	[ -d "$depot/.git" ] || recupere
@@ -75,6 +99,7 @@ demarre() {
 	(cd "$depot/vagrant" && GOWORK=off vagrant up)
 	# MetalLB a besoin du mode promiscuité sur les cartes réseau des VM
 	(cd "$depot" && GOWORK=off go build -o build/k8s-provisioner . && ./build/k8s-provisioner vbox promisc)
+	horloges
 	kubeconfig
 	cat <<EOF
 
@@ -153,8 +178,9 @@ mdp) mdp "${2:-}" ;;
 arrete) (cd "$depot/vagrant" && vagrant halt) ;;
 supprime) (cd "$depot/vagrant" && vagrant destroy -f) ;;
 redimensionne) redimensionne ;;
+horloges) horloges ;;
 *)
-	sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
+	sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
 	exit 1
 	;;
 esac

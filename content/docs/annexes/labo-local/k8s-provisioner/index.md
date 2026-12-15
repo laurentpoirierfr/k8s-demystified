@@ -151,9 +151,20 @@ Ensuite :
 
 ```bash
 make labo-complet-etat       # les nœuds
+make labo-complet-horloges   # remet les VM à l'heure du poste
 make labo-complet-arrete     # arrête les VM (vagrant halt)
 make labo-complet-supprime   # les supprime (vagrant destroy)
 ```
+
+> [!NOTE]
+> Les VM règlent leur heure par les additions de VirtualBox, qui ne la
+> remettent d'un coup qu'au-delà de **20 minutes** d'écart, et la
+> rattrapent très lentement en deçà. Après une mise en veille du poste, les
+> VM ont gardé deux minutes de retard pendant des heures : de quoi fausser
+> une démonstration qui compare des heures (chapitre IV.6). `make
+> labo-complet` règle le seuil à une seconde ; sur un labo déjà monté,
+> `make labo-complet-horloges` fait le réglage, et affiche l'écart de
+> chaque VM.
 
 > [!WARNING]
 > Recréer le labo (`supprime`, puis `make labo-complet`) génère de nouvelles
