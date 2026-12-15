@@ -1,0 +1,14 @@
+# PostgreSQL vu de Vault (chapitre V.5.4) : Vault tourne hors de la grappe,
+# sur la VM storage ; il joint la base par ce port, ouvert sur chaque nœud.
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-vault
+  namespace: boutique
+spec:
+  type: NodePort
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      nodePort: 30432

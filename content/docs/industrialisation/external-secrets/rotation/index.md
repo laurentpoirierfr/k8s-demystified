@@ -83,8 +83,9 @@ qui gère lui-même la base.
 > C'est ce que font les **secrets dynamiques** de Vault : son moteur
 > `database` crée, pour chaque copie de la boutique, un utilisateur
 > PostgreSQL à durée de vie limitée, et le supprime à l'échéance. Plus de
-> mot de passe partagé, plus de rotation à organiser. Vault Secrets
-> Operator sait les demander (`VaultDynamicSecret`, page suivante).
+> mot de passe partagé, plus de rotation à organiser. ESO et Vault Secrets
+> Operator savent les demander (`VaultDynamicSecret`, page
+> [V.5.4](../dynamique/)).
 
 > [!NOTE]
 > Pour qu'un pod suive un Secret sans redémarrage manuel, il faut un

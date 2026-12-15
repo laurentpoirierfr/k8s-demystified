@@ -1,0 +1,41 @@
+# Des identifiants PostgreSQL neufs, demandés à Vault (chapitre V.5.4) : le
+# générateur VaultDynamicSecret lit boutique-db/creds/boutique, et chaque
+# lecture crée un utilisateur. L'ExternalSecret en fait le Secret postgres,
+# et en redemande à chaque refreshInterval.
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: VaultDynamicSecret
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  path: boutique-db/creds/boutique      # moteur database, rôle boutique
+  method: GET
+  provider:                             # comme le SecretStore de V.5.1
+    server: https://192.168.56.20:8200
+    caProvider:
+      type: Secret
+      name: vault-ca
+      key: ca.crt
+    auth:
+      kubernetes:
+        mountPath: kubernetes
+        role: boutique
+        serviceAccountRef:
+          name: boutique-secrets
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: postgres
+  namespace: boutique
+spec:
+  refreshInterval: 1m             # un nouvel utilisateur chaque minute
+  target:
+    name: postgres-dynamique      # clés username et password
+    creationPolicy: Owner
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: VaultDynamicSecret
+          name: postgres

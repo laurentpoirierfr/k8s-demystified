@@ -77,7 +77,8 @@ Les cas d'usage :
   d'une plateforme qui ne veut dépendre d'aucun coffre.
 - **Tout est dans Vault, et l'on veut tout Vault** : VSO. Les **secrets
   dynamiques** (`VaultDynamicSecret` : un utilisateur PostgreSQL à durée de
-  vie limitée, page V.5.2), les certificats de sa PKI (`VaultPKISecret`),
+  vie limitée, page [V.5.4](../dynamique/) ; ESO sait les demander, VSO
+  sait aussi renouveler leur bail), les certificats de sa PKI (`VaultPKISecret`),
   et le **redémarrage automatique** des Deployments quand un secret change
   (`rolloutRestartTargets`), qu'ESO laisse à un outil tiers.
 - **Aucun secret dans etcd** : l'injecteur de Vault, ou le pilote CSI. Le
@@ -103,22 +104,8 @@ mots de passe.
    Deployment de la boutique, et changer le mot de passe dans Vault. Que
    fait VSO ?
 
-## Ce qu'il faut retenir du chapitre
+## Et ensuite
 
-- **Un secret n'a rien à faire dans git**, pas même encodé en base64 : le
-  mot de passe de PostgreSQL y figurait dans 14 fichiers (V.5.1).
-- **ESO recopie le secret d'un coffre en Secret Kubernetes** ; git ne garde
-  que le SecretStore (où, et avec quelle identité) et l'ExternalSecret
-  (quoi, et sous quel nom).
-- **L'identité, c'est le compte de service** : Vault vérifie son jeton
-  auprès du serveur d'API ; un autre espace de noms est refusé
-  (`namespace not authorized`) (V.5.3).
-- **Une rotation a deux bouts** : le Secret suit en une dizaine de
-  secondes, mais les pods gardent l'ancienne valeur jusqu'au redémarrage,
-  et la base doit changer elle aussi (V.5.2).
-- **ESO pour la neutralité** entre coffres ; **VSO** pour tout Vault (secrets
-  dynamiques, PKI, redémarrage) ; **injecteur ou CSI** pour qu'aucun secret
-  ne passe par etcd.
-
-Le chapitre V.4 se demande où faire tourner tout cela : un cloud managé, ou
-son propre cluster.
+Toutes ces pages recopient un mot de passe **fixe**, qu'il faut faire
+tourner. La page suivante le supprime : Vault crée un utilisateur
+PostgreSQL à chaque demande, et ESO le lui demande chaque minute.
