@@ -1,0 +1,44 @@
+
+== 1. Ce que kubectl affiche
+labo complet :
+$ kubectl --kubeconfig ~/.kube/config-k8s-lab get nodes | head -2
+NAME           STATUS   ROLES           AGE   VERSION
+controlplane   Ready    control-plane   10d   v1.37.3
+rusternetes :
+$ kubectl get nodes
+NAME     AGE
+node-1   22m
+$ kubectl get deploy -n boutique
+NAME       AGE
+boutique   6s
+postgres   6s
+$ kubectl get deploy -n boutique -o \
+    custom-columns=NOM:.metadata.name,PRÊTES:.status.readyReplicas
+NOM        PRÊTES
+boutique   2
+postgres   1
+
+== 2. La sécurité par défaut
+$ kubectl auth can-i delete secrets -n boutique \
+    --as=system:serviceaccount:boutique:default
+yes
+  sans aucune identité, GET /api/v1/secrets : 6 Secrets
+  jeton de ServiceAccount d’un pod : JWT, signé en ES256
+
+== 3. Une NetworkPolicy « tout refuser »
+$ kubectl apply -f refuse-tout.yaml
+networkpolicy.networking.k8s.io/refuse-tout created
+$ kubectl exec -n boutique client -- curl -s -m 5 -o /dev/null -w \
+    '%{http_code}\n' boutique/produits
+000
+command terminated with exit code 28
+  (dans le labo complet, chapitre IV.4 : la requête expire)
+
+== 4. Les sondes, une copie bloquée
+$ kubectl exec -n boutique client -- curl -s -X POST 172.18.0.3:8080/panne
+{"panne":"plus aucune réponse"}
+
+  120 s plus tard (sonde liveness : 3 échecs de 5 s) :
+  prête : false, redémarrages : 0
+  adresse 172.18.0.3 : prête=false
+  adresse 172.18.0.2 : prête=true

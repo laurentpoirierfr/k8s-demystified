@@ -97,6 +97,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **B** [Aide-mémoire kubectl](docs/annexes/aide-memoire-kubectl/) : les commandes du quotidien sur une page.
 - **C** [Monter un labo local](docs/annexes/labo-local/) : le labo léger (minikube) des parties I et II, le labo complet (k8s-provisioner) des parties III à V.
 - **D** [Les pièges classiques et les idées reçues](docs/annexes/pieges/) : ce qui surprend tout le monde la première fois.
+- **E** [Kubernetes, une API avant tout : rusternetes](docs/annexes/rusternetes/) : une réimplémentation de Kubernetes en Rust, dans sa propre VM ; la boutique telle quelle, la console, les écarts.
 - **F** [Installer le plugin Helmfile d'Argo CD](docs/annexes/argocd-helmfile/) : le conteneur annexe du repo-server, le vérifier, le dépanner (chapitre V.6).
 
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une

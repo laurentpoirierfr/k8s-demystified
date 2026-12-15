@@ -58,4 +58,5 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **B** [Aide-mémoire kubectl](annexes/aide-memoire-kubectl/)
 - **C** [Monter un labo local](annexes/labo-local/)
 - **D** [Les pièges classiques et les idées reçues](annexes/pieges/)
+- **E** [Kubernetes, une API avant tout : rusternetes](annexes/rusternetes/)
 - **F** [Installer le plugin Helmfile d'Argo CD](annexes/argocd-helmfile/)

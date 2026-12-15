@@ -1,0 +1,9 @@
+# Annexe E.3 : la NetworkPolicy « tout refuser » du chapitre IV.4.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: refuse-tout
+  namespace: boutique
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]

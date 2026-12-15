@@ -1,0 +1,19 @@
+# Annexe E : une VM dédiée à rusternetes, à part du labo complet.
+# Debian 13 (la box du labo), Docker, Rust et Node ; rusternetes est
+# construit dans la VM, au commit figé de versions.env, par provision.sh.
+# À lancer par labo/rusternetes.sh, qui passe les variables.
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/debian-13"
+  config.vm.hostname = "rusternetes"
+  config.vm.network "private_network", ip: ENV.fetch("RUSTERNETES_IP", "192.168.56.40")
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "rusternetes"
+    vb.memory = 8192              # la compilation en release en a besoin
+    vb.cpus = 6
+  end
+  config.vm.provision "shell", path: "provision.sh",
+    env: {
+      "RUSTERNETES_REPO" => ENV.fetch("RUSTERNETES_REPO"),
+      "RUSTERNETES_REF" => ENV.fetch("RUSTERNETES_REF"),
+    }
+end

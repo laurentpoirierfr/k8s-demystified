@@ -110,3 +110,21 @@ labo-complet-plugin-helmfile: ## Installe le plugin Helmfile d'Argo CD dans le l
 
 labo-complet-supprime: ## Supprime les VM du labo complet
 	labo/labo-complet.sh supprime
+
+# --- Annexe E : rusternetes, dans sa propre VM ---------------------------------
+.PHONY: labo-rusternetes labo-rusternetes-etat labo-rusternetes-journal labo-rusternetes-arrete labo-rusternetes-supprime
+
+labo-rusternetes: ## Crée la VM de rusternetes, le construit et le lance (annexe E)
+	labo/rusternetes.sh demarre
+
+labo-rusternetes-etat: ## VM, service et nœuds de rusternetes
+	labo/rusternetes.sh etat
+
+labo-rusternetes-journal: ## Dernières lignes du service rusternetes
+	labo/rusternetes.sh journal
+
+labo-rusternetes-arrete: ## Arrête la VM de rusternetes
+	labo/rusternetes.sh arrete
+
+labo-rusternetes-supprime: ## Supprime la VM de rusternetes
+	labo/rusternetes.sh supprime

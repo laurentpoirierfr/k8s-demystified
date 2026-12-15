@@ -91,27 +91,21 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
         de certification) ; ajouter aussi le tableau au README et une cible `make labo-complet-urls` ; fait en v0.10.1 (`make labo-complet-urls`, `make labo-complet-mdp N=…`)
   - [x] C.3 Choisir son labo : minikube, kind, k3d, k8s-provisioner, cloud ; quel labo pour quelle partie
   - [x] Relecture, puis fusion dans `develop`
-- [ ] **E Kubernetes, une API avant tout : rusternetes** (`annexes/rusternetes/`) : <https://calfonso.github.io/rusternetes/>,
-      une réimplémentation de Kubernetes en Rust (Apache-2.0) : API server (Axum, RBAC, webhooks), planificateur,
-      gestionnaire de contrôleurs (« 31 control loops »), kubelet (API Docker), kube-proxy (iptables), kubectl ;
-      stockage etcd ou SQLite (Rhino, compatible etcd) ; cluster par Compose, ou un seul binaire
-      (`./rusternetes --data-dir ./cluster.db`). Relevé le 2026-12-14 sur la page du projet : « K8S v1.37.2 ·
-      462/462 PASS », chiffres annoncés par le projet, non vérifiés.
-  - [ ] Ce qu'il démontre pour le livre : Kubernetes est une **API** et un contrat (les tests de conformité de la
-        CNCF), pas un programme ; tout ce qui parle cette API se pilote avec le même kubectl et les mêmes
-        manifestes. À relier au chapitre II.1 (architecture) et au modèle déclaratif (II.2).
-  - [ ] Démonstration envisagée : la boutique (manifestes du III.5) appliquée telle quelle sur rusternetes ;
-        ce qui marche, ce qui manque (sondes, NetworkPolicy, CSI…) ; vérifier soi-même la conformité annoncée
-        (docs/CONFORMANCE.md du dépôt, rapport sonobuoy s'il existe)
-  - [ ] Code tiers : le construire et le lancer dans une VM du labo, jamais sur le poste ; figer la version
-        (étiquette ou commit) dans `versions.env`
-  - [ ] Captures de la console web intégrée (demandé le 2026-12-15) : les nôtres, prises par capture.sh sur la
-        console de rusternetes lancé dans une VM du labo, avec la boutique déployée (Overview, Topology, Workloads,
-        Networking, Storage, Events) ; à défaut, celles du projet (docs/screenshots/console-*.png du dépôt,
-        Apache-2.0, 3448×1922, à réduire), en citant la source. Le site est sombre seulement : pas de variante claire
-  - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 ## Fait
 
+- [x] **E Kubernetes, une API avant tout : rusternetes** (`annexes/rusternetes/`, v0.33.0, VM dédiée + labo complet)
+  - [x] VM dédiée (`labo/rusternetes/`, `make labo-rusternetes`) : Debian 13, Docker, Rust 1.100.1, Node ; commit a9e82f1 ;
+        de zéro en 29 min 47 s ; réseau Docker rusternetes-network ajouté (non créé par le binaire sans CNI)
+  - [x] E.1 La même API : v1.37.2, 1 nœud, 71 types ; la boutique du III.5 telle quelle, prête en 27 s, 20 × 200 ;
+        ReplicaSet, set env, rollout undo (révisions 2 3) (`demo.sh`, schéma `contrat.svg`)
+  - [x] E.2 La console : huit captures (Chrome sans interface, `labo/rusternetes/captures.sh` ; Firefox capture trop tôt),
+        thème sombre seulement (`demo.sh`, schéma `vm.svg`)
+  - [x] E.3 Ce qui diffère : colonnes NAME et AGE (sauf pods), --skip-auth (can-i : yes, Secrets lisibles sans identité,
+        jetons pourtant signés ES256), NetworkPolicy appliquée, readiness oui mais liveness ne relance pas (5 min),
+        conteneurs nommés sans l'espace de noms (pod recréé arrêté) (`demo.sh`)
+  - [ ] Plus tard : signaler au projet les deux écarts (liveness, noms de conteneurs) ; conformité non vérifiée
+        (Hydrophone, 1 h 38, cluster de deux nœuds avec etcd)
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`, v0.32.0, labo complet)
   - [x] D.1 Configuration et images : Secret base64, variable figée (fichier suivi en 0 à 2 s), yes et 1.10, busybox = latest et Always (`demo.sh`)
   - [x] D.2 Ressources et sondes : BestEffort, Pending (Insufficient cpu), OOMKilled 137, liveness sans startup → CrashLoopBackOff (`demo.sh`)

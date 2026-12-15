@@ -116,6 +116,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | D.1 | [`content/docs/annexes/pieges/configuration/demo.sh`](content/docs/annexes/pieges/configuration/demo.sh) | labo complet : Secret en base64, ConfigMap en variable figée, yes et 1.10 en YAML, image sans tag |
 | D.2 | [`content/docs/annexes/pieges/ressources/demo.sh`](content/docs/annexes/pieges/ressources/demo.sh) | labo complet : BestEffort, Pending pour toujours, OOMKilled 137, liveness trop pressée |
 | D.3 | [`content/docs/annexes/pieges/reseau/demo.sh`](content/docs/annexes/pieges/reseau/demo.sh) | labo complet : sélecteur fautif, mauvais targetPort, pod sans contrôleur, PID 1 sourd à SIGTERM (32 s contre 1 s) |
+| E.1 | [`content/docs/annexes/rusternetes/api/demo.sh`](content/docs/annexes/rusternetes/api/demo.sh) | VM rusternetes : deux serveurs d'API, la boutique telle quelle, sonde, ReplicaSet, rollout undo |
+| E.2 | [`content/docs/annexes/rusternetes/console/demo.sh`](content/docs/annexes/rusternetes/console/demo.sh) | VM rusternetes : la boutique en marche, huit captures de la console (Chrome sans interface) |
+| E.3 | [`content/docs/annexes/rusternetes/ecarts/demo.sh`](content/docs/annexes/rusternetes/ecarts/demo.sh) | VM rusternetes : colonnes de kubectl, authentification coupée, NetworkPolicy, journaux précédents |
 | F.1 | [`content/docs/annexes/argocd-helmfile/installer/demo.sh`](content/docs/annexes/argocd-helmfile/installer/demo.sh) | labo complet : installation du plugin helmfile dans le repo-server d'Argo CD |
 | F.2 | [`content/docs/annexes/argocd-helmfile/verifier/demo.sh`](content/docs/annexes/argocd-helmfile/verifier/demo.sh) | labo complet : mauvais nom de plugin, journal du plugin, plugin retiré puis remis |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |
@@ -168,6 +171,16 @@ Interfaces web du labo complet (après l'étape `sudo` de l'annexe C ;
 | Alertmanager | <https://alertmanager.lab.internal/> | aucun | — |
 | Kiali | <https://kiali.lab.internal/kiali/> | aucun (mode anonyme) | — |
 | Connexion unique (Keycloak) | bouton « Keycloak » de Grafana, Argo CD, Gitea | `k8sadmin` | `make labo-complet-mdp N=sso` |
+
+L'annexe E fait tourner [rusternetes](https://calfonso.github.io/rusternetes/),
+une réimplémentation de Kubernetes en Rust, dans sa propre VM (construit dans
+la VM, jamais sur le poste) :
+
+```bash
+make labo-rusternetes    # VirtualBox et Vagrant ; 8 Go de mémoire ; 30 min la première fois
+export KUBECONFIG=$HOME/.kube/config-rusternetes
+# console : http://192.168.56.40:6443/console/
+```
 
 L'application fil rouge, l'API de la boutique en Go et PostgreSQL, est décrite
 dans [`exemples/boutique/`](exemples/boutique/).
