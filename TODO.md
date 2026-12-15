@@ -163,7 +163,10 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [x] V.5.2 La rotation : Secret suivi en 9 s, pods en place inchangés, nouvelle copie refusée par PostgreSQL, ALTER USER puis redémarrage (`demo.sh`)
   - [x] V.5.3 Qui lit quoi, et quel outil : autre espace de noms refusé (`namespace not authorized`), ESO et Vault Secrets Operator côte à côte ; cas d'usage ESO, VSO, injecteur, CSI, Sealed Secrets et SOPS (`demo.sh`)
   - [x] Schéma `coffre.svg` (clair et sombre)
-  - [ ] Plus tard : retirer les mots de passe en clair des chapitres précédents (ils restent pour que chaque chapitre se lise seul) ; secrets dynamiques de Vault (`VaultDynamicSecret`, moteur database) ; Reloader (fait : annexe G)
+  - [x] V.5.4 Des identifiants à durée de vie (v0.38.0) : moteur database de Vault (NodePort vers PostgreSQL),
+        rôle `boutique_app`, rotate-root, `VaultDynamicSecret` d'ESO + Reloader (1 069 × 200 sur 4 min), révocation
+        (34 à 36 s d'erreurs) ; piège PGDATABASE ; `nettoie_tout` de vault.sh retire `set -e` (contourné)
+  - [ ] Plus tard : retirer les mots de passe en clair des chapitres précédents (ils restent pour que chaque chapitre se lise seul) ; Reloader (fait : annexe G)
   - [x] Relecture, puis fusion dans `develop`
 - [x] **V.3 CI/CD et GitOps** (`industrialisation/gitops/`, v0.25.0, labo complet)
   - [x] V.3.1 De git à l'image : exécutions réelles du workflow boutique, étapes de la 0.4.0 (tests 34 s, images 272 s), liste de manifestes amd64/arm64, latest (`demo.sh`)

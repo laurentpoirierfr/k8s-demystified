@@ -1,0 +1,56 @@
+
+== 1. Le moteur database de Vault
+  rôle boutique : CREATE ROLE … VALID UNTIL … IN ROLE boutique_app
+  durée de vie 2 min (10 min au plus, renouvellements compris)
+  révocation : pg_terminate_backend, puis DROP ROLE
+  lecture 1 : utilisateur v-root-boutique-ymXn…-1797359592, bail de 120 s
+  lecture 2 : utilisateur v-root-boutique-BVpT…-1797359592, bail de 120 s
+  dans PostgreSQL :
+  v-root-boutique-ymXn…-1797359592  expire 18:35:17
+  v-root-boutique-BVpT…-1797359592  expire 18:35:17
+
+== 2. Seul Vault connaît le mot de passe de l'administrateur
+  rotate-root : Vault a changé le mot de passe de postgres
+  le mot de passe du Secret postgres, essayé par le réseau :
+  connection to server at "postgres" (10.107.225.177), port 5432 failed:
+  FATAL:  password authentication failed for user "postgres"
+
+== 3. Des identifiants neufs chaque minute
+$ kubectl apply -f generateur.yaml
+vaultdynamicsecret.generators.external-secrets.io/postgres created
+externalsecret.external-secrets.io/postgres created
+  Secret postgres-dynamique : utilisateur v-kubernet-boutique-HWn6…-1797359593
+$ kubectl -n boutique patch deployment boutique --patch-file \
+    boutique-dynamique.yaml
+deployment.apps/boutique patched
+  la boutique est connectée en :
+  postgres : 1 connexion(s)
+  v-kubernet-boutique-HWn6…-1797359593 : 2 connexion(s)
+  pendant 4 minutes (toutes les 40 s) :
+  temps  utilisateur du Secret              révision    utilisateurs v-
+  0 s    v-kubernet-boutique-HWn6…-1797359593 2            3
+  40 s   v-kubernet-boutique-1w5y…-1797359653 3            5
+  81 s   v-kubernet-boutique-5H4X…-1797359653 4            5
+  121 s  v-kubernet-boutique-z2lN…-1797359713 5            3
+  161 s  v-kubernet-boutique-Deh7…-1797359773 6            2
+  201 s  v-kubernet-boutique-Deh7…-1797359773 6            2
+  242 s  v-kubernet-boutique-n0BU…-1797359834 7            2
+  réponses du client :
+    1069 × 200
+  PostgreSQL, maintenant :
+  v-kubernet-boutique-Deh7…-1797359773  expire 18:38:18
+  v-kubernet-boutique-n0BU…-1797359834  expire 18:39:19
+
+== 4. Tout révoquer
+$ vault PUT sys/leases/revoke-prefix/boutique-db/creds/boutique
+  utilisateurs v- dans PostgreSQL : 0
+  connexions de la boutique :
+  postgres : 1 connexion(s)
+  réponses après la révocation : 304, dont 58 en erreur
+  erreurs de la seconde 0 à la seconde 34
+    34 × 000
+    246 × 200
+    24 × 500
+  la boutique, reconnectée en :
+  postgres : 1 connexion(s)
+  v-kubernet-boutique-zKU0…-1797359954 : 2 connexion(s)

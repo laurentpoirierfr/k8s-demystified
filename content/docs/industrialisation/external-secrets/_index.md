@@ -27,6 +27,7 @@ machine `storage`, Vault Secrets Operator y est installé, et
 | Le mot de passe doit changer | versions dans Vault, `refreshInterval`, redémarrage, la base |
 | Une autre équipe veut le lire | le rôle de Vault, lié à un espace de noms |
 | ESO, VSO, injecteur ou CSI ? | qui fait quoi, et pour quel cas |
+| Ne plus avoir de mot de passe à faire tourner | secrets dynamiques, moteur database, `VaultDynamicSecret`, bail |
 
 Résultats clés des démonstrations :
 
@@ -40,6 +41,9 @@ Résultats clés des démonstrations :
 | Nouvelle copie, base inchangée | refusée : `password authentication failed` |
 | Autre espace de noms, même rôle | `namespace not authorized` |
 | Le même secret, par ESO et par VSO | même empreinte ; rotation suivie en 12 à 15 s |
+| Identifiants dynamiques, 4 min de trafic | 6 utilisateurs, 6 redémarrages, 1 069 réponses en 200 |
+| Ancien mot de passe administrateur, après `rotate-root` | refusé : seul Vault le connaît |
+| Tous les baux révoqués | utilisateurs supprimés, connexions coupées ; 34 à 36 s d'erreurs |
 
 ## Plan du chapitre
 
@@ -47,3 +51,5 @@ Résultats clés des démonstrations :
 2. [La rotation](rotation/) : ce qui suit, et ce qui ne suit pas.
 3. [Qui lit quoi, et quel outil](acces/) : la frontière de Vault, et ESO
    face aux outils de Vault.
+4. [Des identifiants à durée de vie](dynamique/) : le moteur database de
+   Vault, un utilisateur PostgreSQL par minute, et le bouton rouge.

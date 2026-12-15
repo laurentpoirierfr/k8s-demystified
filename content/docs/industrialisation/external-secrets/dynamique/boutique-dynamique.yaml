@@ -1,0 +1,26 @@
+# La boutique, connectée avec les identifiants de Vault (chapitre V.5.4) :
+# PGUSER et PGPASSWORD lus dans le Secret postgres-dynamique, et Reloader
+# (annexe G) qui redémarre les pods quand ce Secret change.
+# kubectl -n boutique patch deployment boutique --patch-file boutique-dynamique.yaml
+metadata:
+  annotations:
+    reloader.stakater.com/auto: "true"
+spec:
+  template:
+    spec:
+      containers:
+        - name: boutique
+          env:
+            - name: PGDATABASE            # sans elle, pgx prend le nom de
+              value: postgres             # l'utilisateur : v-kubernet-…
+            - name: PGUSER
+              value: null                 # au lieu de « postgres »
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-dynamique
+                  key: username
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-dynamique
+                  key: password
