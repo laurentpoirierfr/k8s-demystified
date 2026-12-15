@@ -1,0 +1,181 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: boutiques.demystified.laurentpoirierfr.github.io
+spec:
+  group: demystified.laurentpoirierfr.github.io
+  names:
+    kind: Boutique
+    listKind: BoutiqueList
+    plural: boutiques
+    shortNames:
+    - btq
+    singular: boutique
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.copies
+      name: Copies
+      type: integer
+    - jsonPath: .status.copiesPretes
+      name: Prêtes
+      type: integer
+    - jsonPath: .spec.image
+      name: Image
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Âge
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: |-
+          Boutique : une boutique et sa configuration, décrites dans le vocabulaire
+          de l'application. L'opérateur en fait un ConfigMap, un Deployment et un
+          Service.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: |-
+              BoutiqueSpec : ce que l'on veut. Les marqueurs +kubebuilder deviennent le
+              schéma OpenAPI de la CRD : le serveur d'API valide chaque Boutique avant
+              même que l'opérateur ne la voie.
+            properties:
+              base:
+                description: 'Base : où trouver PostgreSQL.'
+                properties:
+                  hote:
+                    description: 'Hote : le nom du Service de PostgreSQL.'
+                    minLength: 1
+                    type: string
+                  secret:
+                    description: 'Secret : le nom du Secret qui contient le mot de
+                      passe (clé password).'
+                    minLength: 1
+                    type: string
+                  utilisateur:
+                    default: postgres
+                    description: Utilisateur PostgreSQL.
+                    type: string
+                required:
+                - hote
+                - secret
+                type: object
+              copies:
+                default: 2
+                description: 'Copies : le nombre de pods de la boutique.'
+                format: int32
+                maximum: 10
+                minimum: 1
+                type: integer
+              image:
+                default: ghcr.io/laurentpoirierfr/boutique:0.5.0
+                description: Image de la boutique.
+                type: string
+              reglages:
+                additionalProperties:
+                  type: string
+                description: |-
+                  Reglages : des variables d'environnement de la boutique (DELAI_ARRET,
+                  LOG_LEVEL…), rangées dans un ConfigMap géré par l'opérateur.
+                type: object
+            required:
+            - base
+            type: object
+          status:
+            description: |-
+              BoutiqueStatus : ce que l'opérateur a constaté. Seul l'opérateur l'écrit,
+              par la sous-ressource status.
+            properties:
+              conditions:
+                description: 'Conditions : l''état de la Boutique (Pret), au format
+                  standard.'
+                items:
+                  description: Condition contains details for one aspect of the current
+                    state of this API Resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        lastTransitionTime is the last time the condition transitioned from one status to another.
+                        This should be when the underlying condition changed.  If that is not known, then using the time when the API field changed is acceptable.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        message is a human readable message indicating details about the transition.
+                        This may be an empty string.
+                      maxLength: 32768
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        observedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      minimum: 0
+                      type: integer
+                    reason:
+                      description: |-
+                        reason contains a programmatic identifier indicating the reason for the condition's last transition.
+                        Producers of specific condition types may define expected values and meanings for this field,
+                        and whether the values are considered a guaranteed API.
+                        The value should be a CamelCase string.
+                        This field may not be empty.
+                      maxLength: 1024
+                      minLength: 1
+                      pattern: ^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$
+                      type: string
+                    status:
+                      description: status of the condition, one of True, False, Unknown.
+                      enum:
+                      - "True"
+                      - "False"
+                      - Unknown
+                      type: string
+                    type:
+                      description: type of condition in CamelCase or in foo.example.com/CamelCase.
+                      maxLength: 316
+                      pattern: ^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - message
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              copiesPretes:
+                description: 'CopiesPretes : les pods prêts à recevoir du trafic.'
+                format: int32
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

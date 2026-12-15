@@ -1,0 +1,66 @@
+
+== 1. Les propriétaires
+$ kubectl -n boutique get deployment boutique -o \
+    jsonpath='{.metadata.ownerReferences}' | python3 -m json.tool
+[
+    {
+        "apiVersion": "demystified.laurentpoirierfr.github.io/v1alpha1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "Boutique",
+        "name": "boutique",
+        "uid": "d5994156-c3d2-487c-995f-4851e817f000"
+    }
+]
+
+== 2. Les droits
+  update boutiques           yes
+  update boutiques/status    yes
+  create deployments         yes
+  delete deployments         no
+  get secrets                no
+  create pods                no
+
+== 3. Deux copies, un chef
+$ kubectl -n boutique-operateur get pods
+NAME                                  READY   STATUS    RESTARTS   AGE
+boutique-operateur-6979599cc5-6m9bn   1/1     Running   0          14s
+boutique-operateur-6979599cc5-n2vtc   1/1     Running   0          14s
+  le chef : boutique-operateur-6979599cc5-n2vtc
+  le bail (Lease) boutique-operateur.demystified.laurentpoirierfr.github.io
+  détenu par boutique-operateur-6979599cc5-n2vtc
+  pour 15 s, renouvelé à 2026-12-15T17:54:44.968898Z
+$ kubectl -n boutique-operateur delete pod \
+    boutique-operateur-6979599cc5-n2vtc --wait=false | fold -s -w 76 | sed \
+    's/ *$//'
+pod "boutique-operateur-6979599cc5-n2vtc" deleted from boutique-operateur
+namespace
+  nouveau chef en 18 s : boutique-operateur-6979599cc5-v597n
+  dérive (4 copies) défaite par le nouveau chef :
+  Deployment boutique : updated
+
+== 4. Le finaliseur
+$ kubectl -n boutique get boutique boutique -o \
+    jsonpath='{.metadata.finalizers}'
+["demystified.laurentpoirierfr.github.io/menage"]
+$ kubectl -n boutique-operateur scale deployment/boutique-operateur \
+    --replicas=0
+deployment.apps/boutique-operateur scaled
+$ kubectl -n boutique delete boutique boutique --wait=false | fold -s -w \
+    76 | sed 's/ *$//'
+boutique.demystified.laurentpoirierfr.github.io "boutique" deleted from
+boutique namespace
+  10 s plus tard :
+  suppression demandée à 2026-12-15T17:55:05Z
+  finaliseurs : ["demystified.laurentpoirierfr.github.io/menage"]
+  configmap/boutique-reglages 43s
+  deployment.apps/boutique 43s
+  service/boutique 43s
+$ kubectl -n boutique-operateur scale deployment/boutique-operateur \
+    --replicas=1
+deployment.apps/boutique-operateur scaled
+  Boutique partie 19 s après le retour de l'opérateur
+  et ses objets, 19 s après (ramasse-miettes) :
+  configmap/boutique-reglages : absent
+  deployment.apps/boutique : absent
+  service/boutique : absent

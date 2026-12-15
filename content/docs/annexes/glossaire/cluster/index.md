@@ -41,11 +41,17 @@ un cluster, et les objets de base qui font tourner la boutique.
   y place les conteneurs. [II.1](../../../fondations/architecture/)
 - **Contrôleur** : une boucle qui compare l'état voulu à l'état réel, et
   agit pour les rapprocher ; Kubernetes en compte des dizaines.
-  [II.2](../../../fondations/declaratif/)
+  [II.2](../../../fondations/declaratif/) ; en écrire un :
+  [V.8.2](../../../industrialisation/operateur/reconcilier/)
 - **CRD (CustomResourceDefinition)** : un nouveau type d'objet ajouté à
   l'API de Kubernetes ; avec le contrôleur qui le fait vivre, c'est un
-  **opérateur**. [II.1](../../../fondations/architecture/) ; en écrire un
-  en Go : [Go Demystified, chapitre V.16](https://laurentpoirierfr.github.io/golang-demystified/docs/approfondissements/kubernetes/)
+  **opérateur**. [II.1](../../../fondations/architecture/),
+  [V.8](../../../industrialisation/operateur/) ; le code Go : [Go
+  Demystified, chapitre V.16](https://laurentpoirierfr.github.io/golang-demystified/docs/approfondissements/kubernetes/)
+- **Finaliseur (finalizer)** : un nom dans `metadata.finalizers` ; tant
+  qu'il y est, l'objet n'est pas supprimé, seulement daté
+  (`deletionTimestamp`), le temps qu'un contrôleur fasse son ménage.
+  [V.8.3](../../../industrialisation/operateur/cycle-de-vie/)
 - **etcd** : la base clé-valeur où le serveur d'API garde tout l'état du
   cluster. [II.1](../../../fondations/architecture/)
 - **Gestionnaire de contrôleurs** (`kube-controller-manager`) : le

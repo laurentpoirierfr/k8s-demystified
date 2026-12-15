@@ -1,0 +1,58 @@
+# L'opérateur dans la grappe : son namespace, son compte de service, ses
+# droits (le ClusterRole généré par controller-gen, config/rbac) et son
+# Deployment. La CRD est dans config/crd.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: boutique-operateur
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boutique-operateur
+  namespace: boutique-operateur
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: boutique-operateur
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: boutique-operateur
+subjects:
+  - kind: ServiceAccount
+    name: boutique-operateur
+    namespace: boutique-operateur
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: boutique-operateur
+  namespace: boutique-operateur
+spec:
+  replicas: 2                     # une seule agit : celle qui tient le bail
+  selector:
+    matchLabels: {app: boutique-operateur}
+  template:
+    metadata:
+      labels: {app: boutique-operateur}
+    spec:
+      serviceAccountName: boutique-operateur
+      containers:
+        - name: operateur
+          image: ghcr.io/laurentpoirierfr/boutique-operateur:0.1.0
+          ports:
+            - {name: metriques, containerPort: 8080}
+            - {name: sondes, containerPort: 8081}
+          readinessProbe:
+            httpGet: {path: /readyz, port: sondes}
+          livenessProbe:
+            httpGet: {path: /healthz, port: sondes}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}

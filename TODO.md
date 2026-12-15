@@ -82,17 +82,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **V.8 Écrire un opérateur pour la boutique** (`industrialisation/operateur/`, labo complet)
-  - [ ] Le côté Kubernetes : CustomResourceDefinition `Boutique` (image, copies, base, configuration), boucle de
-        réconciliation (crée Deployment, Service, ConfigMap ; ownerReferences ; status et conditions), RBAC de
-        l'opérateur, finalizer, ce que fait `kubectl get boutiques`
-  - [ ] Démonstration : l'opérateur dans le labo complet ; modifier `spec.copies`, supprimer le Deployment à la main
-        (recréé), supprimer la Boutique (tout part) ; comparer avec Helm (V.1) et les opérateurs déjà vus (ESO, VSO,
-        cert-manager, Prometheus)
-  - [ ] Le code Go (controller-runtime, Kubebuilder, envtest) n'est pas répété : renvoi au livre Go Demystified,
-        chapitre V.16 « Kubernetes : écrire un opérateur »
-        (<https://laurentpoirierfr.github.io/golang-demystified/docs/approfondissements/kubernetes/>)
-  - [ ] Lien aussi depuis le glossaire (entrée « opérateur », annexe A.1) et depuis l'introduction de la Partie V
+- [x] **V.8 Écrire un opérateur** (`industrialisation/operateur/`, labo complet, v0.37.0)
+  - [x] Code : `exemples/operateur` (controller-runtime 0.25, controller-gen), CRD `Boutique` (copies, base,
+        reglages), ConfigMap + Deployment + Service, empreinte des réglages, statut et conditions, finaliseur,
+        élection du chef ; test avec le client simulé (second passage sans écriture)
+  - [x] Image `ghcr.io/laurentpoirierfr/boutique-operateur:0.1.0` (tag `operateur-v0.1.0`, workflow `operateur.yml`)
+  - [x] V.8.1 la CRD seule ; V.8.2 la réconciliation (dérive 78 ms, 109 ms) ; V.8.3 propriétaires, droits,
+        chef (16 à 18 s), finaliseur ; renvoi à Go Demystified V.16 ; glossaire (CRD, contrôleur, finaliseur)
+  - [ ] Plus tard : `LeaderElectionReleaseOnCancel` (relève en 1 à 2 s) ; un webhook de validation
 
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
   - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)

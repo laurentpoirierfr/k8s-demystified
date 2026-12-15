@@ -91,6 +91,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **V.5** [Secrets externes avec External Secrets Operator](docs/industrialisation/external-secrets/) : garder les mots de passe dans Vault, hors de git, et les recopier en Secrets.
 - **V.6** [Helmfile dans Argo CD](docs/industrialisation/argocd-helmfile/) : faire lire un helmfile à Argo CD par un plugin, et ce que l'on y perd.
 - **V.7** [Flux CD, l'autre GitOps](docs/industrialisation/flux/) : le même GitOps par des contrôleurs, avec de vraies releases Helm ; Argo CD ou Flux.
+- **V.8** [Écrire un opérateur](docs/industrialisation/operateur/) : une ressource Boutique et son contrôleur en Go ; réconciliation, statut, finaliseur.
 
 ### [Annexes](docs/annexes/)
 

@@ -1,0 +1,14 @@
+# Une boutique, décrite dans le vocabulaire de l'application : l'opérateur
+# en fait un ConfigMap, un Deployment et un Service.
+apiVersion: demystified.laurentpoirierfr.github.io/v1alpha1
+kind: Boutique
+metadata:
+  name: boutique
+  namespace: boutique
+spec:
+  copies: 2
+  base:
+    hote: postgres
+    secret: postgres
+  reglages:
+    LOG_LEVEL: info
