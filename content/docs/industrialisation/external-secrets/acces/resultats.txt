@@ -1,0 +1,14 @@
+
+== 1. L'espace de noms catalogue demande le secret de la boutique
+  SecretStore catalogue/vault : InvalidProviderConfig
+  unable to create client
+  et Vault, directement : ['namespace not authorized']
+
+== 2. Le même secret, par ESO et par Vault Secrets Operator
+  Secret postgres      créé par ExternalSecret     empreinte 6f3fb887d089
+  Secret postgres-vso  créé par VaultStaticSecret  empreinte 6f3fb887d089
+
+== 3. Le mot de passe change dans Vault
+  secret/boutique/postgres, version 2
+  ESO : 14 s ; Vault Secrets Operator : 12 s (relecture toutes les 15 s)
+  empreintes : postgres e58a8bcec0f4, postgres-vso e58a8bcec0f4

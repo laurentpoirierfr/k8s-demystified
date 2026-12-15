@@ -87,7 +87,26 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
 
-- [ ] **V.5 Secrets externes avec External Secrets Operator** (`industrialisation/external-secrets/`) : les secrets restent dans un coffre (Vault, gestionnaire de secrets du cloud) ; l'opérateur les recopie en Secrets Kubernetes ; rotation ; ce qui reste à versionner dans git (V.3).
+- [ ] **V.6 Helmfile dans Argo CD : le plugin** (`industrialisation/argocd-helmfile/`) : faire lire un helmfile à Argo CD, pour
+      réunir la V.2 (un environnement en un fichier) et la V.3 (le GitOps, avec selfHeal et prune).
+  - [ ] Le mécanisme : un Config Management Plugin (CMP), conteneur ajouté à côté de `argocd-repo-server`
+        (sidecar, entrée `argocd-cmp-server`, utilisateur 999), configuré par un `plugin.yaml` qui lance
+        `helmfile template` ; l'ancienne déclaration dans `argocd-cm` est dépréciée depuis Argo CD 2.6.
+        Doc : <https://argo-cd.readthedocs.io/en/release-3.5/operator-manual/config-management-plugins/>
+  - [ ] Plugins tout faits, à comparer (et à figer par version) : lucj/argocd-helmfile-plugin
+        (<https://github.com/lucj/argocd-helmfile-plugin>), chatwork/argocd-helmfile (image Docker Hub),
+        code-tool/argocd-helmfile-plugin (accepte `helmfile.yaml.gotmpl` et `helmfile.d`),
+        crumbhole/argocd-lovely-plugin (enchaîne Helm, Kustomize et Helmfile) ; ou un plugin écrit soi-même
+        (exemple d'Akuity : <https://akuity.io/blog/config-management-plugins>)
+  - [ ] L'installation du plugin est décrite en annexe F ; le chapitre s'en sert sans la répéter
+  - [ ] Démonstration envisagée : le helmfile de la V.2 (boutique et vitrine) dans le dépôt Gitea de la V.3,
+        une Application qui désigne le plugin, le choix de l'environnement (`helmfile -e`), puis la dérive
+        corrigée par selfHeal, ce que helmfile seul ne faisait pas (V.2.2)
+  - [ ] Ce qu'on perd : Argo CD n'installe plus des releases Helm (pas de `helm list`, pas de `helm rollback`),
+        il applique le rendu de `helmfile template` ; les hooks Helm et `needs` deviennent des vagues de
+        synchronisation (`sync-wave`) ; les charts OCI et les dépôts privés demandent des identifiants au plugin
+  - [ ] Sécurité : un plugin exécute du code dans le repo-server, avec ses droits ; ne l'installer que de source sûre
+        (la doc d'Argo CD le rappelle), image figée par empreinte ; à monter dans le labo, pas sur le poste
   - [ ] Plan des trois pages et de l'exercice
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
@@ -121,9 +140,28 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Code tiers : le construire et le lancer dans une VM du labo, jamais sur le poste ; figer la version
         (étiquette ou commit) dans `versions.env`
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
+- [ ] **F Installer le plugin Helmfile d'Argo CD** (`annexes/argocd-helmfile/`) : demandé le 2026-12-15, pour la V.6.
+  - [ ] Choisir le plugin (voir V.6 : lucj, chatwork, code-tool, lovely, ou le sien), vérifier qu'il est maintenu,
+        figer son image par empreinte dans `versions.env`, et la version de Helmfile qu'il embarque (1.8.3 au V.2)
+  - [ ] Les étapes : la ConfigMap du `plugin.yaml` (découverte par `helmfile.yaml.gotmpl`, `generate` =
+        `helmfile template`), le sidecar du `argocd-repo-server` (entrée `argocd-cmp-server`, utilisateur 999,
+        volumes `var-files`, `plugins`, `cmp-tmp`), et, dans le labo, l'appliquer par un script rejouable
+        (`labo/argocd-helmfile.sh` ou `make labo-complet-argocd-helmfile`), avec sa désinstallation
+  - [ ] Ce que demande Helmfile dans le repo-server : Helm et le greffon helm-diff, l'accès aux registres OCI
+        (podinfo, Traefik) et aux charts locaux du dépôt, le choix de l'environnement (variable du plugin)
+  - [ ] Vérifier : `kubectl -n argocd logs deploy/argocd-repo-server -c helmfile`, une Application de test qui
+        désigne le plugin (`spec.source.plugin.name`), son rendu, puis sa suppression
+  - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 
 ## Fait
 
+- [x] **V.5 Secrets externes avec External Secrets Operator** (`industrialisation/external-secrets/`, labo complet, ESO 2.15.0 par `eso.sh`)
+  - [x] V.5.1 Le secret hors de git : mot de passe en clair dans 14 fichiers, Vault (KV v2, rôle et politique boutique), SecretStore et ExternalSecret, Secret créé en 1 s, boutique prête sans Secret dans ses manifestes (`demo.sh`, `vault.sh`)
+  - [x] V.5.2 La rotation : Secret suivi en 9 s, pods en place inchangés, nouvelle copie refusée par PostgreSQL, ALTER USER puis redémarrage (`demo.sh`)
+  - [x] V.5.3 Qui lit quoi, et quel outil : autre espace de noms refusé (`namespace not authorized`), ESO et Vault Secrets Operator côte à côte ; cas d'usage ESO, VSO, injecteur, CSI, Sealed Secrets et SOPS (`demo.sh`)
+  - [x] Schéma `coffre.svg` (clair et sombre)
+  - [ ] Plus tard : retirer les mots de passe en clair des chapitres précédents (ils restent pour que chaque chapitre se lise seul) ; secrets dynamiques de Vault (`VaultDynamicSecret`, moteur database) ; Reloader
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.3 CI/CD et GitOps** (`industrialisation/gitops/`, v0.25.0, labo complet)
   - [x] V.3.1 De git à l'image : exécutions réelles du workflow boutique, étapes de la 0.4.0 (tests 34 s, images 272 s), liste de manifestes amd64/arm64, latest (`demo.sh`)
   - [x] V.3.2 Argo CD : dépôt privé dans le Gitea du labo (VM storage), Application, synchronisation 35 s, commit suivi en 6 s (refresh, comme un webhook), 183 à 413 s sans (`demo.sh`, `commun.sh`)
