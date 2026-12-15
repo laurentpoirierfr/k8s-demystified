@@ -1,0 +1,76 @@
+
+== 1. Déployer l'opérateur
+$ kubectl apply -f config/rbac/ -f config/deploiement/
+clusterrole.rbac.authorization.k8s.io/boutique-operateur created
+namespace/boutique-operateur created
+serviceaccount/boutique-operateur created
+clusterrolebinding.rbac.authorization.k8s.io/boutique-operateur created
+deployment.apps/boutique-operateur created
+$ kubectl -n boutique-operateur get pods
+NAME                                  READY   STATUS    RESTARTS   AGE
+boutique-operateur-6979599cc5-9vm9x   1/1     Running   0          1s
+boutique-operateur-6979599cc5-sph5r   1/1     Running   0          1s
+$ kubectl apply -f config/exemples/boutique.yaml
+boutique.demystified.laurentpoirierfr.github.io/boutique created
+  Boutique prête en 7 s
+$ kubectl -n boutique get boutiques
+NAME       COPIES   PRÊTES   IMAGE                                     ÂGE
+boutique   2        2        ghcr.io/laurentpoirierfr/boutique:0.5.0   6s
+  les objets créés :
+  configmap/boutique-reglages 6s
+  deployment.apps/boutique 6s
+  service/boutique 6s
+  le journal de l'opérateur :
+  ConfigMap boutique-reglages : created
+  Deployment boutique : created
+  Service boutique : created
+$ kubectl -n boutique exec client -- curl -s boutique/produits/1
+{"id":1,"nom":"Moulin à café","prix_centimes":4990,"stock":3}
+
+
+== 2. Défaire la dérive
+$ kubectl -n boutique scale deployment/boutique --replicas=5
+deployment.apps/boutique scaled
+  replicas revenu à 2 en 78 ms
+$ kubectl -n boutique delete service boutique
+service "boutique" deleted from boutique namespace
+  Service recréé en 109 ms
+  le journal de l'opérateur :
+  Deployment boutique : updated
+  Service boutique : created
+
+== 3. Changer un réglage
+$ kubectl -n boutique patch boutique boutique --type=merge -p \
+    '{"spec":{"reglages":{"LOG_LEVEL":"debug"}}}'
+boutique.demystified.laurentpoirierfr.github.io/boutique patched
+  empreinte des réglages : 7a967e71a9a53a5a → 4bf5eb77105d76a0
+$ kubectl -n boutique get replicasets -l app.kubernetes.io/name=boutique
+NAME                  DESIRED   CURRENT   READY   AGE
+boutique-78b6d6f959   2         2         2       13s
+boutique-7dbbff586    0         0         0       22s
+
+== 4. Le statut et les événements
+$ kubectl -n boutique get boutique boutique -o jsonpath='{.status}' | \
+    python3 -m json.tool --no-ensure-ascii
+{
+    "conditions": [
+        {
+            "lastTransitionTime": "2026-12-15T17:48:12Z",
+            "message": "2 copie(s) prête(s) sur 2",
+            "observedGeneration": 2,
+            "reason": "CopiesPretes",
+            "status": "True",
+            "type": "Pret"
+        }
+    ],
+    "copiesPretes": 2
+}
+$ kubectl -n boutique get events --field-selector \
+    involvedObject.kind=Boutique --sort-by=.firstTimestamp -o \
+    custom-columns=RAISON:.reason,FOIS:.count,MESSAGE:.message
+RAISON      FOIS   MESSAGE
+Rapproche   1      ConfigMap boutique-reglages : created
+Rapproche   1      Deployment boutique : created
+Rapproche   2      Service boutique : created
+Rapproche   2      Deployment boutique : updated
+Rapproche   1      ConfigMap boutique-reglages : updated

@@ -1,0 +1,55 @@
+
+== 1. Installer la CRD
+$ kubectl apply -f config/crd/ | fold -w 76
+customresourcedefinition.apiextensions.k8s.io/boutiques.demystified.laurentp
+oirierfr.github.io created
+$ kubectl api-resources \
+    --api-group=demystified.laurentpoirierfr.github.io | awk '{print $1, $2, \
+    $4, $5}' | column -t
+NAME       SHORTNAMES  NAMESPACED  KIND
+boutiques  btq         true        Boutique
+$ kubectl explain boutique.spec.base | sed -n '/^FIELDS/,$p' | cat -s
+FIELDS:
+  hote	<string> -required-
+    Hote : le nom du Service de PostgreSQL.
+
+  secret	<string> -required-
+    Secret : le nom du Secret qui contient le mot de passe (clé password).
+
+  utilisateur	<string>
+    Utilisateur PostgreSQL.
+
+
+== 2. Le serveur d'API valide
+$ kubectl apply -f invalide.yaml 2>&1 | fold -s -w 76 | sed 's/ *$//'
+Error from server (Invalid): error when creating "invalide.yaml":
+Boutique.demystified.laurentpoirierfr.github.io "trop" is invalid:
+spec.copies: Invalid value: 20: spec.copies in body should be less than or
+equal to 10
+Error from server (Invalid): error when creating "invalide.yaml":
+Boutique.demystified.laurentpoirierfr.github.io "sans-secret" is invalid:
+spec.base.secret: Required value
+$ kubectl apply -f config/exemples/boutique.yaml
+boutique.demystified.laurentpoirierfr.github.io/boutique created
+$ kubectl -n boutique get boutique boutique -o yaml | sed -n \
+    '/^spec:/,/^status/p'
+spec:
+  base:
+    hote: postgres
+    secret: postgres
+    utilisateur: postgres
+  copies: 2
+  image: ghcr.io/laurentpoirierfr/boutique:0.5.0
+  reglages:
+    LOG_LEVEL: info
+
+== 3. Et rien ne se passe
+$ kubectl -n boutique get boutiques
+NAME       COPIES   PRÊTES   IMAGE                                     ÂGE
+boutique   2                 ghcr.io/laurentpoirierfr/boutique:0.5.0   10s
+$ kubectl -n boutique get deployments,services
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/postgres   1/1     1            1           38s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/postgres   ClusterIP   10.106.49.249   <none>        5432/TCP   38s

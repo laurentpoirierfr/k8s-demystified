@@ -1,0 +1,69 @@
+name: Opérateur de la boutique (chapitre V.8)
+
+# Tests à chaque modification de l'opérateur ; image publiée sur GHCR pour
+# chaque tag operateur-vX.Y.Z (ghcr.io/<propriétaire>/boutique-operateur:X.Y.Z).
+on:
+  push:
+    branches: [main, develop]
+    paths: ["exemples/operateur/**", ".github/workflows/operateur.yml"]
+    tags: ["operateur-v*"]
+  pull_request:
+    paths: ["exemples/operateur/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+defaults:
+  run:
+    working-directory: exemples/operateur
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: exemples/operateur/go.mod
+          cache-dependency-path: exemples/operateur/go.sum
+      - name: Format
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version et nom de l'image
+        id: meta
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/boutique-operateur"
+          if [[ "$GITHUB_REF" == refs/tags/operateur-v* ]]; then
+            version="${GITHUB_REF_NAME#operateur-v}"
+            publier=true
+          else
+            version="0.0.0-${GITHUB_SHA::7}"
+            publier=false
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "publier=$publier" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - if: steps.meta.outputs.publier == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: exemples/operateur
+          platforms: linux/amd64,linux/arm64
+          push: ${{ steps.meta.outputs.publier == 'true' }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.version }}
+            ${{ steps.meta.outputs.image }}:latest

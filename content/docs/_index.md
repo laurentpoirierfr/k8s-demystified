@@ -52,6 +52,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **V.5** [Secrets externes avec External Secrets Operator](industrialisation/external-secrets/)
 - **V.6** [Helmfile dans Argo CD](industrialisation/argocd-helmfile/)
 - **V.7** [Flux CD, l'autre GitOps](industrialisation/flux/)
+- **V.8** [Écrire un opérateur](industrialisation/operateur/)
 
 **[Annexes](annexes/)**
 
