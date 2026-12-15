@@ -1,0 +1,29 @@
+# Annexe D.1 : des réglages lus de deux façons, en variable et en fichier.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: reglages
+  namespace: pieges
+data:
+  DEVISE: EUR
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vitrine
+  namespace: pieges
+spec:
+  containers:
+    - name: vitrine
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      envFrom:
+        - configMapRef:
+            name: reglages        # lu une fois, au démarrage du conteneur
+      volumeMounts:
+        - name: reglages
+          mountPath: /reglages    # mis à jour par le kubelet
+  volumes:
+    - name: reglages
+      configMap:
+        name: reglages

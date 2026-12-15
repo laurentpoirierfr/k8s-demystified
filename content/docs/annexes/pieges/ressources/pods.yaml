@@ -1,0 +1,57 @@
+# Annexe D.2 : quatre pods, quatre pièges de ressources et de sondes.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sans-requests             # ni requests ni limits
+  namespace: pieges
+spec:
+  containers:
+    - name: c
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gourmand                  # demande plus qu'aucun nœud n'a
+  namespace: pieges
+spec:
+  containers:
+    - name: c
+      image: docker.io/library/busybox:1.37
+      command: ["sleep", "infinity"]
+      resources:
+        requests:
+          cpu: "64"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fuite                     # sa mémoire grossit sans fin
+  namespace: pieges
+spec:
+  containers:
+    - name: c
+      image: docker.io/library/busybox:1.37
+      command: ["tail", "/dev/zero"]   # garde tout en mémoire, sans fin de ligne
+      resources:
+        limits:
+          memory: 32Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lent                      # démarre en 20 s ; la sonde n'attend pas
+  namespace: pieges
+spec:
+  terminationGracePeriodSeconds: 1  # sh ignore SIGTERM (annexe D.3)
+  containers:
+    - name: c
+      image: docker.io/library/busybox:1.37
+      command: ["sh", "-c", "sleep 20; exec httpd -f -p 8080"]
+      livenessProbe:
+        httpGet:
+          path: /
+          port: 8080
+        periodSeconds: 2
+        failureThreshold: 3       # tué après 6 s sans réponse

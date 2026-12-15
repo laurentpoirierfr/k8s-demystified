@@ -1,0 +1,39 @@
+
+== 1. Sans requests
+$ kubectl get pod sans-requests -n pieges -o \
+    jsonpath='{.status.qosClass}' ; echo
+BestEffort
+
+== 2. Des requests trop grandes
+$ kubectl get pod gourmand -n pieges
+NAME       READY   STATUS    RESTARTS   AGE
+gourmand   0/1     Pending   0          1s
+$ kubectl get events -n pieges --field-selector \
+    involvedObject.name=gourmand -o jsonpath='{.items[0].message}' ; echo
+0/3 nodes are available: 3 Insufficient cpu. preemption: 0/3 nodes are
+available: 3 Preemption is not helpful for scheduling.
+
+== 3. Une limit de mémoire dépassée
+$ kubectl get pod fuite -n pieges -o \
+    jsonpath='{.status.containerStatuses[0].lastState.terminated.reason} \
+    {.status.containerStatuses[0].lastState.terminated.exitCode}' ; echo
+Error 137
+
+== 4. Une sonde liveness trop pressée
+$ kubectl get pod lent -n pieges
+NAME   READY   STATUS             RESTARTS     AGE
+lent   0/1     CrashLoopBackOff   2 (0s ago)   25s
+$ kubectl get events -n pieges --field-selector involvedObject.name=lent \
+    --sort-by=.firstTimestamp -o custom-columns=RAISON:.reason,FOIS:.count
+RAISON      FOIS
+Scheduled   <none>
+Pulled      3
+Created     3
+Started     3
+Unhealthy   9
+Killing     3
+BackOff     2
+$ kubectl get events -n pieges --field-selector \
+    involvedObject.name=lent,reason=Killing -o jsonpath='{.items[0].message}' \
+    ; echo
+Container c failed liveness probe, will be restarted

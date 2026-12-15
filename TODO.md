@@ -91,7 +91,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
         de certification) ; ajouter aussi le tableau au README et une cible `make labo-complet-urls` ; fait en v0.10.1 (`make labo-complet-urls`, `make labo-complet-mdp N=…`)
   - [x] C.3 Choisir son labo : minikube, kind, k3d, k8s-provisioner, cloud ; quel labo pour quelle partie
   - [x] Relecture, puis fusion dans `develop`
-- [ ] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`) : ce qui surprend tout le monde la première fois.
 - [ ] **E Kubernetes, une API avant tout : rusternetes** (`annexes/rusternetes/`) : <https://calfonso.github.io/rusternetes/>,
       une réimplémentation de Kubernetes en Rust (Apache-2.0) : API server (Axum, RBAC, webhooks), planificateur,
       gestionnaire de contrôleurs (« 31 control loops »), kubelet (API Docker), kube-proxy (iptables), kubectl ;
@@ -113,6 +112,12 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 ## Fait
 
+- [x] **D Les pièges classiques et les idées reçues** (`annexes/pieges/`, v0.32.0, labo complet)
+  - [x] D.1 Configuration et images : Secret base64, variable figée (fichier suivi en 0 à 2 s), yes et 1.10, busybox = latest et Always (`demo.sh`)
+  - [x] D.2 Ressources et sondes : BestEffort, Pending (Insufficient cpu), OOMKilled 137, liveness sans startup → CrashLoopBackOff (`demo.sh`)
+  - [x] D.3 Réseau et cycle de vie : sélecteur fautif (Connection refused), targetPort, pod seul non recréé, PID 1 sans trap : 32 s contre 1 s (`demo.sh`)
+  - [ ] Plus tard : ndots:5 et les noms externes, limit de processeur et étranglement, suppression d'un espace de noms, horloge des VM
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`, v0.31.0, labo complet)
   - [x] B.1 Lire, B.2 Agir, B.3 Entrer, joindre, dépanner : un tableau « Pour… / Commande » par page
   - [x] Chaque page : les commandes lancées sur la boutique du III.5 (`demo.sh`), sorties citées

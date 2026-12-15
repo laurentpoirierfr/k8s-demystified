@@ -96,7 +96,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **A** [Glossaire](docs/annexes/glossaire/) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
 - **B** [Aide-mémoire kubectl](docs/annexes/aide-memoire-kubectl/) : les commandes du quotidien sur une page.
 - **C** [Monter un labo local](docs/annexes/labo-local/) : le labo léger (minikube) des parties I et II, le labo complet (k8s-provisioner) des parties III à V.
-- **D** Les pièges classiques et les idées reçues : ce qui surprend tout le monde la première fois.
+- **D** [Les pièges classiques et les idées reçues](docs/annexes/pieges/) : ce qui surprend tout le monde la première fois.
 - **F** [Installer le plugin Helmfile d'Argo CD](docs/annexes/argocd-helmfile/) : le conteneur annexe du repo-server, le vérifier, le dépanner (chapitre V.6).
 
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une
