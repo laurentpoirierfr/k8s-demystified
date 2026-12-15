@@ -1,0 +1,18 @@
+# Deux Boutiques que le serveur d'API refuse (chapitre V.8.1) : trop de
+# copies, et une base sans Secret.
+apiVersion: demystified.laurentpoirierfr.github.io/v1alpha1
+kind: Boutique
+metadata:
+  name: trop
+  namespace: boutique
+spec:
+  copies: 20
+  base: {hote: postgres, secret: postgres}
+---
+apiVersion: demystified.laurentpoirierfr.github.io/v1alpha1
+kind: Boutique
+metadata:
+  name: sans-secret
+  namespace: boutique
+spec:
+  base: {hote: postgres}
