@@ -1,0 +1,14 @@
+boutique-recette : Ready=True (ReconciliationSucceeded), révision b92a353
+
+== 1. Suspendre Flux sur la recette
+  spec.suspend : true
+$ kubectl -n boutique-recette scale deployment boutique --replicas=3
+  90 s plus tard (intervalle : 1 min) : 3 copies
+
+== 2. Reprendre
+  remise à 1 copie 2 s après la reprise
+
+== 3. Argo CD et Flux, côte à côte
+  argocd : pods 7, mémoire utilisée 912 Mi
+  flux-system : pods 7, mémoire utilisée 226 Mi
+  objets suivis : 0 Application d'Argo CD, 1 objet de Flux

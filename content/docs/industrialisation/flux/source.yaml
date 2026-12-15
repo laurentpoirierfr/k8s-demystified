@@ -1,0 +1,14 @@
+# La source : le dépôt Gitea, relu toutes les minutes. source-controller le
+# récupère et en fait une archive, que les autres contrôleurs lisent.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: boutique
+  namespace: flux-system
+spec:
+  interval: 1m                    # relire le dépôt toutes les minutes
+  url: https://gitea.lab.internal:3000/labadmin/boutique-flux.git
+  ref:
+    branch: main
+  secretRef:
+    name: depot-boutique          # username, password, ca.crt : hors de git

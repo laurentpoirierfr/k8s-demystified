@@ -1,0 +1,64 @@
+# La boutique et sa vitrine en releases Helm, installées par helm-controller :
+# le chart du chapitre V.1 (dans le dépôt) et podinfo (registre OCI), comme
+# le helmfile du chapitre V.2 ; dependsOn remplace needs.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: podinfo
+  namespace: flux-system
+spec:
+  interval: 10m
+  url: oci://ghcr.io/stefanprodan/charts/podinfo
+  ref:
+    tag: 7.0.0                    # un chart tiers : une version figée
+  layerSelector:                  # l'archive du chart, dans l'artefact OCI
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: boutique
+  namespace: flux-system
+spec:
+  interval: 1m
+  releaseName: boutique
+  targetNamespace: boutique-recette
+  storageNamespace: boutique-recette   # l'historique de Helm, à côté
+  install:
+    createNamespace: true
+  chart:
+    spec:
+      chart: ./helm/boutique      # le chart, dans le dépôt
+      reconcileStrategy: Revision # un nouveau commit : un nouveau chart
+      sourceRef:
+        kind: GitRepository
+        name: boutique
+      valuesFiles:
+        - ./helm/boutique/values.yaml
+        - ./helm/values-recette.yaml
+  timeout: 1m                     # au-delà, la mise à jour a échoué
+  upgrade:
+    remediation:                  # une mise à jour ratée…
+      strategy: rollback          # … est défaite par helm rollback…
+      retries: 1                  # … puis retentée une fois
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: vitrine
+  namespace: flux-system
+spec:
+  interval: 1m
+  releaseName: vitrine
+  targetNamespace: boutique-recette
+  storageNamespace: boutique-recette
+  dependsOn:                      # installée une fois la boutique prête
+    - name: boutique
+  chartRef:
+    kind: OCIRepository
+    name: podinfo
+  values:
+    replicaCount: 1
+    ui:
+      message: "Recette : rien n'est à vendre ici"

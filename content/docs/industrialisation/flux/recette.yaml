@@ -1,0 +1,16 @@
+# La recette, appliquée par kustomize-controller : ce dossier de la source,
+# reconstruit par Kustomize, appliqué et tenu toutes les minutes.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: boutique-recette
+  namespace: flux-system
+spec:
+  interval: 1m                    # réappliquer, et corriger la dérive
+  sourceRef:
+    kind: GitRepository
+    name: boutique
+  path: ./kustomize/overlays/recette   # la déclinaison du chapitre V.1
+  prune: true                     # supprimer ce qui n'est plus dans git
+  wait: true                      # prêt quand les objets sont prêts
+  timeout: 5m
