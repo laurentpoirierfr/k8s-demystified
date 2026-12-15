@@ -1,0 +1,40 @@
+== 1. Configurer, stocker
+  OBJET                    COURT    API                              ESPACE
+  ConfigMap                cm       v1                               oui
+  Secret                   -        v1                               oui
+  PersistentVolume         pv       v1                               non
+  PersistentVolumeClaim    pvc      v1                               oui
+  StorageClass             sc       storage.k8s.io/v1                non
+  StatefulSet              sts      apps/v1                          oui
+
+== 2. Exposer
+  OBJET                    COURT    API                              ESPACE
+  Ingress                  ing      networking.k8s.io/v1             oui
+  IngressClass             -        networking.k8s.io/v1             non
+  Gateway                  gtw      gateway.networking.k8s.io/v1     oui
+  HTTPRoute                -        gateway.networking.k8s.io/v1     oui
+  Certificate              cert     cert-manager.io/v1               oui
+  IngressRoute             -        traefik.io/v1alpha1              oui
+  Middleware               -        traefik.io/v1alpha1              oui
+
+== 3. Dimensionner, observer
+  OBJET                    COURT    API                              ESPACE
+  HorizontalPodAutoscaler  hpa      autoscaling/v2                   oui
+  VerticalPodAutoscaler    vpa      autoscaling.k8s.io/v1            oui
+  ScaledObject             so       keda.sh/v1alpha1                 oui
+  PodDisruptionBudget      pdb      policy/v1                        oui
+  ServiceMonitor           smon     monitoring.coreos.com/v1         oui
+  PrometheusRule           promrule monitoring.coreos.com/v1         oui
+
+== 4. Sécuriser, mailler
+  OBJET                    COURT    API                              ESPACE
+  ServiceAccount           sa       v1                               oui
+  Role                     -        rbac.authorization.k8s.io/v1     oui
+  ClusterRole              -        rbac.authorization.k8s.io/v1     non
+  RoleBinding              -        rbac.authorization.k8s.io/v1     oui
+  ResourceQuota            quota    v1                               oui
+  LimitRange               limits   v1                               oui
+  NetworkPolicy            netpol   networking.k8s.io/v1             oui
+  PeerAuthentication       pa       security.istio.io/v1             oui
+  VirtualService           vs       networking.istio.io/v1           oui
+  DestinationRule          dr       networking.istio.io/v1           oui

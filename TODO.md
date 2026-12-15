@@ -82,7 +82,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **A Glossaire** (`annexes/glossaire/`) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
 - [ ] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`) : les commandes du quotidien sur une page.
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
   - [x] C.1 Le labo léger : minikube (`demo.sh`, capture k9s)
@@ -108,9 +107,18 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
         (docs/CONFORMANCE.md du dépôt, rapport sonobuoy s'il existe)
   - [ ] Code tiers : le construire et le lancer dans une VM du labo, jamais sur le poste ; figer la version
         (étiquette ou commit) dans `versions.env`
+  - [ ] Captures de la console web intégrée (demandé le 2026-12-15) : les nôtres, prises par capture.sh sur la
+        console de rusternetes lancé dans une VM du labo, avec la boutique déployée (Overview, Topology, Workloads,
+        Networking, Storage, Events) ; à défaut, celles du projet (docs/screenshots/console-*.png du dépôt,
+        Apache-2.0, 3448×1922, à réduire), en citant la source. Le site est sombre seulement : pas de variante claire
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 ## Fait
 
+- [x] **A Glossaire** (`annexes/glossaire/`, v0.30.0, labo complet)
+  - [x] A.1 Le cluster et ses objets (parties I et II), A.2 Faire tourner l'application (III et IV), A.3 Industrialiser (V) : une phrase par terme, lien vers le chapitre
+  - [x] Chaque page : ses objets lus dans le labo par `objets.sh` (kubectl api-resources : nom court, API, espace de noms) ; 268 types dont 195 par des CRD
+  - [ ] Plus tard : compléter à chaque nouveau chapitre
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.4 Cloud managé ou on-premise ?** (`industrialisation/cloud/`, v0.29.0, labo complet, aucun cloud lancé)
   - [x] Les trois clouds, décidé le 2026-12-15 : EKS, AKS, GKE, décrits sans rien lancer (choix de l'auteur)
   - [x] V.4.1 Ce que l'on délègue : plan de contrôle (4 pods statiques, etcd 597 Mo), 11 certificats d'un an, kubeadm upgrade plan 1.37.3 → 1.37.4, modules du labo (`demo.sh`)
