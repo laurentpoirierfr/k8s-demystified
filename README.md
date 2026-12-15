@@ -107,6 +107,9 @@ Chaque chapitre a une démonstration reproductible, dont la sortie est publiée
 | V.7.1 | [`content/docs/industrialisation/flux/controleurs/demo.sh`](content/docs/industrialisation/flux/controleurs/demo.sh) | labo complet : Flux installé, GitRepository et Kustomization, commit avec et sans réconciliation demandée, dérive |
 | V.7.2 | [`content/docs/industrialisation/flux/helm/demo.sh`](content/docs/industrialisation/flux/helm/demo.sh) | labo complet : HelmRelease de la boutique et de la vitrine, dependsOn, historique Helm, rollback automatique |
 | V.7.3 | [`content/docs/industrialisation/flux/choisir/demo.sh`](content/docs/industrialisation/flux/choisir/demo.sh) | labo complet : suspendre et reprendre, Argo CD et Flux côte à côte |
+| A.1 | [`content/docs/annexes/glossaire/cluster/demo.sh`](content/docs/annexes/glossaire/cluster/demo.sh) | labo complet : objets du cluster (nom court, API, espace de noms), 268 types dont 195 par des CRD |
+| A.2 | [`content/docs/annexes/glossaire/application/demo.sh`](content/docs/annexes/glossaire/application/demo.sh) | labo complet : objets de configuration, stockage, exposition, dimensionnement, sécurité |
+| A.3 | [`content/docs/annexes/glossaire/industrialiser/demo.sh`](content/docs/annexes/glossaire/industrialiser/demo.sh) | labo complet : objets d'Argo CD, de Flux et des secrets externes |
 | F.1 | [`content/docs/annexes/argocd-helmfile/installer/demo.sh`](content/docs/annexes/argocd-helmfile/installer/demo.sh) | labo complet : installation du plugin helmfile dans le repo-server d'Argo CD |
 | F.2 | [`content/docs/annexes/argocd-helmfile/verifier/demo.sh`](content/docs/annexes/argocd-helmfile/verifier/demo.sh) | labo complet : mauvais nom de plugin, journal du plugin, plugin retiré puis remis |
 | C.1 | [`content/docs/annexes/labo-local/minikube/demo.sh`](content/docs/annexes/labo-local/minikube/demo.sh) | le labo léger : nœuds, conteneurs Podman, limites |

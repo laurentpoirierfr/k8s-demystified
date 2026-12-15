@@ -8,7 +8,7 @@ weight: 6
 
 Les outils et les références, à garder sous la main pendant la lecture.
 
-- **A** Glossaire : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
+- **A** [Glossaire](glossaire/) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
 - **B** Aide-mémoire kubectl : les commandes du quotidien sur une page.
 - **C** [Monter un labo local](labo-local/) : le labo léger (minikube) des parties I et II, le labo complet (k8s-provisioner) des parties III à V.
 - **D** Les pièges classiques et les idées reçues : ce qui surprend tout le monde la première fois.

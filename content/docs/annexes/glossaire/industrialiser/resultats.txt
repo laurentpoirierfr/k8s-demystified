@@ -1,0 +1,20 @@
+== 1. Argo CD
+  OBJET                    COURT    API                              ESPACE
+  Application              app      argoproj.io/v1alpha1             oui
+  ApplicationSet           appset   argoproj.io/v1alpha1             oui
+  AppProject               appproj  argoproj.io/v1alpha1             oui
+
+== 2. Flux
+  OBJET                    COURT    API                              ESPACE
+  GitRepository            gitrepo  source.toolkit.fluxcd.io/v1      oui
+  OCIRepository            ocirepo  source.toolkit.fluxcd.io/v1      oui
+  HelmRepository           helmrepo source.toolkit.fluxcd.io/v1      oui
+  Kustomization            ks       kustomize.toolkit.fluxcd.io/v1   oui
+  HelmRelease              hr       helm.toolkit.fluxcd.io/v2        oui
+
+== 3. Secrets externes
+  OBJET                    COURT    API                              ESPACE
+  SecretStore              ss       external-secrets.io/v1           oui
+  ClusterSecretStore       css      external-secrets.io/v1           non
+  ExternalSecret           es       external-secrets.io/v1           oui
+  VaultStaticSecret        -        secrets.hashicorp.com/v1beta1    oui
