@@ -27,7 +27,7 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
     exercices, dans `exemples/`) ;
   - **déploiement** : Argo CD, en GitOps (chapitre V.3) ; Flux seulement cité
     comme alternative.
-  - Cloud : à préciser pour le chapitre V.4 (EKS, AKS, GKE ou on-premise).
+  - Cloud : EKS, AKS et GKE décrits sans cluster de cloud (chapitre V.4).
 - **Captures d'écran** : vues k9s pour rendre le cluster vivant (pods qui
   redémarrent, répliques qui montent, journaux). k9s est installé ; reste à
   choisir l'outil de capture (vhs ou freeze de Charm, pour un rendu SVG ou PNG
@@ -82,16 +82,6 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
-- [ ] **V.4 Cloud managé ou on-premise ?** (`industrialisation/cloud/`) : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
-  - [ ] Les trois clouds, décidé le 2026-12-15 : EKS (AWS), AKS (Azure) et GKE (Google), comparés au labo kubeadm
-        (k8s-provisioner) : plan de contrôle, réseau (CNI), stockage, LoadBalancer, identité des pods (IRSA / Pod
-        Identity, Workload Identity Azure, Workload Identity GKE), mises à jour, coût du plan de contrôle
-  - [ ] Démonstration : un vrai cluster coûte et demande un compte par cloud ; décider avec l'auteur ce qui
-        tourne vraiment (un petit cluster créé puis détruit dans le même script, ou la même boutique décrite
-        sans la lancer) ; pas d'identifiants de cloud dans le dépôt ni sur la sortie
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
-
 - [ ] **A Glossaire** (`annexes/glossaire/`) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
 - [ ] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`) : les commandes du quotidien sur une page.
 - [x] **C Monter un labo local** (`annexes/labo-local/`, v0.8.0)
@@ -121,6 +111,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 ## Fait
 
+- [x] **V.4 Cloud managé ou on-premise ?** (`industrialisation/cloud/`, v0.29.0, labo complet, aucun cloud lancé)
+  - [x] Les trois clouds, décidé le 2026-12-15 : EKS, AKS, GKE, décrits sans rien lancer (choix de l'auteur)
+  - [x] V.4.1 Ce que l'on délègue : plan de contrôle (4 pods statiques, etcd 597 Mo), 11 certificats d'un an, kubeadm upgrade plan 1.37.3 → 1.37.4, modules du labo (`demo.sh`)
+  - [x] V.4.2 La boutique sur EKS, AKS et GKE : eks.yaml, aks.yaml, gke.yaml acceptés par l'API ; volumes en attente du pilote CSI, Ingress sans adresse, MetalLB ignore les annotations, rien d'injecté pour l'identité (`demo.sh`)
+  - [x] V.4.3 Managé ou on-premise : inventaire du labo (28 % plan de contrôle, 12 % modules du cloud, 60 % à vous), tarifs des plans de contrôle (décembre 2026), cas d'usage (`demo.sh`)
+  - [x] Schéma `cloud.svg` (clair et sombre)
+  - [ ] Plus tard : un vrai cluster par cloud, créé puis détruit dans le même script, si l'auteur fournit les comptes ; Terraform ou OpenTofu
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.7 Flux CD, l'autre GitOps** (`industrialisation/flux/`, labo complet, Flux v2.10.2 par `flux.sh`, sans CLI)
   - [x] V.7.1 Des contrôleurs et des ressources : 7 contrôleurs, GitRepository et Kustomization (prête en 22 à 43 s), commit appliqué en 25 à 44 s sans rien faire, 2 à 3 s prévenu, dérive défaite en 58 à 62 s (`demo.sh`, `commun.sh`)
   - [x] V.7.2 HelmRelease : boutique (chart du dépôt) et vitrine (OCIRepository), dependsOn, helm list et historique, image inexistante défaite par Rollback to 2 (`demo.sh`) ; chart V.1 corrigé (`+` interdit dans l'étiquette helm.sh/chart)

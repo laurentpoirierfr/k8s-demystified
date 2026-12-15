@@ -1,0 +1,86 @@
+# La boutique sur AKS : ce qui change d'un cloud à l'autre (chapitre V.4.2).
+# Appliqué au labo : l'API l'accepte, aucun contrôleur d'AKS n'y répond.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: managed-csi-premium
+provisioner: disk.csi.azure.com
+parameters:
+  skuName: Premium_LRS
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boutique-aks
+  namespace: nuage
+  annotations:  # Workload Identity Azure
+    azure.workload.identity/client-id: 00000000-0000-0000-0000-000000000000
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: donnees-aks
+  namespace: nuage
+spec:
+  storageClassName: managed-csi-premium
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boutique-aks
+  namespace: nuage
+  labels:
+    app: boutique-aks
+    azure.workload.identity/use: "true"
+spec:
+  serviceAccountName: boutique-aks
+  containers:
+    - name: boutique
+      image: registry.k8s.io/pause:3.10
+      volumeMounts:
+        - name: donnees
+          mountPath: /donnees
+  volumes:
+    - name: donnees
+      persistentVolumeClaim:
+        claimName: donnees-aks
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-aks
+  namespace: nuage
+  annotations:
+    service.beta.kubernetes.io/azure-dns-label-name: boutique
+spec:
+  type: LoadBalancer
+  selector:
+    app: boutique-aks
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique-aks
+  namespace: nuage
+spec:
+  ingressClassName: webapprouting.kubernetes.azure.com
+  rules:
+    - host: boutique.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: boutique-aks
+                port:
+                  number: 80

@@ -1,0 +1,46 @@
+
+== 1. Le plan de contrôle du labo
+  NŒUD           VERSION
+  controlplane   v1.37.3
+  node01         v1.37.3
+  node02         v1.37.3
+  pods du plan de contrôle (kube-system, tier=control-plane) :
+    etcd-controlplane                      controlplane
+    kube-apiserver-controlplane            controlplane
+    kube-controller-manager-controlplane   controlplane
+    kube-scheduler-controlplane            controlplane
+  manifestes statiques (/etc/kubernetes/manifests) :
+    etcd.yaml
+    kube-apiserver.yaml
+    kube-controller-manager.yaml
+    kube-scheduler.yaml
+  données d'etcd : 597M
+
+== 2. Les certificats
+  admin.conf   expire le Dec 05, 2027, dans 355d
+  apiserver    expire le Dec 05, 2027, dans 355d
+  etcd-server  expire le Dec 05, 2027, dans 355d
+  ca           autorité, expire le Dec 02, 2036, dans 9y
+  certificats valables un an : 11
+
+== 3. La mise à jour
+  COMPONENT   NODE           CURRENT   TARGET
+  kubelet     controlplane   v1.37.3   v1.37.4
+  kubelet     node01         v1.37.3   v1.37.4
+  kubelet     node02         v1.37.3   v1.37.4
+
+  COMPONENT                 NODE           CURRENT   TARGET
+  kube-apiserver            controlplane   v1.37.3   v1.37.4
+  kube-controller-manager   controlplane   v1.37.3   v1.37.4
+  kube-scheduler            controlplane   v1.37.3   v1.37.4
+  kube-proxy                               1.37.3    v1.37.4
+  CoreDNS                                  v1.14.6   v1.14.6
+  etcd                      controlplane   3.7.0-0   3.7.0-0
+  à lancer : kubeadm upgrade apply v1.37.4
+
+== 4. Les modules installés par le labo
+  calico-system    11 pods  réseau des pods (CNI)
+  metallb-system    4 pods  adresses LoadBalancer
+  nfs-provisioner   1 pod   volumes persistants
+  external-dns      1 pod   noms DNS
+  kube-system       1 pod   métriques (kubectl top)

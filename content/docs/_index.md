@@ -47,7 +47,7 @@ Les chapitres paraissent un à un : un chapitre sans lien est en préparation.
 - **V.1** [Helm et Kustomize](industrialisation/helm-kustomize/)
 - **V.2** [Helmfile](industrialisation/helmfile/)
 - **V.3** [CI/CD et GitOps](industrialisation/gitops/)
-- **V.4** Cloud managé ou on-premise ?
+- **V.4** [Cloud managé ou on-premise ?](industrialisation/cloud/)
 - **V.5** [Secrets externes avec External Secrets Operator](industrialisation/external-secrets/)
 - **V.6** [Helmfile dans Argo CD](industrialisation/argocd-helmfile/)
 - **V.7** [Flux CD, l'autre GitOps](industrialisation/flux/)
