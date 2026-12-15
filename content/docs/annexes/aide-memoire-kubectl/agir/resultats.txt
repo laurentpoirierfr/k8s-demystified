@@ -1,0 +1,58 @@
+
+== 1. Voir avant d'appliquer
+$ kubectl diff -f boutique-3.yaml | grep '^[-+] '
+-  generation: 1
++  generation: 2
+-  replicas: 2
++  replicas: 3
+$ kubectl apply -f boutique-3.yaml
+namespace/boutique unchanged
+secret/postgres configured
+deployment.apps/boutique configured
+service/boutique unchanged
+pod/client unchanged
+$ kubectl rollout status deploy/boutique -n boutique | tail -1
+deployment "boutique" successfully rolled out
+
+== 2. Changer une valeur, sans fichier
+$ kubectl scale deploy/boutique -n boutique --replicas=2
+deployment.apps/boutique scaled
+$ kubectl set env deploy/boutique -n boutique NIVEAU_JOURNAL=debug
+deployment.apps/boutique env updated
+$ kubectl label deploy/boutique -n boutique equipe=vitrine
+deployment.apps/boutique labeled
+$ kubectl annotate deploy/boutique -n boutique \
+    kubernetes.io/change-cause='journal détaillé'
+deployment.apps/boutique annotated
+$ kubectl patch deploy/boutique -n boutique -p \
+    '{"spec":{"revisionHistoryLimit":5}}'
+deployment.apps/boutique patched
+
+== 3. Déployer, revenir en arrière
+$ kubectl rollout history deploy/boutique -n boutique
+deployment.apps/boutique
+REVISION  CHANGE-CAUSE
+1         <none>
+2         journal détaillé
+
+$ kubectl rollout undo deploy/boutique -n boutique
+Warning: resource deployments/boutique was previously managed with 'kubectl
+apply'. Rolling back will not update the
+kubectl.kubernetes.io/last-applied-configuration annotation, which may cause
+unexpected behavior on future 'kubectl apply' operations. Consider using
+$ kubectl rollout status deploy/boutique -n boutique | tail -1
+deployment "boutique" successfully rolled out
+$ kubectl rollout restart deploy/boutique -n boutique
+deployment.apps/boutique restarted
+$ kubectl rollout status deploy/boutique -n boutique | tail -1
+deployment "boutique" successfully rolled out
+
+== 4. Supprimer
+$ kubectl delete pod boutique-5c985c6597-7sb55 -n boutique
+pod "boutique-5c985c6597-7sb55" deleted from boutique namespace
+$ kubectl get pods -n boutique -l app=boutique -o \
+    custom-columns=NOM:.metadata.name,ÉTAT:.status.phase
+NOM                         ÉTAT
+boutique-5c985c6597-pw29d   Running
+boutique-5c985c6597-qdt55   Running
+  le pod supprimé est remplacé par le ReplicaSet, sous un autre nom
