@@ -1,0 +1,13 @@
+
+== 1. Ce que montre la console
+  pods : 4, Services : 4, types d'objets : 71
+
+== 2. Les captures
+  console-overview.png
+  console-topology.png
+  console-workloads.png
+  console-networking.png
+  console-storage.png
+  console-nodes.png
+  console-events.png
+  console-explore.png

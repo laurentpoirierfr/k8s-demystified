@@ -1,0 +1,37 @@
+
+== 1. Deux serveurs d'API
+  labo complet  version v1.37.3              3 nœud(s), 268 types d'objets
+  rusternetes   version v1.37.2              1 nœud(s),  71 types d'objets
+
+== 2. La boutique, telle quelle
+$ kubectl apply -f ressources/boutique.yaml -f \
+    stockage/volume/postgres-pvc.yaml
+namespace/boutique created
+secret/postgres created
+deployment.apps/boutique created
+service/boutique created
+pod/client created
+persistentvolumeclaim/postgres created
+deployment.apps/postgres created
+service/postgres created
+  prête en 7 s
+$ kubectl exec -n boutique client -- curl -s boutique/produits/1
+{"id":1,"nom":"Moulin à café","prix_centimes":4990,"stock":3}
+  20 requêtes : 20 × 200 
+
+== 3. Remplacer, mettre à jour, revenir en arrière
+$ kubectl delete pod boutique-a2c21452-165d2 -n boutique
+pod "boutique-a2c21452-165d2" deleted from boutique namespace
+  copies après la suppression : 2
+$ kubectl set env deploy/boutique -n boutique NIVEAU_JOURNAL=debug
+deployment.apps/boutique env updated
+$ kubectl rollout status deploy/boutique -n boutique --timeout=180s | \
+    tail -1
+deployment "boutique" successfully rolled out
+$ kubectl rollout undo deploy/boutique -n boutique
+Warning: resource deployments/boutique was previously managed with 'kubectl
+apply'. Rolling back will not update the
+$ kubectl rollout status deploy/boutique -n boutique --timeout=180s | \
+    tail -1
+deployment "boutique" successfully rolled out
+  révisions : 2 3 

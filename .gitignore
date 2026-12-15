@@ -7,3 +7,6 @@ hugo_stats.json
 
 # Labo complet : dépôt k8s-provisioner récupéré par labo/labo-complet.sh
 /labo/k8s-provisioner/
+
+# VM de rusternetes (annexe E) : état de Vagrant
+/labo/rusternetes/.vagrant/
