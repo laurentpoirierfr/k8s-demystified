@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Flux, une chaîne de contrôleurs. source-controller lit le dépôt Gitea (GitRepository) et le registre OCI (OCIRepository) et en fait des archives. kustomize-controller lit une Kustomization : il reconstruit un dossier par Kustomize et l'applique. helm-controller lit une HelmRelease : il installe un chart par Helm, avec ses releases, son historique et son rollback ; dependsOn ordonne les releases. Tous deux réappliquent à chaque intervalle et corrigent la dérive. Pas d'interface web : des ressources Kubernetes, lues par kubectl</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.5px}
+    .s{font-size:12px;fill:#4b5563}
+    .gi{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .so{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ap{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.2}
+    .k8{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .po{fill:none;stroke:#374151;stroke-width:1.3;stroke-dasharray:6 4}
+    .ln{fill:none;stroke:#374151;stroke-width:1.3}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .gi{fill:#78350f;stroke:#fbbf24}.so{fill:#0c4a6e;stroke:#7dd3fc}
+      .ap{fill:#3b0764;stroke:#c4b5fd}.k8{fill:#14532d;stroke:#4ade80}
+      .po{stroke:#9ca3af}.ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+  <rect x="14" y="44" width="150" height="62" rx="6" class="gi"/>
+  <text x="26" y="66" class="b">Gitea</text>
+  <text x="26" y="86" class="s">kustomize/, helm/</text>
+  <rect x="14" y="170" width="150" height="62" rx="6" class="gi"/>
+  <text x="26" y="192" class="b">ghcr.io</text>
+  <text x="26" y="212" class="s">chart podinfo (OCI)</text>
+
+  <rect x="200" y="16" width="430" height="270" rx="10" class="po"/>
+  <text x="212" y="36" class="s">espace de noms flux-system</text>
+  <rect x="216" y="80" width="170" height="110" rx="6" class="so"/>
+  <text x="228" y="102" class="b">source-controller</text>
+  <text x="228" y="124" class="m">GitRepository</text>
+  <text x="228" y="142" class="m">OCIRepository</text>
+  <text x="228" y="164" class="s">des archives, relues</text>
+  <text x="228" y="180" class="s">à chaque intervalle</text>
+  <rect x="430" y="50" width="186" height="96" rx="6" class="ap"/>
+  <text x="442" y="72" class="b">kustomize-controller</text>
+  <text x="442" y="92" class="m">Kustomization</text>
+  <text x="442" y="112" class="s">kustomize build,</text>
+  <text x="442" y="130" class="s">puis apply</text>
+  <rect x="430" y="164" width="186" height="110" rx="6" class="ap"/>
+  <text x="442" y="186" class="b">helm-controller</text>
+  <text x="442" y="206" class="m">HelmRelease</text>
+  <text x="442" y="226" class="s">helm install, upgrade,</text>
+  <text x="442" y="244" class="s">rollback ; dependsOn</text>
+  <text x="442" y="262" class="s">pour l'ordre</text>
+
+  <rect x="670" y="90" width="176" height="120" rx="6" class="k8"/>
+  <text x="682" y="112" class="b">boutique-recette</text>
+  <text x="682" y="134" class="s">des objets, et des</text>
+  <text x="682" y="152" class="s">releases Helm</text>
+  <text x="682" y="174" class="s">(helm list : boutique,</text>
+  <text x="682" y="192" class="s">vitrine)</text>
+
+  <line x1="164" y1="75" x2="214" y2="110" class="ln" marker-end="url(#f)"/>
+  <line x1="164" y1="200" x2="214" y2="165" class="ln" marker-end="url(#f)"/>
+  <line x1="386" y1="115" x2="428" y2="98" class="ln" marker-end="url(#f)"/>
+  <line x1="386" y1="160" x2="428" y2="210" class="ln" marker-end="url(#f)"/>
+  <line x1="616" y1="98" x2="668" y2="128" class="ln" marker-end="url(#f)"/>
+  <line x1="616" y1="218" x2="668" y2="180" class="ln" marker-end="url(#f)"/>
+</svg>

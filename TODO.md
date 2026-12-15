@@ -83,28 +83,14 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
 ### Partie V — Industrialiser (`content/docs/industrialisation/`)
 
 - [ ] **V.4 Cloud managé ou on-premise ?** (`industrialisation/cloud/`) : EKS, AKS, GKE ou son propre cluster : ce que l'on délègue et ce que l'on garde.
-  - [ ] Plan des trois pages et de l'exercice
+  - [ ] Les trois clouds, décidé le 2026-12-15 : EKS (AWS), AKS (Azure) et GKE (Google), comparés au labo kubeadm
+        (k8s-provisioner) : plan de contrôle, réseau (CNI), stockage, LoadBalancer, identité des pods (IRSA / Pod
+        Identity, Workload Identity Azure, Workload Identity GKE), mises à jour, coût du plan de contrôle
+  - [ ] Démonstration : un vrai cluster coûte et demande un compte par cloud ; décider avec l'auteur ce qui
+        tourne vraiment (un petit cluster créé puis détruit dans le même script, ou la même boutique décrite
+        sans la lancer) ; pas d'identifiants de cloud dans le dépôt ni sur la sortie
   - [ ] Rédaction, schémas, exercice reproductible
   - [ ] Relecture, puis fusion dans `develop`
-
-- [ ] **V.7 Flux CD, l'autre GitOps** (`industrialisation/flux/`) : demandé le 2026-12-15. <https://fluxcd.io/flux/>
-      Le même dépôt Gitea que V.3 et V.6, déployé par Flux au lieu d'Argo CD, pour comparer deux façons de faire du GitOps.
-  - [ ] Les contrôleurs de Flux : source-controller (GitRepository, OCIRepository, HelmRepository), kustomize-controller
-        (Kustomization), helm-controller (HelmRelease : de vraies releases Helm, avec `helm list` et rollback, ce que
-        perd le plugin de la V.6), notification-controller (webhooks, alertes), image-automation (mise à jour des tags)
-  - [ ] Installation dans le labo : `flux install` ou `flux bootstrap` vers Gitea (Flux écrit ses propres manifestes
-        dans le dépôt), versions figées dans `versions.env` ; pas de CLI flux sur le poste aujourd'hui, ni Flux
-        dans le cluster ; à faire cohabiter avec Argo CD sans qu'ils gèrent les mêmes objets
-  - [ ] Démonstration envisagée : la boutique par une Kustomization (la recette du V.1), puis par une HelmRelease
-        (le chart du V.1 et podinfo, `dependsOn` à la place des `needs` de Helmfile) ; dérive corrigée ; suspendre et
-        reprendre (`flux suspend`)
-  - [ ] Argo CD ou Flux : interface web et SSO contre CLI et CRD seules ; Application contre Kustomization et
-        HelmRelease ; multi-cluster ; qui choisit quoi
-  - [ ] Plan des trois pages et de l'exercice
-  - [ ] Rédaction, schémas, exercice reproductible
-  - [ ] Relecture, puis fusion dans `develop`
-
-### Annexes (`content/docs/annexes/`)
 
 - [ ] **A Glossaire** (`annexes/glossaire/`) : le vocabulaire de Kubernetes, démystifié en une phrase par terme.
 - [ ] **B Aide-mémoire kubectl** (`annexes/aide-memoire-kubectl/`) : les commandes du quotidien sur une page.
@@ -135,6 +121,13 @@ moment de la fusion dans `develop` ; une version mineure par chapitre publié.
   - [ ] Plan, rédaction, relecture, puis fusion dans `develop`
 ## Fait
 
+- [x] **V.7 Flux CD, l'autre GitOps** (`industrialisation/flux/`, labo complet, Flux v2.10.2 par `flux.sh`, sans CLI)
+  - [x] V.7.1 Des contrôleurs et des ressources : 7 contrôleurs, GitRepository et Kustomization (prête en 22 à 43 s), commit appliqué en 25 à 44 s sans rien faire, 2 à 3 s prévenu, dérive défaite en 58 à 62 s (`demo.sh`, `commun.sh`)
+  - [x] V.7.2 HelmRelease : boutique (chart du dépôt) et vitrine (OCIRepository), dependsOn, helm list et historique, image inexistante défaite par Rollback to 2 (`demo.sh`) ; chart V.1 corrigé (`+` interdit dans l'étiquette helm.sh/chart)
+  - [x] V.7.3 Argo CD ou Flux : suspend et reprise (2 s), Argo CD 912 Mi et Flux 226 Mi, tableau et cas d'usage (`demo.sh`)
+  - [x] Schéma `flux.svg` (clair et sombre)
+  - [ ] Plus tard : bootstrap de Flux vers Gitea (Flux écrit ses manifestes dans le dépôt) ; webhook Gitea vers le notification-controller ; automatisation des images
+  - [x] Relecture, puis fusion dans `develop`
 - [x] **V.6 Helmfile dans Argo CD** (`industrialisation/argocd-helmfile/`, labo complet, plugin de l'annexe F)
   - [x] V.6.1 Un plugin pour lire un helmfile : conteneur annexe, dépôt Gitea (helmfile V.2, chart V.1), Application de type Plugin synchronisée en 36 à 135 s, helm list vide (`demo.sh`, `commun.sh`)
   - [x] V.6.2 Un dépôt, deux environnements : recette et production par une variable du plugin, commit sur la recette seule, dérive défaite en 1 s par selfHeal (`demo.sh`)

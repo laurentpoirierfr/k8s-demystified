@@ -1,0 +1,26 @@
+Flux v2.10.2 : 7 contrôleurs prêts
+
+== 1. Flux dans le labo
+  helm-controller              helm-controller:v1.7.3
+  image-automation-controller  image-automation-controller:v1.3.1
+  image-reflector-controller   image-reflector-controller:v1.3.1
+  kustomize-controller         kustomize-controller:v1.10.3
+  notification-controller      notification-controller:v1.10.2
+  source-controller            source-controller:v1.10.3
+  source-watcher               source-watcher:v2.3.2
+  ressources de Flux : 14, dont :
+    GitRepository, HelmRelease, Kustomization, OCIRepository
+
+== 2. Une source et une Kustomization
+  GitRepository : Ready=True (Succeeded), révision 40e4250 ; 2 s
+  Kustomization : Ready=True (ReconciliationSucceeded), révision 40e4250 ; 43 s
+  boutique 1/1
+  postgres 1/1
+
+== 3. Un commit change la recette
+  sans rien faire : appliqué 25 s après le push (copies : 2)
+  Flux prévenu : appliqué 3 s après le push (copies : 1)
+
+== 4. Une dérive à la main
+$ kubectl -n boutique-recette scale deployment boutique --replicas=3
+  remise à 1 copie 62 s plus tard, à la réconciliation suivante

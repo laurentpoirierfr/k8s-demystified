@@ -1,0 +1,27 @@
+
+== 1. La boutique et la vitrine en HelmRelease
+  boutique : Ready=True (InstallSucceeded), chart 0.1.0+91bf4c35f610.1
+  vitrine  : Ready=True (InstallSucceeded), chart 7.0.0+775196d6177d ; 69 s
+  boutique         créé à 08:20:01
+  vitrine-podinfo  créé à 08:21:02
+  boutique prête à 08:20:34
+$ helm list -n boutique-recette
+  boutique  révision 1, deployed, boutique-0.1.0+91bf4c35f610.1
+  vitrine   révision 1, deployed, podinfo-7.0.0+775196d6177d
+
+== 2. Un commit change les valeurs de la recette
+  LOG_LEVEL : WARN
+  RÉVISION  STATUT            DESCRIPTION
+  1         superseded        Install complete
+  2         deployed          Upgrade complete
+
+== 3. Un commit casse l'image
+  79 s après le push :
+  Ready=False (RollbackSucceeded), chart 0.1.0+4b3c75892917.1
+  RÉVISION  STATUT            DESCRIPTION
+  1         superseded        Install complete
+  2         superseded        Upgrade complete
+  3         failed            Upgrade "boutique" failed: timeout waiting for
+  4         deployed          Rollback to 2
+  image en place : ghcr.io/laurentpoirierfr/boutique:0.4.0
+  boutique-555fd4bffb-b4pfx 1/1 Running
