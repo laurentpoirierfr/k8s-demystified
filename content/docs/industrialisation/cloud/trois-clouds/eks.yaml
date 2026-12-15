@@ -1,0 +1,86 @@
+# La boutique sur EKS : ce qui change d'un cloud à l'autre (chapitre V.4.2).
+# Appliqué au labo : l'API l'accepte, aucun contrôleur d'EKS n'y répond.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+provisioner: ebs.csi.aws.com
+parameters:
+  type: gp3
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boutique-eks
+  namespace: nuage
+  annotations:  # IRSA ; EKS Pod Identity, lui, se déclare côté AWS
+    eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/boutique
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: donnees-eks
+  namespace: nuage
+spec:
+  storageClassName: gp3
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boutique-eks
+  namespace: nuage
+  labels:
+    app: boutique-eks
+spec:
+  serviceAccountName: boutique-eks
+  containers:
+    - name: boutique
+      image: registry.k8s.io/pause:3.10
+      volumeMounts:
+        - name: donnees
+          mountPath: /donnees
+  volumes:
+    - name: donnees
+      persistentVolumeClaim:
+        claimName: donnees-eks
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-eks
+  namespace: nuage
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: external
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+spec:
+  type: LoadBalancer
+  selector:
+    app: boutique-eks
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique-eks
+  namespace: nuage
+spec:
+  ingressClassName: alb
+  rules:
+    - host: boutique.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: boutique-eks
+                port:
+                  number: 80

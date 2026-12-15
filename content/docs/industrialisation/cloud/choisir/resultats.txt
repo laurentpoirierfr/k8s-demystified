@@ -1,0 +1,34 @@
+
+== 1. Ce qui disparaît de vos nœuds : le plan de contrôle
+  kube-system                     4 pods   3370 Mi
+
+== 2. Dans le cluster, fourni et mis à jour par le cloud
+  calico-system                  11 pods    920 Mi
+  kube-system                     6 pods    190 Mi
+  metallb-system                  4 pods    210 Mi
+  nfs-provisioner                 1 pod      16 Mi
+  tigera-operator                 1 pod     169 Mi
+
+== 3. À vous, sur tous les clouds
+  argocd                          7 pods   1006 Mi
+  cert-manager                    3 pods    135 Mi
+  cicd                            1 pod      16 Mi
+  external-dns                    1 pod      55 Mi
+  external-secrets                3 pods    148 Mi
+  flux-system                     7 pods    236 Mi
+  istio-system                    3 pods    267 Mi
+  keda                            3 pods    105 Mi
+  keycloak                        2 pods    669 Mi
+  kube-system                     3 pods     95 Mi
+  monitoring                     15 pods   2895 Mi
+  tetragon                        4 pods    741 Mi
+  traefik                         1 pod      65 Mi
+  trivy-system                    1 pod     429 Mi
+  vault-secrets-operator-system   1 pod      36 Mi
+  velero                          4 pods    338 Mi
+
+== 4. Le bilan
+    4 pods   3370 Mi   28 %  plan de contrôle
+   23 pods   1505 Mi   12 %  modules du cloud
+   59 pods   7236 Mi   60 %  à vous
+   86 pods  12111 Mi  100 %  total

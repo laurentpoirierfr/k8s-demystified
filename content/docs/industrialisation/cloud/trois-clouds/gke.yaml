@@ -1,0 +1,85 @@
+# La boutique sur GKE : ce qui change d'un cloud à l'autre (chapitre V.4.2).
+# Appliqué au labo : l'API l'accepte, aucun contrôleur de GKE n'y répond.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: standard-rwo
+provisioner: pd.csi.storage.gke.io
+parameters:
+  type: pd-balanced
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: boutique-gke
+  namespace: nuage
+  annotations:  # Workload Identity GKE (avec un compte de service Google)
+    iam.gke.io/gcp-service-account: boutique@projet.iam.gserviceaccount.com
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: donnees-gke
+  namespace: nuage
+spec:
+  storageClassName: standard-rwo
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boutique-gke
+  namespace: nuage
+  labels:
+    app: boutique-gke
+spec:
+  serviceAccountName: boutique-gke
+  containers:
+    - name: boutique
+      image: registry.k8s.io/pause:3.10
+      volumeMounts:
+        - name: donnees
+          mountPath: /donnees
+  volumes:
+    - name: donnees
+      persistentVolumeClaim:
+        claimName: donnees-gke
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: boutique-gke
+  namespace: nuage
+  annotations:
+    cloud.google.com/l4-rbs: enabled
+spec:
+  type: LoadBalancer
+  selector:
+    app: boutique-gke
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: boutique-gke
+  namespace: nuage
+spec:
+  ingressClassName: gce
+  rules:
+    - host: boutique.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: boutique-gke
+                port:
+                  number: 80

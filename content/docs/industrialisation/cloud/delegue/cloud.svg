@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410" role="img" aria-labelledby="titre">
+  <title id="titre">Qui fait quoi, du labo kubeadm à EKS, AKS et GKE. Plan de contrôle : Labo (kubeadm) kubeadm, etcd, EKS (AWS) AWS, AKS (Azure) Azure, GKE (Google) Google. Mises à jour : Labo (kubeadm) kubeadm upgrade, EKS (AWS) vous lancez, AKS (Azure) canal auto (option), GKE (Google) canaux de version. Nœuds : Labo (kubeadm) VM Vagrant, EKS (AWS) node groups, AKS (Azure) node pools, GKE (Google) node pools ou Autopilot. Réseau des pods : Labo (kubeadm) Calico, EKS (AWS) VPC CNI, AKS (Azure) Azure CNI, GKE (Google) Dataplane V2. LoadBalancer : Labo (kubeadm) MetalLB, EKS (AWS) AWS LB Controller, AKS (Azure) Azure Load Balancer, GKE (Google) Cloud Load Balancing. Stockage : Labo (kubeadm) NFS, EKS (AWS) EBS CSI (module), AKS (Azure) Azure Disk CSI, GKE (Google) Persistent Disk CSI. Identité des pods : Labo (kubeadm) Vault, ESO, EKS (AWS) IRSA, Pod Identity, AKS (Azure) Workload Identity, GKE (Google) Workload Identity. Applications, outils : Labo (kubeadm) vous, EKS (AWS) vous, AKS (Azure) vous, GKE (Google) vous. En orange ce qui est à vous, en bleu ce que fait le cloud, en vert ce qui est partagé : le cloud fournit, vous décidez ou installez.</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .vo{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .cl{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .pa{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .vo{fill:#78350f;stroke:#fbbf24}.cl{fill:#0c4a6e;stroke:#7dd3fc}
+      .pa{fill:#14532d;stroke:#4ade80}
+    }
+  </style>
+  <text x="236" y="30" text-anchor="middle" class="b">Labo (kubeadm)</text>
+  <text x="410" y="30" text-anchor="middle" class="b">EKS (AWS)</text>
+  <text x="586" y="30" text-anchor="middle" class="b">AKS (Azure)</text>
+  <text x="760" y="30" text-anchor="middle" class="b">GKE (Google)</text>
+  <text x="12" y="67" class="b">Plan de contrôle</text>
+  <rect x="150" y="49" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="67" text-anchor="middle">kubeadm, etcd</text>
+  <rect x="325" y="49" width="167" height="30" rx="5" class="cl"/>
+  <text x="408" y="67" text-anchor="middle">AWS</text>
+  <rect x="500" y="49" width="167" height="30" rx="5" class="cl"/>
+  <text x="584" y="67" text-anchor="middle">Azure</text>
+  <rect x="675" y="49" width="167" height="30" rx="5" class="cl"/>
+  <text x="758" y="67" text-anchor="middle">Google</text>
+  <text x="12" y="105" class="b">Mises à jour</text>
+  <rect x="150" y="87" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="105" text-anchor="middle">kubeadm upgrade</text>
+  <rect x="325" y="87" width="167" height="30" rx="5" class="pa"/>
+  <text x="408" y="105" text-anchor="middle">vous lancez</text>
+  <rect x="500" y="87" width="167" height="30" rx="5" class="pa"/>
+  <text x="584" y="105" text-anchor="middle">canal auto (option)</text>
+  <rect x="675" y="87" width="167" height="30" rx="5" class="pa"/>
+  <text x="758" y="105" text-anchor="middle">canaux de version</text>
+  <text x="12" y="143" class="b">Nœuds</text>
+  <rect x="150" y="125" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="143" text-anchor="middle">VM Vagrant</text>
+  <rect x="325" y="125" width="167" height="30" rx="5" class="pa"/>
+  <text x="408" y="143" text-anchor="middle">node groups</text>
+  <rect x="500" y="125" width="167" height="30" rx="5" class="pa"/>
+  <text x="584" y="143" text-anchor="middle">node pools</text>
+  <rect x="675" y="125" width="167" height="30" rx="5" class="pa"/>
+  <text x="758" y="143" text-anchor="middle">node pools ou Autopilot</text>
+  <text x="12" y="181" class="b">Réseau des pods</text>
+  <rect x="150" y="163" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="181" text-anchor="middle">Calico</text>
+  <rect x="325" y="163" width="167" height="30" rx="5" class="cl"/>
+  <text x="408" y="181" text-anchor="middle">VPC CNI</text>
+  <rect x="500" y="163" width="167" height="30" rx="5" class="cl"/>
+  <text x="584" y="181" text-anchor="middle">Azure CNI</text>
+  <rect x="675" y="163" width="167" height="30" rx="5" class="cl"/>
+  <text x="758" y="181" text-anchor="middle">Dataplane V2</text>
+  <text x="12" y="219" class="b">LoadBalancer</text>
+  <rect x="150" y="201" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="219" text-anchor="middle">MetalLB</text>
+  <rect x="325" y="201" width="167" height="30" rx="5" class="pa"/>
+  <text x="408" y="219" text-anchor="middle">AWS LB Controller</text>
+  <rect x="500" y="201" width="167" height="30" rx="5" class="cl"/>
+  <text x="584" y="219" text-anchor="middle">Azure Load Balancer</text>
+  <rect x="675" y="201" width="167" height="30" rx="5" class="cl"/>
+  <text x="758" y="219" text-anchor="middle">Cloud Load Balancing</text>
+  <text x="12" y="257" class="b">Stockage</text>
+  <rect x="150" y="239" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="257" text-anchor="middle">NFS</text>
+  <rect x="325" y="239" width="167" height="30" rx="5" class="pa"/>
+  <text x="408" y="257" text-anchor="middle">EBS CSI (module)</text>
+  <rect x="500" y="239" width="167" height="30" rx="5" class="cl"/>
+  <text x="584" y="257" text-anchor="middle">Azure Disk CSI</text>
+  <rect x="675" y="239" width="167" height="30" rx="5" class="cl"/>
+  <text x="758" y="257" text-anchor="middle">Persistent Disk CSI</text>
+  <text x="12" y="295" class="b">Identité des pods</text>
+  <rect x="150" y="277" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="295" text-anchor="middle">Vault, ESO</text>
+  <rect x="325" y="277" width="167" height="30" rx="5" class="pa"/>
+  <text x="408" y="295" text-anchor="middle">IRSA, Pod Identity</text>
+  <rect x="500" y="277" width="167" height="30" rx="5" class="pa"/>
+  <text x="584" y="295" text-anchor="middle">Workload Identity</text>
+  <rect x="675" y="277" width="167" height="30" rx="5" class="pa"/>
+  <text x="758" y="295" text-anchor="middle">Workload Identity</text>
+  <text x="12" y="333" class="b">Applications, outils</text>
+  <rect x="150" y="315" width="167" height="30" rx="5" class="vo"/>
+  <text x="234" y="333" text-anchor="middle">vous</text>
+  <rect x="325" y="315" width="167" height="30" rx="5" class="vo"/>
+  <text x="408" y="333" text-anchor="middle">vous</text>
+  <rect x="500" y="315" width="167" height="30" rx="5" class="vo"/>
+  <text x="584" y="333" text-anchor="middle">vous</text>
+  <rect x="675" y="315" width="167" height="30" rx="5" class="vo"/>
+  <text x="758" y="333" text-anchor="middle">vous</text>
+  <rect x="150" y="360" width="16" height="16" rx="3" class="vo"/>
+  <text x="174" y="373" class="s">à vous</text>
+  <rect x="260" y="360" width="16" height="16" rx="3" class="cl"/>
+  <text x="284" y="373" class="s">fait par le cloud</text>
+  <rect x="420" y="360" width="16" height="16" rx="3" class="pa"/>
+  <text x="444" y="373" class="s">partagé : le cloud fournit, vous décidez ou installez</text>
+</svg>

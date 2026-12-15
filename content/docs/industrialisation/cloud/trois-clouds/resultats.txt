@@ -1,0 +1,55 @@
+
+== 1. Appliquer les trois descriptions
+$ kubectl apply -f eks.yaml
+  storageclass.storage.k8s.io/gp3 created
+  serviceaccount/boutique-eks created
+  persistentvolumeclaim/donnees-eks created
+  pod/boutique-eks created
+  service/boutique-eks created
+  ingress.networking.k8s.io/boutique-eks created
+$ kubectl apply -f aks.yaml
+  storageclass.storage.k8s.io/managed-csi-premium created
+  serviceaccount/boutique-aks created
+  persistentvolumeclaim/donnees-aks created
+  pod/boutique-aks created
+  service/boutique-aks created
+  ingress.networking.k8s.io/boutique-aks created
+$ kubectl apply -f gke.yaml
+  storageclass.storage.k8s.io/standard-rwo created
+  serviceaccount/boutique-gke created
+  persistentvolumeclaim/donnees-gke created
+  pod/boutique-gke created
+  service/boutique-gke created
+  ingress.networking.k8s.io/boutique-gke created
+
+== 2. Le stockage
+  CLASSE                PILOTE
+  gp3                   ebs.csi.aws.com
+  managed-csi-premium   disk.csi.azure.com
+  standard-rwo          pd.csi.storage.gke.io
+  OBJET          ÉTAT
+  donnees-aks    Pending
+  donnees-eks    Pending
+  donnees-gke    Pending
+  boutique-aks   Pending
+  boutique-eks   Pending
+  boutique-gke   Pending
+  donnees-eks : attend le pilote ebs.csi.aws.com
+  donnees-aks : attend le pilote disk.csi.azure.com
+  donnees-gke : attend le pilote pd.csi.storage.gke.io
+
+== 3. LoadBalancer et Ingress
+  SERVICE        ADRESSE
+  boutique-aks   192.168.56.203
+  boutique-eks   192.168.56.202
+  boutique-gke   192.168.56.204
+  INGRESS        CLASSE                               ADRESSE
+  boutique-aks   webapprouting.kubernetes.azure.com   <none>
+  boutique-eks   alb                                  <none>
+  boutique-gke   gce                                  <none>
+  classes d'Ingress du labo : traefik
+
+== 4. L'identité des pods
+  boutique-eks : variables aucune ; volumes kube-api-access-8zps4
+  boutique-aks : variables aucune ; volumes kube-api-access-l8cls
+  boutique-gke : variables aucune ; volumes kube-api-access-5lk5g
